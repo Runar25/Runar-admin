@@ -26,6 +26,7 @@ function openDeleteModal() {
   el.classList.add('open');
 }
 function closeDeleteModal() {
+  if (document.getElementById('dam-confirm').disabled) return;   // žádost odešla: zavřené okno by tvrdilo, že se nic nesmaže (2027-01-02)
   const el = document.getElementById('delete-account-modal');
   if (el) el.classList.remove('open');
 }
@@ -33,7 +34,8 @@ async function confirmDeleteAccount() {
   const confirmBtn = document.getElementById('dam-confirm');
   const errEl      = document.getElementById('dam-error');
 
-  confirmBtn.disabled    = true;
+  const zrusBtn    = document.getElementById('dam-cancel');
+  confirmBtn.disabled    = zrusBtn.disabled = true;
   confirmBtn.textContent = t('deleting_btn');
   errEl.style.display    = 'none';
 
@@ -47,7 +49,7 @@ async function confirmDeleteAccount() {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
     });
     // vypršelé přihlášení (2026-12-31): výzva přihlásit se znovu, ne obecná chyba; žádost o smazání se podá až po přihlášení
-    if (res.status === 401 && _prihlaseniVyprselo(401)) { confirmBtn.disabled = false; confirmBtn.textContent = t('delete_btn'); closeDeleteModal(); return; }
+    if (res.status === 401 && _prihlaseniVyprselo(401)) { confirmBtn.disabled = zrusBtn.disabled = false; confirmBtn.textContent = t('delete_btn'); closeDeleteModal(); return; }
     const data = await res.json();
     if (!res.ok || !data.success) throw new Error(data.error || 'Unknown error');
 
@@ -57,7 +59,7 @@ async function confirmDeleteAccount() {
     nactiZnovu();
 
   } catch (e) {
-    confirmBtn.disabled    = false;
+    confirmBtn.disabled    = zrusBtn.disabled = false;
     confirmBtn.textContent = t('delete_btn');
     if (typeof runarZaznam === 'function') runarZaznam('delete account failed: ' + ((e && e.message) || ''));   // žádost o smazání se nesmí ztratit potichu (2026-12-29)
     console.error('delete account failed:', e && e.message);   // technický text patří do konzole, ne člověku (§10)
@@ -561,7 +563,17 @@ function _authCodeStep(on) {
   if (note) note.textContent = on ? tp('auth_code_sent', { email: _authCodeEmail }) : '';
   if (on) setTimeout(function () { var k = document.getElementById('auth-code'); if (k) k.focus(); }, DELAY_FOCUS);
 }
-async function sendLoginCode() {
+// Totéž podruhé, dokud první běží (Enter a tlačítko, netrpělivé ťuknutí), se neposílá: druhá odpověď smazala rozepsaný kód nebo ohlásila
+// špatný kód po úspěchu (2027-01-02). Nejdéle 10 s, mrtvé spojení nesmí tlačítko zablokovat.
+var _authBezi = {};
+async function _authJednou(co, prace) {
+  if (Date.now() - (_authBezi[co] || 0) < 10000) return;
+  _authBezi[co] = Date.now();
+  try { await prace(); } finally { delete _authBezi[co]; }
+}
+function sendLoginCode() { return _authJednou('kod ' + document.getElementById('auth-email').value.trim().toLowerCase(), _posliKod); }
+function verifyLoginCode() { return _authJednou('overeni ' + document.getElementById('auth-code').value, _overKod); }
+async function _posliKod() {
   var email = (document.getElementById('auth-email').value || '').trim().toLowerCase();
   if (!email) { setSt('st-auth', t('auth_email_need'), 'err'); return; }
   setSt('st-auth', t('auth_sending'));
@@ -583,7 +595,7 @@ async function sendLoginCode() {
   setSt('st-auth', '');
   _authCodeStep(true);
 }
-async function verifyLoginCode() {
+async function _overKod() {
   var code = (document.getElementById('auth-code').value || '').replace(/\D/g, '');
   // 2026-10-10: Supabase posílá 8 číslic (Email OTP Length, nastavitelné 6–10); do té doby tu stálo natvrdo 6 a osmimístný kód
   // appka odmítla (owner 13:31: kód dorazil, přihlášení žádné). Délka se hlídá jen rozsahem, ne jedním číslem.

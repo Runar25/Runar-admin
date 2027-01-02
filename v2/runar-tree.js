@@ -864,6 +864,7 @@ function zmenDatum() {
   updateTreeTab();
 }
 async function setTreeDOB() {
+  if (document.getElementById('tree-dob-btn').disabled) return;
   var d = parseInt(document.getElementById('tree-dob-d').value);
   var m = parseInt(document.getElementById('tree-dob-m').value);
   // 2026-10-09 (report 58a0c728, KUKY „už není potřeba zadávat rok narození… Nikde“): jen den a měsíc. Runa rok nikdy nepotřebovala,
@@ -877,7 +878,9 @@ async function setTreeDOB() {
   readerUser.d = d; readerUser.m = m; readerUser.y = null;   // rok jen u starých účtů (semínko stromu), nově se nesbírá
   if (currentUser) {   // neuloženo = nepokračovat: formulář i zadané datum zůstanou a jde to zkusit znovu
     _datumUlozeno = false;
-    if (!(await _ulozDatum())) { readerUser.d = drivD; readerUser.m = drivM; readerUser.y = drivY; showToast(t('err_save_failed')); return; }
+    var tl = document.getElementById('tree-dob-btn'); tl.disabled = true;   // druhé ťuknutí s jiným datem: appka a databáze se rozešly (2027-01-02)
+    var ulozeno = await _ulozDatum(); tl.disabled = false;
+    if (!ulozeno) { readerUser.d = drivD; readerUser.m = drivM; readerUser.y = drivY; showToast(t('err_save_failed')); return; }
   }
   _datumMenim = false;
   updateTreeTab();

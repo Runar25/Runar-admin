@@ -403,7 +403,7 @@ function _rodPushKresli() {
     + (s === 'on' && _rodAdmin() ? '<button type="button" class="tree-tester-btn" onclick="rodPushTest()">' + escapeHtml(t('rod_push_test')) + '</button>' : '');
   _rodPushSkupina(true);
 }
-function rodPushPrepni(el) { if (el.checked) rodPushZapni(); else rodPushVypni(); }
+function rodPushPrepni(el) { el.disabled = true; if (el.checked) rodPushZapni(); else rodPushVypni(); }
 async function rodPushZapni() {
   try {
     var p = await Notification.requestPermission();

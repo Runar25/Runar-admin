@@ -1414,6 +1414,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 @media(min-width:561px) and (max-width:999px){.nav-nab{padding-left:calc(50% - 260px);padding-right:calc(50% - 260px);}}
 
 /* obrazovky */
+.appka{overflow-wrap:break-word;}   /* vložený odkaz nebo dlouhé slovo se zlomí, do 2027-01-02 roztáhly stránku telefonu do strany */
 .appka{touch-action:pan-y pinch-zoom;}   /* pohyb do stran patří appce: prohlížeč ho nesmí vzít jako rolování */
 .appka .hero{max-height:none;opacity:1;transition:none;border-bottom:0;}
 .appka:not(.jen-runar) .hero:not(.nav-vedle){display:none;}

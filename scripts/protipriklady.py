@@ -830,7 +830,7 @@ PRIPADY = [
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', '      if (_spreadPlny()) return;   // výklad má', '      // výklad má'),
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', "    p.setAttribute('aria-pressed', String(label === current && !locked));", ''),
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', "  if (tab === 'runeday') _rodNovyDen();", '  '),
- ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reporter.js', 'replace', '    tl.disabled = true;', ''),
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reporter.js', 'replace', '    tl.disabled = posila = true;', ''),
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', '  var _jine = function () { return _rtNyni() !== _rt; };', '  var _jine = function () { return false; };'),
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', "  _hlasMisto(_hlasSmi);", "  svickaZaznelo('cap');"),   # po návratu k jazyku hlas nejde pustit
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', "  if (_rt.hlas) {", "  if (false) {"),   # hlas, který dorazil po přepnutí jazyka, se po návratu žádá znovu
@@ -914,7 +914,7 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '  if (!profileLoaded && !ucetZnam) {', '  if (false) {'),   # okno se jmény před profilem
  ('chyti', 'verify_neztratit.js', 'v2/runar-auth.js', 'replace', ": _authVypadek(res.error) ? t('auth_offline')", ''),   # výpadek = špatný kód
  ('chyti', 'verify_neztratit.js', 'v2/runar-svicka.js', 'replace', '    if (a.error) a.load();', ''),   # hlas po návratu signálu nehraje
- ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', 'tl.disabled = ok || ulozeno;', 'tl.disabled = false;'),   # hlášení dvakrát
+ ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', 'tl.disabled = (ok || ulozeno) && !dalsi;', 'tl.disabled = false;'),   # hlášení dvakrát
  ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', "if (kod !== '23505' && /^2[23]/.test(kod))", "if (false)"),   # odmítnuté hlášení se tváří jako uložené
  ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', "if (!zachyceno) captureContext();", ""),   # klávesnice pošle text z jiné obrazovky
  ('chyti', 'verify_neztratit.js', 'v2/runar-journal.js', 'replace', 'if (novy[c] !== puvod(c)) ', ''),   # obě pole naráz
@@ -962,6 +962,17 @@ PRIPADY = [
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "  if (btn.disabled) return;   // Enter podruhé", "  // Enter podruhé"),   # Enter dvakrát = dva pokusy
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "      if (input.value) return;   // píše se další kód", "      // píše se další kód"),   # druhá karta: sekce zmizí pod rukama
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "if (input.value === code) input.value = '';", "input.value = '';"),   # pomalá síť: rozepsaný další kód smaže úspěch prvního
+ ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', '.appka{overflow-wrap:break-word;}', ''),   # vložený odkaz roztáhne stránku do strany
+ ('chyti', 'verify_vstupy.js', 'v2/runar-utils.js', 'replace', ".replace(/&/g, '&amp;').replace(/</g, '&lt;')", ".replace(/&/g, '&amp;')"),   # text se vykoná jako kód
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', "if (ta && ta.value.trim() === text) { ta.value = ''; closeLine(); }", "if (ta) ta.value = ''; closeLine();"),   # pomalá síť: text připsaný při odesílání zmizí
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', "if (!document.getElementById('line-modal').classList.contains('open')) showToast(t('line_err'));", ''),   # pomalá síť: nezdar se zavřeným oknem nikdo neřekne
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '{ cb.disabled = true; try { await setAnalyticsOptOut(', '{ try { await setAnalyticsOptOut('),   # pomalá síť: volba o soukromí: appka a databáze se rozejdou
+ ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', '{ el.disabled = true; if (el.checked)', '{ if (el.checked)'),   # pomalá síť: upozornění zůstanou zapnutá proti vůli
+ ('chyti', 'verify_neztratit.js', 'v2/runar-auth.js', 'replace', "  if (document.getElementById('dam-confirm').disabled) return;", '  '),   # pomalá síť: odeslané smazání účtu se tváří jako zrušené
+ ('chyti', 'verify_neztratit.js', 'v2/runar-auth.js', 'replace', '  if (Date.now() - (_authBezi[co] || 0) < 10000) return;\n', ''),   # pomalá síť: dvojí ťuknutí = dvě žádosti o kód
+ ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', 'tl.disabled = true;   // druhé ťuknutí', '// druhé ťuknutí'),   # pomalá síť: datum v appce a v databázi se rozejdou
+ ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', "document.getElementById('br-send').disabled = posila;", "document.getElementById('br-send').disabled = false;"),   # pomalá síť: hlášení odejde dvakrát
+ ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', 'var dalsi = pole.value !== psano;', 'var dalsi = false;'),   # pomalá síť: druhé rozepsané hlášení zmizí
  ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', ".journey-pr,.redeem-input{font-size:var(--pole);}", ".journey-pr{font-size:var(--pole);}"),   # kód pod 16 px: iPhone přiblíží
  ('chyti', 'verify_vstupy.js', 'v2/runar-reporter.js', 'replace', "'font-size:16px;margin-top:4px}'", "'font-size:14px;margin-top:4px}'"),   # hlášení pod 16 px
  ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', ".redeem-row{display:flex;flex-wrap:wrap;", ".redeem-row{display:flex;"),   # kód na úzkém telefonu není vidět celý

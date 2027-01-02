@@ -243,7 +243,7 @@
     flag.textContent = cap.text ? (L('report_flagging') + '\n' + cap.text) : '';
     flag.style.display = cap.text ? 'block' : 'none';
     curType = ''; setStatus('');
-    document.getElementById('br-send').disabled = false;
+    document.getElementById('br-send').disabled = posila;
     Array.prototype.forEach.call(document.querySelectorAll('.br-type'), function (b) { b.classList.remove('on'); });
     document.getElementById('br-repl-wrap').classList.add('br-hide');
     panel.classList.add('on');
@@ -264,6 +264,8 @@
     document.getElementById('br-form').classList.remove('br-hide');
   }
 
+  // Dokud hlášení odchází (až 10 s), jde okno zavřít a psát další: odejde jen jednou a nový text se nesmaže (2027-01-02).
+  var posila = false;
   function submit() {
     if (!curType) { setStatus(L('report_need_type')); return; }
     var rep = {
@@ -288,14 +290,17 @@
     };
     // 2026-12-30: „Sent“ až po odpovědi databáze (do té doby hned, i když hlášení neodešlo); druhé klepnutí mezitím nic neposílá; když nejde
     // odeslat ani uložit, okno zůstane otevřené s textem.
-    var tl = document.getElementById('br-send'), q = readQueue(), ulozeno;
+    var tl = document.getElementById('br-send'), q = readQueue(), ulozeno, pole = document.getElementById('br-msg'), psano = pole.value;
     q.push(rep); ulozeno = writeQueue(q);
-    tl.disabled = true;
+    tl.disabled = posila = true;
     (navigator.onLine ? posli(rep) : Promise.resolve(false)).then(function (ok) {
       if (ok === null) { writeQueue(readQueue().filter(function (x) { return x.client_uuid !== rep.client_uuid; })); ulozeno = false; }   // odmítnuté: text zůstává v okně
-      tl.disabled = ok || ulozeno;   // odesláno: tlačítko zůstane vypnuté, než se panel zavře (druhé klepnutí poslalo totéž znovu)
+      var dalsi = pole.value !== psano;
+      posila = false;
+      tl.disabled = (ok || ulozeno) && !dalsi;   // odesláno: tlačítko zůstane vypnuté, než se panel zavře (druhé klepnutí poslalo totéž znovu)
       setStatus(L(ok ? 'report_sent' : ulozeno ? 'report_saved' : 'err_save_failed'));
-      if (ok || ulozeno) { smazText(); setTimeout(closePanel, 1200); }
+      if (ok || ulozeno) { if (!dalsi) { smazText(); setTimeout(function () { if (!pole.value) closePanel(); }, 1200); } }
+      else if (!panel.classList.contains('on')) showToast(L('err_save_failed'));   // zavřené okno: hlášku by nikdo neviděl
     });
   }
   // Jedno hlášení do databáze; true = je tam (23505 = duplicitni client_uuid, uz odeslano) a z fronty zmizí; null = databáze ho odmítla kvůli

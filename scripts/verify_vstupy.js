@@ -9,6 +9,8 @@
 //     po úspěchu nezmizí, ani když se píše, než první projde · (D) žádné pole, kam člověk píše, nemá písmo pod 16 px a kód se vejde celý i na 320 px.
 // (E) odkaz otevřený uvnitř Instagramu, Facebooku a podobných appek: přihlášení nabídne jen kód na e-mail, Google tam končí chybou 403
 //     (2027-01-01); v běžném prohlížeči a v appce z plochy je obojí.
+// (F) kus kódu a velmi dlouhé slovo (vložený odkaz) ve jménech, otázce, poznámkách i textech: kód se ukáže jako text a stránka se na 320 px
+//     neroztáhne do strany (2027-01-02: runa dne, životní runa, deník i čtení šly roztáhnout).
 // Neumí: skutečný iPhone (přiblížení se pozná jen podle velikosti písma, které ho spouští).
 //   node scripts/verify_vstupy.js
 'use strict';
@@ -24,7 +26,7 @@ const PODVRH = (h) => `(function () { var psane = {}, g = Storage.prototype.getI
 const PROJDI = `(async () => { var spi = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, v = { pady: [] }, zkus = function (n, f) { try { f(); } catch (e) { v.pady.push(n + ': ' + e.message); } };
   v.start = typeof startHotov !== 'undefined' && !!startHotov && !document.querySelector('.uvod');
   for (var z of ['reading', 'liferune', 'collection', 'journal']) { zkus(z, function () { showAppTab(z); }); await spi(150); if (!document.getElementById('apane-' + z).getClientRects().length) v.pady.push(z + ' není vidět'); }
-  for (var i = 0; i < 80 && !_jNacteno && !_jChyba; i++) await spi(100);   // deník přijde až z databáze
+  for (var i = 0; i < 80 && v.start && !_jNacteno && !_jChyba; i++) await spi(100);   // deník přijde až z databáze
   for (var b of [].slice.call(document.querySelectorAll('#journal-list .j-row'))) { zkus('záznam', function () { otevriZaznam(b.getAttribute('data-k')); }); await spi(50); }
   v.radku = document.querySelectorAll('#journal-list .j-row').length;
   // Účet se musí opravdu načíst a jazyk být známý: chybu při načítání profilu appka spolkne, sama o sobě by nebyla vidět.
@@ -96,6 +98,26 @@ const PROJDI = `(async () => { var spi = function (ms) { return new Promise(func
         const ma = !uvnitr[jm]; if (v.ua !== ua || v.google !== ma || v.nebo !== ma || !v.email) vady[jm] = v;
       }
       ok('(E) uvnitř Instagramu a Facebooku se nabídne jen kód na e-mail, v běžném prohlížeči i Google', !Object.keys(vady).length, vady);
+    }),
+    pust.bind(null, '(F)', async () => {
+      const KOD = '<img src=x onerror=window.__zle=1>', vady = {};
+      await Promise.all([['kod', KOD + ' $& {n}'], ['dlouhe', 'https://example.com/' + 'W'.repeat(300)]].map(async ([druh, T]) => {
+        const jm = T.slice(0, 40), R0 = { user_id: UID, lang: 'en', drawn_at: new Date(Date.now() - 864e5).toISOString(), note: T, note_later: T, deep_text: '', question: T.slice(0, 160), follow_up: [{ id: 'a', q: T.slice(0, 160), a: T }] };
+        const radky = [Object.assign({ id: 'aaaaaaaa-0000-4000-8000-000000000001', rune_name: 'Fehu', rune_glyph: 'ᚠ', short_text: T, area: T.slice(0, 60) }, R0), Object.assign({ id: 'aaaaaaaa-0000-4000-8000-000000000002', rune_name: 'NORNS', rune_glyph: '✦', short_text: 'ᚠ FEHU', area: 'spread' }, R0, { deep_text: T })];
+        const s = await situace({ ulozena: 3600, profil: { tier: 'premium', is_tester: true, name: jm, norse_name: jm, life_rune_text: T, life_rune_lang: 'en', life_rune_number: 1, name_lore_text: T, name_lore_for: jm, name_lore_count: 1 },
+          odpoved: (u, m) => /rest.v1.readings/.test(u) && m === 'GET' ? { telo: radky } : /rest.v1.rune_day/.test(u) && m === 'GET' ? { telo: [{ den: new Date().toISOString().slice(0, 10), rune: 'Isa', lang: 'en', text: T, note: T, note_later: null }] } : null });
+        await s.c('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
+        const v = await beh(s, `var ce = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, o = { mist: 0, siroko: [], T: ${JSON.stringify(T)} }; callProxy = async function () { return { text: o.T, reading_id: 'x' }; }; questionConsentAt = 'x';
+          var krok = async function (n, f) { await f(); await ce(350); o.mist++; var w = document.documentElement.scrollWidth; if (w > 321) o.siroko.push(n + ' ' + w); };
+          await krok('Rúnar', function () { showAppTab('runar'); }); await krok('menu', function () { openSidePanel(); }); closeSidePanel(); await krok('runa dne', function () { showAppTab('runeday'); }); await krok('životní runa', function () { showAppTab('liferune'); });
+          showAppTab('journal'); for (var i = 0; i < 100 && document.querySelectorAll('#journal-list .j-row').length < 3; i++) await ce(50); var k = [].map.call(document.querySelectorAll('#journal-list .j-row'), function (x) { return x.getAttribute('data-k'); }); o.zaznamu = k.length; await krok('deník', function () {});
+          for (var x of k) { await krok('záznam', function () { otevriZaznam(x); }); zavriZaznam(); }
+          await krok('čtení', async function () { showAppTab('reading'); document.getElementById('r-question').value = o.T.slice(0, 160); startReading(); document.querySelectorAll('#reader-grid .rb')[3].click(); await readRune(); });
+          await krok('Ask', async function () { document.getElementById('ask-input').value = o.T.slice(0, 160); await askRunar(); o.ask = document.querySelector('.ask-question').textContent === o.T.slice(0, 160); }); await krok('jména', function () { openNamesEdit(); });
+          o.kod = !!window.__zle || document.querySelectorAll('img[src="x"]').length; delete o.T; return o;`);
+        if (v.EXC || v.mist !== 11 || v.zaznamu !== 3 || v.siroko.length || v.kod || !v.ask) vady[druh] = v;
+      }));
+      ok('(F) kus kódu a dlouhé slovo v textech: nic se nespustí a stránka se neroztáhne', !Object.keys(vady).length, vady);
     }),
   ]];
   await Promise.all(davky.map(async (d) => { for (const f of d) await f(); }));

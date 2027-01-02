@@ -753,7 +753,9 @@ function _syncPrivacyUI() {
 }
 
 // Checkbox checked = keep helping (opted in); unchecked = opt out.
-function onOptOutToggle(cb) { setAnalyticsOptOut(!cb.checked); }
+// Přepínač, který se ukládá, je do odpovědi vypnutý (2027-01-02, tady i u souhlasů s otázkou a upozornění): na pomalé síti druhé ťuknutí poslalo
+// opačnou volbu, a když zápisy dorazily v jiném pořadí, databáze držela něco jiného, než appka ukazovala.
+async function onOptOutToggle(cb) { cb.disabled = true; try { await setAnalyticsOptOut(!cb.checked); } finally { cb.disabled = false; } }
 // 2026-09-25: přepínač čočky životní runy odešel (onLifeLensToggle · setLifeRuneInReadings · _syncLifeLensUI) — čočka vypnutá,
 // životní runa jen na dotaz v Asku (KUKY). Důvod u _lensContext v runar-character.js (RUNAR_DECISIONS 2026-09-25 (7)).
 
@@ -830,6 +832,7 @@ function _qConsentOnInput(pole) { if (pole && pole.value.trim() && _needsQuestio
 async function onQuestionConsent(cb) {
   if (!cb.checked) return;
   if (!currentUser) { cb.checked = false; return; }
+  cb.disabled = true;
   var stamp = new Date().toISOString();
   try {
     var r = await sb.from('user_profiles').update({ question_consent_at: stamp }).eq('id', currentUser.id).select('id');
@@ -840,9 +843,11 @@ async function onQuestionConsent(cb) {
     _syncPrivacyUI();
     showToast(t('qconsent_saved'), 'ok');
   } catch (e) { cb.checked = false; showToast(t('optout_err'), 'err'); }
+  finally { cb.disabled = false; }
 }
 async function onQuestionConsentToggle(cb) {
   if (cb.checked || !currentUser) return;
+  cb.disabled = true;
   try {
     var r = await sb.from('user_profiles').update({ question_consent_at: null }).eq('id', currentUser.id).select('id');
     if (r.error) throw r.error;
@@ -853,6 +858,7 @@ async function onQuestionConsentToggle(cb) {
     _syncPrivacyUI();
     showToast(t('qconsent_withdrawn'), 'ok');
   } catch (e) { cb.checked = true; showToast(t('optout_err'), 'err'); }
+  finally { cb.disabled = false; }
 }
 
 function updateSidePanel() {
@@ -979,11 +985,11 @@ async function sendLine() {
     if (res.status === 401 && _prihlaseniVyprselo(401)) { closeLine(); return; }
     const d = await res.json().catch(function () { return {}; });
     if (!res.ok || !d.ok) throw new Error(d.error || ('http ' + res.status));
-    if (ta) ta.value = '';
-    closeLine();
+    if (ta && ta.value.trim() === text) { ta.value = ''; closeLine(); }   // co člověk mezitím připsal, zůstane i s oknem (2027-01-02)
     showToast(t('line_sent'), 'ok');
   } catch (e) {
     setSt('st-line', t('line_err'));
+    if (!document.getElementById('line-modal').classList.contains('open')) showToast(t('line_err'));   // okno mezitím zavřené: hlášku by neviděl (2027-01-02)
   } finally {
     if (btn) btn.disabled = false;
   }

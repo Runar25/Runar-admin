@@ -13,6 +13,7 @@
 // (U) překlep v datu narození jde opravit, dokud text životní runy nevznikl; neuložená změna nechá platit staré datum ·
 // (Z) účet, kterému se při přihlášení nezaložil profil, ho dostane při dalším spuštění; nejde-li to, appka to řekne a datum nehlásí jako uložené ·
 // (V) prohlížeč, který ukládat nedovolí, i plné úložiště: appka nastartuje, jazyk i oslovení jdou přepnout.
+// (Ú) pomalá síť: co člověk píše, zavírá nebo přepíná, než odpověď přijde (zpráva Rúnarovi, hlášení, souhlasy, upozornění, smazání účtu, datum, kód).
 // Neumí: skutečné upozornění a gesto zpět na telefonu.
 //   node scripts/verify_neztratit.js
 'use strict';
@@ -276,6 +277,39 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
         await sleep(1500); videl.push(await s.ev(`typeof window.__stara === 'undefined'`));
       }
       ok('(T) výzva „nová verze“ appku obnoví, i když se právě zavírá panel', videl.join() === 'true,true', { videl });
+    }),
+    // Pomalá síť (2027-01-02): odpověď se drží, dokud ji zkouška nepustí, a člověk mezitím píše, zavírá a ťuká dál.
+    pust.bind(null, '(Ú)', async () => {
+      const b = db({ is_tester: true, tester_consent_at: '2026-01-01T00:00:00Z', question_consent_at: null, norse_name: 'Sigrún' }), hlaseni = [];
+      const s = await situace({ ulozena: 3600, odpoved: (u, m, telo) => /send-line/.test(u) ? { telo: { ok: true } } : /bug_reports/.test(u) && m === 'POST' ? (hlaseni.push(JSON.parse(telo).message), { kod: 201, telo: [] }) : b.odpoved(u, m, telo) });
+      await s.ev(POMOC);
+      await s.ev(`(function () { var f = window.fetch; window.drzi = null; window.cekaji = []; window.fetch = function (u) { var a = arguments, z = String((u && u.url) || u); if (!drzi || !drzi.test(z)) return f.apply(window, a);
+        return new Promise(function (ok, ne) { cekaji.push(function (spadni) { spadni ? ne(new TypeError('Failed to fetch')) : f.apply(window, a).then(ok, ne); }); }); };
+        window.drz = function (re) { drzi = re; cekaji.length = 0; }; window.drzeno = function (n) { return cekejNa(function () { return cekaji.length >= (n || 1); }, 9000); }; window.pole = function (i) { return document.getElementById(i); }; })(); 1`);
+      const l = await beh(s, `var o = {}; openLine(); pole('line-text').value = 'first'; drz(/send-line/); var p = sendLine(); await drzeno(); pole('line-text').value = 'first and more'; drzi = null; cekaji[0](); await p; await cekej(100);
+        o.text = pole('line-text').value; o.okno = pole('line-modal').classList.contains('open'); o.rekl = toasty.indexOf(t('line_sent')) >= 0; toasty.length = 0;
+        pole('line-text').value = 'first and more'; drz(/send-line/); p = sendLine(); await drzeno(); closeLine(); drzi = null; cekaji[0](true); await p; o.nezdar = toasty.indexOf(t('line_err')) >= 0; o.zustal = pole('line-text').value; await cekej(700); return o;`);
+      ok('(Ú) zpráva Rúnarovi: co člověk připsal při odesílání, zůstane, a nezdar se dozví i se zavřeným oknem', l.text === 'first and more' && l.okno && l.rekl && l.nezdar && l.zustal === 'first and more', l);
+      const h = await beh(s, `var o = {}, typ = function () { document.querySelectorAll('.br-type')[0].click(); }; pole('br-btn').click(); typ(); pole('br-msg').value = 'one'; drz(/bug_reports/); pole('br-send').click(); await drzeno(); pole('br-ov').click(); await cekej(700);
+        pole('br-btn').click(); typ(); pole('br-send').click(); await cekej(200); o.dvakrat = cekaji.length; pole('br-msg').value = 'two'; drzi = null; cekaji.forEach(function (x) { x(); }); await cekejNa(function () { return pole('br-status').textContent; }, 5000); await cekej(1600);
+        o.text = pole('br-msg').value; o.okno = pole('br-ov').classList.contains('on'); o.lze = !pole('br-send').disabled; pole('br-msg').value = ''; window._reportZavri(); await cekej(700); return o;`);
+      ok('(Ú) hlášení: druhé, psané při odesílání prvního, zůstane v okně a první neodejde dvakrát', h.text === 'two' && h.okno && h.lze && h.dvakrat === 1 && hlaseni.join() === 'one', { h, hlaseni });
+      const q = await beh(s, `var o = {}; testerConsentAt = null; questionConsentAt = null; analyticsOptOut = false; _syncPrivacyUI(); _showQuestionConsent(pole('r-question')); var cb = pole('q-consent-cb');
+        drz(/user_profiles/); cb.click(); await drzeno(); cb.click(); await cekej(100); drzi = null; cekaji.forEach(function (x) { x(); }); await cekejNa(function () { return questionConsentAt; }, 5000); await cekej(200); o.souhlas = !!questionConsentAt; o.skrt = cb.checked;
+        cb = pole('sp-optout-toggle'); drz(/user_profiles/); cb.click(); await drzeno(); cb.click(); await cekej(200); o.zapisu = cekaji.length; drzi = null; cekaji.slice().reverse().forEach(function (x, i) { setTimeout(x, i * 400); }); await cekej(1500); o.skrt2 = cb.checked; o.appka = analyticsOptOut; return o;`);
+      ok('(Ú) souhlasy: dokud se volba ukládá, druhé ťuknutí ji nepřevrátí a databáze, appka i zaškrtnutí říkají totéž', q.souhlas && q.skrt && q.appka === b.d.analytics_opt_out && q.skrt2 === !q.appka, { q, db: b.d.analytics_opt_out });
+      const r = await beh(s, `var o = { vypnuti: 0 }, z = rodPushZapni, v = rodPushVypni; rodPushZapni = function () {}; rodPushVypni = function () { o.vypnuti++; }; _rodPush.stav = 'off'; _rodPushKresli(); var cb = document.querySelector('#rod-push input'); cb.click(); cb.click(); rodPushZapni = z; rodPushVypni = v;
+        o.zpet = (_rodPushKresli(), !document.querySelector('#rod-push input').disabled); return o;`);
+      ok('(Ú) upozornění: druhé ťuknutí při zapínání ho nenechá zapnuté proti vůli', r.vypnuti === 0 && r.zpet, r);
+      const d = await beh(s, `var o = {}; openDeleteModal(); drz(/delete-account/); var p = confirmDeleteAccount(); await drzeno(); pole('dam-cancel').click(); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); o.okno = pole('delete-account-modal').classList.contains('open');
+        drzi = null; cekaji[0](true); await p; o.chyba = vid('dam-error'); pole('dam-cancel').click(); o.pak = pole('delete-account-modal').classList.contains('open'); await cekej(700); return o;`);
+      ok('(Ú) smazání účtu: odeslaná žádost se netváří jako zrušená, po nezdaru okno zavřít jde', d.okno && d.chyba && !d.pak, d);
+      const n = await beh(s, `var o = {}; readerUser.d = readerUser.m = null; _lifeRuneText = null; showAppTab('liferune'); await cekej(200); pole('tree-dob-d').value = '5'; pole('tree-dob-m').value = '5'; drz(/user_profiles/); var p1 = setTreeDOB(); await drzeno(); pole('tree-dob-d').value = '6'; var p2 = setTreeDOB(); await cekej(200);
+        o.zapisu = cekaji.length; drzi = null; cekaji.slice().forEach(function (x, i) { x(i === 0); }); await p1; await p2; o.den = readerUser.d; return o;`);
+      ok('(Ú) datum narození: dokud se ukládá, druhé ťuknutí nic neposílá a appka nemá jiné datum než databáze', n.zapisu === 1 && (n.den || null) === b.d.dob_day, { n, db: b.d.dob_day });
+      const k = await beh(s, `var o = {}; openAuthModal(); pole('auth-email').value = 'test@example.com'; drz(/auth.v1.otp/); var p1 = sendLoginCode(); await drzeno(); var p2 = sendLoginCode(); await cekej(300); o.zadosti = cekaji.length; drzi = null; cekaji.forEach(function (x) { x(); }); await p1; await p2; await cekej(300);
+        pole('auth-code').value = '123456'; drz(/auth.v1.verify/); p1 = verifyLoginCode(); await drzeno(); p2 = verifyLoginCode(); await cekej(300); o.overeni = cekaji.length; cekaji.forEach(function (x) { x(true); }); drzi = null; await p1; await p2; o.chyba = txt('st-auth') === t('auth_offline'); pole('auth-code').value = '123456'; drz(/auth.v1.verify/); p1 = verifyLoginCode(); o.znovu = await drzeno(); cekaji.forEach(function (x) { x(true); }); await p1; closeAuthModal(); return o;`);
+      ok('(Ú) přihlášení: dvojí ťuknutí pošle jednu žádost o kód a jedno ověření, po nezdaru jde zkusit znovu', k.zadosti === 1 && k.overeni === 1 && k.chyba && k.znovu, k);
     }),
   ]];
   for (const d of davky) await Promise.all(d.map((f) => f()));

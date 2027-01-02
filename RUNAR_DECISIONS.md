@@ -171,3 +171,12 @@
 - **Hranice:** zdarma jen u veřejného repa (po převodu na soukromé 2 000 minut měsíčně, Windows dvojnásob, BACKLOG). Dvě kontroly (`JEN_DOMA`) potřebují tenhle počítač a běží tu po nahrání. Zkouška nesmí čekat pevný čas, tamní stroje jsou pomalejší.
 - **Nosič:** `scripts/utils/utoky_github.py` (`--dluh` ve smoke ㊵, samotest), `scripts/utils/nahraj.py`, `.github/workflows/zkousky-kontrol.yml`.
 - Affected doc(s): `docs/pravidla.md`. Postup údržby, BACKLOG a paměť o nahrávání změnil už commit d2f3268 (1. 1.).
+
+## 2027-01-02 (2) — Pozdní odpověď na pomalé síti nepřepíše, co člověk mezitím udělal
+
+- **Rozhodl:** CODE-tune v kole hledání děr (owner 2027-01-02, pokyn: *„pokračuj v hledání dalších děr a oprav je“*).
+- **Co:** okno a text se po úspěchu smažou jen tehdy, když je člověk mezitím nezměnil (zpráva Rúnarovi, hlášení, kód z karty); nezdar se zavřeným oknem řekne toast. Přepínač, který se ukládá, je do odpovědi vypnutý (soukromí, otázka, upozornění). Odeslané smazání účtu nejde zavřít, jako by se zrušilo. Druhé ťuknutí neposílá totéž znovu (hlášení, datum narození, kód na e-mail nejdéle 10 s).
+- **Vložený odkaz nebo dlouhé slovo** se v appce zlomí; do té doby roztáhly stránku telefonu do strany (runa dne, životní runa, deník, čtení).
+- **Hranice:** hlídá se v Chromu se zadrženou odpovědí a s `RUNAR_POMALU=1200,3`; skutečná slabá síť na telefonu nezkoušena. Kredity ze dvou zařízení naráz se srovnají až po návratu do appky.
+- **Nosič:** `scripts/verify_neztratit.js` (Ú), `scripts/verify_vstupy.js` (F), 11 podstrčených chyb v `scripts/protipriklady.py`.
+- Affected doc(s): `RUNAR_BACKLOG.md`.
