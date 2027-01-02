@@ -182,9 +182,9 @@ From the approved first sheet (entry sections 2, 3, 5). First what the tension i
 The places are a garden, a shoulder out in the cold, a row of seats: none is a kitchen, and none is used by Kenaz or Hagalaz. Four blind readers. **Error of the first version:** the readers were told the meaning before they judged, so nobody noticed that the second cup says nothing by itself. Two readers this time first said what they see; the last two were not told at all that it is about a gift. All four had project background in view and said so, so none was fully blind. Approved images of Hagalaz got 17 from them every time, the refused one 15 to 17.
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
-| 43 | image · Gebo · 3.1a · v3 (replaces the soup) · V4 · proposal · package be0173cdfc — *The garden has given more than you can eat, and the neighbour is by the fence.* | 2027-01-02 | 🔶 V-233, recommended · 16, the best of four wordings, read as *is out by the fence* (17 words, so *out* went); the reader by themselves: *Do I offer some, or is that odd?*; *has given* a little solemn; sharing comes to mind first, asking second | this record |
-| 44 | image · Gebo · 3.2a · v3 (tunes #23) · V4 · proposal · package be0173cdfc — *Someone lays a coat over your shoulders and stands there in a sweater.* | 2027-01-02 | 🔶 V-233, recommended · the owner: it may be · 17 · 17 · 17 · 18; without *just*, which pushed towards guilt; the reader by themselves: *Can I accept this?*; the nearest way to give back is the coat itself | this record |
-| 45 | image · Gebo · 3.3a · v3 (replaces the second cup) · V4 · proposal · package be0173cdfc — *Someone has saved you the seat beside them again, and neither of you ever mentioned it.* | 2027-01-02 | 🔶 V-233, recommended · 17 · 19, the highest of all Gebo images; the reader by themselves: *Is this a thing now? Do they expect me?*, and as the two losses: it becomes a duty, or it stops | this record |
+| 43 | image · Gebo · 3.1a · v3 (replaces the soup) · V4 · proposal · package be0173cdfc — *The garden has given more than you can eat, and the neighbour is by the fence.* | 2027-01-02 | 🔶 V-234, recommended · 16, the best of four wordings, read as *is out by the fence* (17 words, so *out* went); the reader by themselves: *Do I offer some, or is that odd?*; *has given* a little solemn; sharing comes to mind first, asking second | this record |
+| 44 | image · Gebo · 3.2a · v3 (tunes #23) · V4 · proposal · package be0173cdfc — *Someone lays a coat over your shoulders and stands there in a sweater.* | 2027-01-02 | 🔶 V-234, recommended · the owner: it may be · 17 · 17 · 17 · 18; without *just*, which pushed towards guilt; the reader by themselves: *Can I accept this?*; the nearest way to give back is the coat itself | this record |
+| 45 | image · Gebo · 3.3a · v3 (replaces the second cup) · V4 · proposal · package be0173cdfc — *Someone has saved you the seat beside them again, and neither of you ever mentioned it.* | 2027-01-02 | 🔶 V-234, recommended · 17 · 19, the highest of all Gebo images; the reader by themselves: *Is this a thing now? Do they expect me?*, and as the two losses: it becomes a duty, or it stops | this record |
 | 46 | image · Gebo · 3.1a · v3 · V4 · proposal · package be0173cdfc — *The garden has given more than you can eat, and there is a light on next door.* | 2027-01-02 | in store · 16; two pictures in one, and 17 words | this record |
 | 47 | image · Gebo · 3.1a · v3 · V4 · proposal · package be0173cdfc — *You have more carrots than you can eat, and the neighbour is out by the fence.* | 2027-01-02 | in store · 15 · 15; clear, a little comic, stays about carrots | this record |
 | 48 | image · Gebo · 3.1a · v3 · V4 · proposal · package be0173cdfc — *There are more carrots in the basket than you can eat, and the neighbour's gate is open.* | 2027-01-02 | ⇄ #47 · 15 · 16 · 13; the gate pushes towards going over | this record |
@@ -201,7 +201,7 @@ The places are a garden, a shoulder out in the cold, a row of seats: none is a k
 | 59 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *The ladder leans on the fence, and both gardens have begun to use it.* | 2027-01-02 | ❌ by the judges, the owner has not seen it · 11 · 13; gardens do not use ladders | this record |
 | 60 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *The path to your door is clear of snow again, and no one was ever asked.* | 2027-01-02 | ❌ by the judges, the owner has not seen it · 12; sounds like a complaint | this record |
 
-**What lies under the three images** (🔶 V-233):
+**What lies under the three images** (🔶 V-234; three cells changed after Gemini: habits under the garden and the seat, body under the coat):
 
 **garden** · tension 3.1a · *shared by the stages:* Something is there to give, and nobody has asked for it.
 | stage | the same move in a life |
@@ -209,7 +209,7 @@ The places are a garden, a shoulder out in the cold, a row of seats: none is a k
 | relationships | Someone has gone quiet, and a visit comes to mind before any word from them. |
 | work and creating | A part of someone else's work could be made lighter, and they have not said it is heavy. |
 | direction and decisions | An offer is ready, and it is not known whether it is wanted. |
-| me and my habits | A small favour comes to mind, and often stays a thought. |
+| me and my habits | It is easier to bring something than to ask whether it is wanted. |
 | body and energy | There is still strength at the end of the day, and someone else is still carrying. |
 | only in the head | Do they have enough of their own? |
 
@@ -219,8 +219,8 @@ The places are a garden, a shoulder out in the cold, a row of seats: none is a k
 | relationships | A kindness is done, and it is plain that it cost something. |
 | work and creating | Somebody has quietly taken over a part of the work, and their own is still waiting. |
 | direction and decisions | Someone gives up their turn, and the way is suddenly free. |
-| me and my habits | *You shouldn't have* is said before the thing has been looked at. |
-| body and energy | The warmth is felt at once, and so is the wish to give it back. |
+| me and my habits | “You shouldn't have” is said before the thing has been looked at. |
+| body and energy | The warmth is felt at once, and so is the wish to do something in return. |
 | only in the head | Are they cold now? |
 
 **seat** · tension 3.3a · *shared by the stages:* It has happened often enough to be counted on, and nobody has promised it.
@@ -229,6 +229,10 @@ The places are a garden, a shoulder out in the cold, a row of seats: none is a k
 | relationships | Two people have begun to count on each other, and neither has said so. |
 | work and creating | It has become clear who does which part, and it was never settled. |
 | direction and decisions | What came about by itself could now be promised. |
-| me and my habits | The same place is taken without a thought. |
+| me and my habits | Each leaves a little room for the other, and neither has mentioned it. |
 | body and energy | The eyes look for them on the way in. |
 | only in the head | Do they expect me? |
+
+**To watch in the readings (third sheet):** **garden** it stays at *bring it at once × ask first* (readers saw *offer × keep*), and *more than you can eat* must not make the gift cost nothing (M1) · **coat** the other side is doing something else in return, never handing the same coat back · **seat** the good side of an unspoken habit stands beside the weight of being expected.
+**For the second wave:** all three images are between people and say *you*; the side that is not a person (work, a place, an animal) comes then.
+**Places (H408):** they differ between the three spheres of one rune; another rune may use a similar one.

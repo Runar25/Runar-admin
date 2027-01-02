@@ -5863,6 +5863,21 @@
      "nejistota"
     ]
    }
+  },
+  "H408": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "kept here and in docs/runy/gebo.zkouseno.md; no new rule is written before Hagalaz, Gebo and Jera are done (H382)",
+   "vyklad": "The place of an image must differ between the three spheres of one rune; between runes a similar place does not matter. A similar image of the same rune goes in store.",
+   "puvod": {
+    "otisk": "657ccd072f55",
+    "kde": [
+     "2027-01-02 18:00 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
