@@ -209,3 +209,13 @@
 - **Hranice:** věty 2, 3 a 5 nehlídá stroj. Jestli pomohly, ukáže, kolikrát owner napíše totéž podruhé (vyhodnotit 2027-01-16).
 - **Nosič:** `scripts/verify_kostra_v4.js` (věta 4), `hooks/claude/runar-zprava-check.py` (věta 6), `scripts/utils/pravidla_mapa.json` (postupy při dotyku), `scripts/verify_doc_length.js` (strop).
 - Affected doc(s): `CLAUDE.md`, `docs/pravidla.md`, `kostra/KOSTRA.md`, `memory/MEMORY.md`, `docs/stav/CODE-tune.md`, `docs/udrzba/2026-12.md`.
+
+## 2027-01-02 (6) — Velký deník je na telefonu rychlý; upozornění na runu dne jdou po deseti naráz
+
+- **Rozhodl:** CODE-tune 2027-01-02 podle ownerova pokynu *„pokračuj v hledání dalších děr a oprav je“*.
+- **Deník:** se 400 záznamy (rok denního používání) se na šestkrát zpomaleném procesoru otvíral 1,0 s a jazyk měnil 1,7 s, protože prohlížeč rozměřoval i řádky mimo obrazovku. Do 999 px je teď vynechá (`content-visibility`); měřeno 0,5 s a 0,5 s. Od 1000 px ne: čára vybraného řádku stojí mimo něj a uřízla by se.
+- **Návrat ze záznamu** se srovná podle řádku, ne podle čísla posuvu: po uložené poznámce se seznam kreslí znovu a výšky nad ním se pohnou.
+- **Upozornění:** `rune-day-push` posílal telefonům po jednom; u tisíce by serveru došel čas a ti na konci by nedostali nic.
+- **Zkoušky hlasu** nezní z reproduktoru (owner 2027-01-02: *„muzes ten hlas zkouset bez toho aby mi sel z repraku nahlas?“*).
+- **Nosič:** `verify_neztratit.js` (Ď), `verify_web_push.js` (5), `scripts/utils/jiny_prohlizec.js` (TICHO).
+- Affected doc(s): `RUNAR_BACKLOG.md`.

@@ -14,6 +14,7 @@
 // (Z) účet, kterému se při přihlášení nezaložil profil, ho dostane při dalším spuštění; nejde-li to, appka to řekne a datum nehlásí jako uložené ·
 // (V) prohlížeč, který ukládat nedovolí, i plné úložiště: appka nastartuje, jazyk i oslovení jdou přepnout.
 // (Ú) pomalá síť: co člověk píše, zavírá nebo přepíná, než odpověď přijde (zpráva Rúnarovi, hlášení, souhlasy, upozornění, smazání účtu, datum, kód).
+// (Ď) deník se 400 čteními: řádky mimo obrazovku se nerozměřují a ze záznamu se člověk vrátí na týž řádek, i když do něj připsal poznámku.
 // Neumí: skutečné upozornění a gesto zpět na telefonu.
 //   node scripts/verify_neztratit.js
 'use strict';
@@ -197,6 +198,16 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
       // Safari a Firefox nechají přehrávač po chybě „hrát“ (2027-01-02); Chrome ne, proto se tu chyba hrajícímu zvuku podstrčí.
       const j3 = await g(`var a = document.getElementById('coll-a'); toasty.length = 0; Object.defineProperty(a, 'error', { configurable: true, get: function () { return { code: 2 }; } }); a.dispatchEvent(new Event('error')); await cekej(200); var o = { ticho: a.paused, stav: _SVICKY.coll._stav().stav, rekl: toasty.length }; delete a.error; return o;`);
       ok('(J) nahrávka, která se přeruší, se netváří, že hraje', j3.ticho === true && j3.stav !== 'jede' && j3.rekl === 1, j3);
+    }),
+    pust.bind(null, '(Ď)', async () => {
+      const D = Array.from({ length: 400 }, (_, i) => ({ id: 'r' + i, rune_name: ['Fehu', 'Isa', 'Kenaz'][i % 3], rune_glyph: 'x', lang: 'en', short_text: 'The ice holds still. '.repeat(i % 7 + 1).replace(/\. (?=T)/g, ', '), area: 'work', note: null, note_later: null, drawn_at: new Date(Date.now() - i * 864e5).toISOString() }));
+      const s = await situace({ ulozena: 3600, profil: { tier: 'premium' }, odpoved: (u, m, telo) => { if (!/\/readings\?/.test(u)) return null; const id = (/[?&]id=eq\.(\w+)/.exec(u) || [])[1], r = D.find((x) => x.id === id);
+        if (m === 'PATCH' && r) { Object.assign(r, JSON.parse(telo)); return { telo: [{ id }] }; } return { telo: r ? [r] : D }; } }); await s.ev(POMOC);
+      const d = await beh(s, `var o = {}, rad = function (k) { return document.querySelector('#journal-list [data-k="' + k + '"]'); }, top = function () { return rad('cr200').getBoundingClientRect().top; }; showAppTab('journal'); await cekejNa(function () { return rad('cr399'); }, 6000); await cekej(200);
+        o.umi = CSS.supports('content-visibility', 'auto') && !!rad('cr0').checkVisibility; o.videt = o.umi && rad('cr1').firstElementChild.checkVisibility({ contentVisibilityAuto: true }); o.daleko = o.umi && rad('cr300').firstElementChild.checkVisibility({ contentVisibilityAuto: true });
+        rad('cr200').scrollIntoView({ block: 'center' }); await cekej(300); var pred = top(); otevriZaznam('cr200'); await cekej(300); zavriZaznam(); await cekej(300); o.zpet = Math.round(top() - pred);
+        pred = top(); otevriZaznam('cr200'); await cekej(200); var n = document.getElementById('jn-cr200'); n.value = 'A long note of my own. '.repeat(8); n.dispatchEvent(new Event('input', { bubbles: true })); await denikUloz('cr200'); o.ulozeno = (_journalCache[200].note || '').length > 50; await cekej(200); zavriZaznam(); await cekej(400); o.poPoznamce = Math.round(top() - pred); return o;`);
+      ok('(Ď) velký deník: řádky mimo obrazovku se nerozměřují, návrat ze záznamu na týž řádek i po uložené poznámce', (!d.umi || (d.videt && !d.daleko)) && Math.abs(d.zpet) <= 2 && d.ulozeno && Math.abs(d.poPoznamce) <= 2, d);
     }),
     pust.bind(null, '(K) (N)', async () => {
       const hlaseni = [], s = await situace({ ulozena: 3600, profil: { is_tester: true }, odpoved: (u, m, telo) => { if (/bug_reports/.test(u) && m === 'POST') { hlaseni.push(telo); return /refused text/.test(telo) ? { kod: 400, telo: { code: '23514', message: 'check' } } : { kod: 201, telo: [] }; } return null; } }); await s.ev(POMOC);

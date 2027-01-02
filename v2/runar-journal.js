@@ -443,7 +443,7 @@ if (typeof window !== 'undefined' && window.addEventListener) window.addEventLis
 function _jSiroky() { return typeof _navSiroky === 'function' && _navSiroky(); }
 function _jRadek(k) { return [].slice.call(document.querySelectorAll('#journal-list .j-row')).find(function (r) { return r.getAttribute('data-k') === k; }); }
 function otevriZaznam(k) {
-  if (!_jStav.ote && !_jSiroky()) _jStav.y = window.scrollY;
+  if (!_jStav.ote && !_jSiroky()) { var odkud = _jRadek(k); _jStav.y = window.scrollY; _jStav.radek = odkud ? { k: k, top: odkud.getBoundingClientRect().top } : null; }
   _jStav.ote = k; renderJournal();
   window.scrollTo(0, 0);
   if (_jSiroky()) {   // předchozí / další: vybraný řádek zůstane v seznamu vidět
@@ -456,6 +456,10 @@ function zavriZaznam() {
   _jStav.ote = ''; _jHlasStop(); renderJournal();
   if (_jSiroky()) return;
   window.scrollTo(0, _jStav.y);
+  // Seznam se po uložené poznámce nebo změně jazyka kreslí znovu a výšky řádků nad otevřeným se pohnou: srovná se podle řádku, ne podle čísla.
+  // Podruhé po nakreslení: řádky mimo obrazovku mají do té chvíle jen odhad výšky (runar-reader.css).
+  var o = _jStav.radek, puv = o && _jRadek(o.k), srovnej = function () { if (puv && !_jStav.ote) window.scrollBy(0, puv.getBoundingClientRect().top - o.top); };
+  srovnej(); requestAnimationFrame(function () { srovnej(); requestAnimationFrame(srovnej); });
   var r = _jRadek(k); if (r) r.focus({ preventScroll: true });
 }
 

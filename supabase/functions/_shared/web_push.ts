@@ -63,3 +63,11 @@ export function vysledekPush(status: number): "ok" | "gone" | "error" {
   if (status === 404 || status === 410) return "gone";
   return "error";
 }
+
+// Nejvýš `naraz` úloh současně (2027-01-02): po jednom trvá tisíc telefonů minuty, serveru dojde čas a ti na konci nedostanou nic.
+// Chyba jedné úlohy ostatní nezastaví.
+export async function poSkupinach<T>(polozky: T[], naraz: number, udelej: (x: T) => Promise<void>): Promise<void> {
+  let i = 0;
+  const pracuj = async () => { while (i < polozky.length) { const x = polozky[i++]; try { await udelej(x); } catch (e) { console.error("poSkupinach: " + String((e as Error).message).slice(0, 120)); } } };
+  await Promise.all(Array.from({ length: Math.min(naraz, polozky.length) }, pracuj));
+}

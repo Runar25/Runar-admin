@@ -6,6 +6,7 @@
 //  1. vapidHlavicka: JWT ES256 ověřený VEŘEJNÝM klíčem z téhož páru (WebCrypto v Node), aud = origin služby, exp = +12 h, k = veřejný klíč;
 //  2. sluzbaOk + regex CHECK z SQL: tytéž adresy projdou a tytéž neprojdou (podvržená doména, http, port, jméno v URL);
 //  3. komuPoslat: kdo dnes táhl, nedostane nic; cizí služba se neposílá, jde mezi mrtvé;
+//  5. poSkupinach: tisíc telefonů se obejde po desítkách, chyba jednoho nezastaví ostatní (2027-01-02);
 //  4. vysledekPush: 2xx ok, 404/410 gone (smazat), ostatní error (nesmazat — výpadek služby nesmí mazat odběry).
 // Stavy čteného: SQL soubor přejmenovaný/smazaný nebo bez CHECK → FAIL s názvem souboru (ne tiché zelené, §19.2).
 // NETVRDÍ: že push služba upozornění opravdu doručí (to ukáže jen telefon — admin „SEND A TEST NOW“ v appce).
@@ -79,6 +80,14 @@ const b64u = (b) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replac
   ok(W.vysledekPush(201) === 'ok' && W.vysledekPush(200) === 'ok', 'vysledekPush: 2xx není ok');
   ok(W.vysledekPush(410) === 'gone' && W.vysledekPush(404) === 'gone', 'vysledekPush: 404/410 není gone (zanikl)');
   for (const s of [400, 401, 403, 413, 429, 500, 503]) ok(W.vysledekPush(s) === 'error', 'vysledekPush: ' + s + ' má být error (nesmazat odběr)');
+
+  // 5. víc telefonů naráz: každý jednou, nejvýš 10 současně, chyba jednoho ostatní nezastaví
+  const hotove = []; let bezi = 0, nejvic = 0; const puvErr = console.error; console.error = () => {};
+  await W.poSkupinach(Array.from({ length: 95 }, (_, i) => i), 10, async (i) => { nejvic = Math.max(nejvic, ++bezi); await new Promise((r) => setTimeout(r, 2)); bezi--; if (i % 9 === 0) throw new Error('x'); hotove.push(i); });
+  await W.poSkupinach([], 10, async () => hotove.push('navic')); console.error = puvErr;
+  ok(hotove.length === 84 && new Set(hotove).size === 84, 'poSkupinach: dokončeno ' + hotove.length + ' z 84, každý má být právě jednou');
+  ok(nejvic === 10, 'poSkupinach: současně ' + nejvic + ', má být 10');
+  ok(/await poSkupinach\(poslat, 10,/.test(fs.readFileSync(path.join(ROOT, 'supabase/functions/rune-day-push/index.ts'), 'utf8')), 'rune-day-push posílá telefonům po jednom');
 
   if (chyby.length) { chyby.forEach((x) => console.log('  ✗ ' + x)); console.log('FAIL web push: ' + chyby.length + ' chyb'); process.exit(1); }
   console.log('OK web push: podpis VAPID ověřen veřejným klíčem, brána služeb v kódu = v SQL (' + (ano.length + ne.length) + ' adres), výběr adresátů a odpovědi služby');

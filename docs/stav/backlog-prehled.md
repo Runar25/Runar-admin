@@ -3,7 +3,7 @@
 Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede <lane>“, jinak první session jmenovaná v položce („—“ = nikdo ji nevede). Datum = nejnovější datum v položce.
 🟡 = bez data, nebo starší než 30 dní. Položku měň v BACKLOGu, tenhle soubor se přeskládá sám (pre-commit).
 
-**Celkem 100 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 43 · CODE-v4 15 · CODE-web 15 · Cowork 1 · — 11 · 🟡 21
+**Celkem 101 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 44 · CODE-v4 15 · CODE-web 15 · Cowork 1 · — 11 · 🟡 21
 
 ## Čeká na ownera (13)
 | lane | naposledy | dní | položka | oddíl | řádek |
@@ -45,7 +45,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tree | 2026-10-14 | 80 🟡 | [tree] Tvé soubory: | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 99 |
 | CODE-tree | 2026-11-14 | 49 🟡 | Strom: popis větve Rúnarovým hlasem — směr schválen, zatím koncept | Tree — pozastavené signály + vrstva významu (konso | 132 |
 
-## CODE-tune (34, nejstarší nahoře)
+## CODE-tune (35, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-tune | — | ? 🟡 | [tune] Úklid kódu appky, na uživatele bez vlivu: | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 84 |
@@ -81,6 +81,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 12 | Menu — co přibude, až bude co ukázat (b026bd00, návrh 2026-10-28 schválen): | Hlášení z appky 2026-10-28 — účet a menu: návrh če | 995 |
 | CODE-tune | 2026-12-21 | 12 | Hlas runy dne — doplněk k 5006ae34 | Hlášení z appky 2026-11-19 — co v tahu nezůstalo h | 1076 |
 | CODE-tune | 2026-12-26 | 7 | Deník runy dne — vlastní zápis | Tree — pozastavené signály + vrstva významu (konso | 152 |
+| CODE-tune | 2027-01-02 | 0 | Až bude lidí hodně (CODE-tune 2027-01-02): | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1092 |
 | CODE-tune | 2027-01-08 | -6 | Vyhodnotit 2027-01-08: uvolněná past na heredoc | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 82 |
 
 ## CODE-v4 (15, nejstarší nahoře)
@@ -129,7 +130,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | — | — | ? 🟡 | 1de2683d — islandská vazba ve čtení (v974): | Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-2 | 1041 |
 | — | — | ? 🟡 | Limit 15 hlasů testera jde souběhem překročit: | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1088 |
 | — | — | ? 🟡 | Hlášení z appky smí vložit i nepřihlášený | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1089 |
-| — | — | ? 🟡 | PAYBACK po převodu repa na soukromé: | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1092 |
+| — | — | ? 🟡 | PAYBACK po převodu repa na soukromé: | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1093 |
 | — | 2026-12-26 | 7 | Strom v appce není | Co testerům napsat dopředu (ať to nehlásí jako chy | 707 |
 | — | 2026-12-28 | 5 | [owner] Asi 50 GB zamčených profilů v Temp | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 88 |
 | — | 2026-12-29 | 4 | Poznámka u čtení v ostrém provozu | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 94 |

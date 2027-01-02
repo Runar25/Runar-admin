@@ -20,8 +20,12 @@ function najdi(druh) {
 
 // Zkoušky hlasu nesmějí znít z reproduktoru (owner 2027-01-02). Firefox ztlumí předvolba, WebKit ji nemá: hlasitost se srazí při každém přehrání.
 // Přehrávání běží dál a stránka vidí hlasitost 1, zkouška tedy měří totéž. `muted` ne: ztlumený zvuk smí hrát i bez ťuknutí a zkouška by to nepoznala.
-const TICHO = `(function () { var m = HTMLMediaElement.prototype, v = Object.getOwnPropertyDescriptor(m, 'volume'), hraj = m.play;
-  m.play = function () { v.set.call(this, 0); return hraj.apply(this, arguments); };
+const TICHO = `(function () { var m = HTMLMediaElement.prototype, v = Object.getOwnPropertyDescriptor(m, 'volume'), src = Object.getOwnPropertyDescriptor(m, 'src'), A = window.Audio;
+  function ztis(a) { v.set.call(a, 0); }
+  ['play', 'load'].forEach(function (f) { var puv = m[f]; m[f] = function () { ztis(this); return puv.apply(this, arguments); }; });   // už před načtením, jinak začátek krátce lupne
+  Object.defineProperty(m, 'src', { configurable: true, enumerable: true, get: src.get, set: function (x) { ztis(this); src.set.call(this, x); } });
+  window.Audio = function (x) { var a = new A(); ztis(a); if (x !== undefined) { a.preload = 'auto'; a.src = x; } return a; }; window.Audio.prototype = A.prototype;
+  ['loadstart', 'play'].forEach(function (u) { document.addEventListener(u, function (e) { if (e.target instanceof HTMLMediaElement) ztis(e.target); }, true); });
   Object.defineProperty(m, 'volume', { configurable: true, get: function () { return 1; }, set: function () {} }); })();`;
 
 // Stejné rozhraní karty jako v Chromu: ev, c (příkazy, které zkoušky opravdu používají), zavri.

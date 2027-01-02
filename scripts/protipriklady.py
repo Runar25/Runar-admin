@@ -67,6 +67,7 @@ PRIPADY = [
  # upozornění na runu dne (CODE-tune 2026-11-18): brána push služeb v kódu pustí port · CHECK v SQL bez lomítka za hostem pustí
  # podvrženou doménu (fcm.googleapis.com.evil…) · podpis s jiným hashem neověří veřejný klíč → všechno musí spadnout
  ('chyti', 'verify_web_push.js', 'supabase/functions/_shared/web_push.ts', 'replace', ' && !u.port && ', ' && '),
+ ('chyti', 'verify_web_push.js', 'supabase/functions/_shared/web_push.ts', 'replace', 'Math.min(naraz, polozky.length)', '1'),   # telefony po jednom, konec fronty nedostane nic
  ('chyti', 'verify_web_push.js', 'sql/2026-11-18_push_odbery.sql', 'replace', 'web\\.push\\.apple\\.com)/', 'web\\.push\\.apple\\.com)'),
  ('chyti', 'verify_web_push.js', 'supabase/functions/_shared/web_push.ts', 'replace', '{ name: "ECDSA", hash: "SHA-256" }, klic', '{ name: "ECDSA", hash: "SHA-384" }, klic'),
  # ㊈ hlídání provozu (CODE-tune 2026-10-14): práh selhání modelu desetkrát vyšší — upozornění by nepřišlo
@@ -963,6 +964,8 @@ PRIPADY = [
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "  if (btn.disabled) return;   // Enter podruhé", "  // Enter podruhé"),   # Enter dvakrát = dva pokusy
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "      if (input.value) return;   // píše se další kód", "      // píše se další kód"),   # druhá karta: sekce zmizí pod rukama
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "if (input.value === code) input.value = '';", "input.value = '';"),   # pomalá síť: rozepsaný další kód smaže úspěch prvního
+ ('chyti', 'verify_neztratit.js', 'v2/runar-journal.js', 'replace', 'if (puv && !_jStav.ote) window.scrollBy(', 'if (false) window.scrollBy('),   # velký deník: po poznámce se člověk vrátí jinam
+ ('chyti', 'verify_neztratit.js', 'v2/runar-reader.css', 'replace', '{content-visibility:auto;', '{'),   # velký deník: rozměřuje se celý
  ('chyti', 'verify_neztratit.js', 'v2/runar-svicka.js', 'replace', "[a, 'error', naChybu], ", ''),   # Safari a Firefox: nota svítí, i když nahrávka nedorazila
  ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-app.js', 'replace', '(_SP_KRESBA[m[1]] || escapeHtml(m[1]))', 'escapeHtml(m[1])'),   # iPhone kreslí obálku v nabídce barevně
  ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', '.appka{overflow-wrap:break-word;}', ''),   # vložený odkaz roztáhne stránku do strany

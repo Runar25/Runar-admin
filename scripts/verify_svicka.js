@@ -24,7 +24,7 @@ const MERIC = `var cekej = function (ms) { return new Promise(function (r) { set
  var tukni = function (e, jmeno, v, kdy, p) { e.click(); hybe(p, 'notaBlik', jmeno, v, 'ťuknutí, ' + kdy); };
  // společné za hlasu: hraje, světlo je tam, kde hlas, čas stojí za čarou a v její výšce
  var zaHlasu = async function (jmeno, p, v) { var a = document.getElementById(p + '-a'), stopa = document.querySelector('#' + p + '-sv .svp-stopa'), cas = document.getElementById(p + '-cas');
-   for (var i = 0; i < 60 && !(a.currentTime > 0.5); i++) await cekej(100);
+   for (var i = 0; i < 60 && !(a.currentTime > 0.5 && a.duration > 0); i++) await cekej(100);   // WebKit zná délku někdy až po začátku (2027-01-02)
    if (a.paused || !(a.currentTime > 0.5)) { v.push(jmeno + ': hlas po ťuknutí na notu nehraje'); return false; }
    await cekej(500); hybe(p, 'notaDech', jmeno, v, 'hlasu'); if (_SVICKY[p]._stav().stav !== 'jede') v.push(jmeno + ': hlas hraje a čára to neukazuje');
    var x = parseFloat(getComputedStyle(stopa).getPropertyValue('--p')), q = a.currentTime / a.duration; if (!(x > 0) || Math.abs(x - q) > 0.05) v.push(jmeno + ': světlo je jinde než hlas (' + x + ' proti ' + q.toFixed(3) + ')');

@@ -1075,6 +1075,9 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .j-row{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:center;width:100%;padding:15px 0;background:none;border:0;border-bottom:1px solid rgba(46,74,112,.38);color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative;}
 .j-row:last-child{border-bottom:0;} .j-row:hover .jcard-name{color:var(--white);}
 .j-row:focus-visible,.j-tab:focus-visible,.j-rozbal:focus-visible,.j-zrus:focus-visible,.j-next button:focus-visible{outline:1px solid rgba(255,191,0,.55);outline-offset:-1px;}
+/* Telefon: řádky mimo obrazovku prohlížeč nerozměřuje (2027-01-02). Se 400 záznamy se deník na pomalém telefonu otvíral sekundu a jazyk měnil
+   skoro tři. Od 1000 px ne: čára vybraného řádku stojí mimo něj a uřízla by se. 62 px = obsah běžného řádku, než ho prohlížeč poprvé nakreslí. */
+@media screen and (max-width:999px){#journal-list .j-row{content-visibility:auto;contain-intrinsic-size:auto 62px;}}
 .j-pic{display:flex;align-items:center;justify-content:center;width:48px;min-height:52px;color:var(--gold);}
 .j-pic > .rune-svg{width:42px;height:auto;}
 .j-pic .vt{--vt-c:14px;--vt-m:3px;margin:0;transition:none;} .j-pic .vt-horseshoe,.j-pic .vt-yggdrasil{--vt-c:11px;--vt-m:2px;}

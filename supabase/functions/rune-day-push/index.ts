@@ -11,7 +11,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.117.3";
 import { vsechny } from "../_shared/stranky.ts";
 import { SERVER_KLIC } from "../_shared/klic.ts";
 import { jeAdmin } from "../_shared/admini.ts";
-import { komuPoslat, vapidHlavicka, vapidKlic, vysledekPush } from "../_shared/web_push.ts";
+import { komuPoslat, vapidHlavicka, vapidKlic, vysledekPush, poSkupinach } from "../_shared/web_push.ts";
 import type { Odber } from "../_shared/web_push.ts";
 
 const cors = {
@@ -73,7 +73,7 @@ serve(async (req) => {
     if (!zkouska) {
       const klic = await vapidKlic(pub, priv);
       const tedS = Math.floor(Date.now() / 1000);
-      for (const o of poslat) {
+      await poSkupinach(poslat, 10, async (o) => {
         try {
           const r = await fetch(o.endpoint, { method: "POST", headers: {
             "Authorization": await vapidHlavicka(o.endpoint, klic, pub, subject, tedS),
@@ -91,7 +91,7 @@ serve(async (req) => {
         } catch (e) {
           v.chyb++; v.chyby.push(String((e as Error).message).slice(0, 80));
         }
-      }
+      });
     }
     if (!zkouska && !adminId) {
       for (const o of mrtve) {
