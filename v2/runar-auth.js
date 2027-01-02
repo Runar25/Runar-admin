@@ -265,8 +265,9 @@ async function _odhlas() {
   try { localStorage.removeItem('runar_gender'); localStorage.removeItem('runar_rod_den'); sessionStorage.removeItem('runar_rozepsane'); } catch (e) {}   // oslovení, vytažená runa dne a rozepsané poznámky patří účtu
   userGender = 'hk';
   if (typeof _rodPushOdhlas === 'function') await _rodPushOdhlas();
-  // knihovna zkouší obnovit relaci až 30 s; déle než 4 s se nečeká
-  try { await Promise.race([sb.auth.signOut(), new Promise(function (r) { setTimeout(r, 4000); })]); } catch (e) { console.warn('sign out:', e && e.message); }
+  // knihovna zkouší obnovit relaci až 30 s; déle než 4 s se nečeká. Jen tohle zařízení (owner 2027-01-02, T-44): výchozí rozsah knihovny
+  // je všude a SIGN OUT na počítači odhlásil i telefon.
+  try { await Promise.race([sb.auth.signOut({ scope: 'local' }), new Promise(function (r) { setTimeout(r, 4000); })]); } catch (e) { console.warn('sign out:', e && e.message); }
   if (!_ulozenyUcet()) return;   // odhlášeno, dál SIGNED_OUT (runar-app.js)
   try { localStorage.removeItem(sb.auth.storageKey); } catch (e) {}
   _zapomenUcet();

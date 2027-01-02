@@ -16,6 +16,7 @@
 #   python -X utf8 scripts/utils/utoky_github.py --stav            poslední běhy a co nesedí
 #   python -X utf8 scripts/utils/utoky_github.py --cekej <sha>     počká na běh, ve kterém commit je (nahraj.py)
 #   python -X utf8 scripts/utils/utoky_github.py --dluh            pro smoke
+#   python -X utf8 scripts/utils/utoky_github.py --prohlizece      poslední běh appky v jádru Safari a ve Firefoxu (týdenní úklid; nahrávání nezastavuje)
 #   python -X utf8 scripts/utils/utoky_github.py --vyber | --pust 1,2,3 | --souhrn     jen na GitHubu (.github/workflows/zkousky-kontrol.yml)
 #   python -X utf8 scripts/utils/utoky_github.py --test            samotest (smoke přes verify_rychle_kontroly.py)
 # Kdyby GitHub nešel: python -X utf8 scripts/protipriklady.py pustí změněné útoky tady jako dřív.
@@ -26,6 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 ENV = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
 API = 'https://api.github.com/repos/runar25/Runar-admin/actions/'
 BEH = 'zkousky-kontrol.yml'
+BEH_PROHL = 'jine-prohlizece.yml'   # appka v jádru Safari a ve Firefoxu (T-59, 2027-01-02)
 STROJU, NARAZ = 16, 2        # z 20 strojů účtu zbývají 4 na vydání appky
 PROHLIZEC = re.compile(r'chrome|appka_situace|prohlizec', re.I)
 VAHA_P, VAHA_B, VAHA_START = 25, 2, 45   # s: útok s prohlížečem, bez něj, první běh kontroly na čisté kopii
@@ -50,15 +52,15 @@ def api(cesta):
         return json.loads(r.read().decode('utf-8'))
 
 
-def behy(stari=170):
+def behy(stari=170, co=BEH):
     """Poslední běhy. Tady se odpověď sdílí mezi všemi čekajícími (soubor v Temp): 2027-01-02 čekalo víc nahrávání naráz a 60 dotazů za hodinu došlo."""
-    kam = SDILENE
+    kam = SDILENE if co == BEH else SDILENE + '.' + co
     if not os.environ.get('GITHUB_TOKEN'):
         try:
             if 0 <= time.time() - os.path.getmtime(kam) < stari:
                 with open(kam, encoding='utf-8') as f: return json.load(f)
         except (OSError, ValueError): pass
-    b = api('workflows/%s/runs?branch=main&per_page=30' % BEH)['workflow_runs']
+    b = api('workflows/%s/runs?branch=main&per_page=30' % co)['workflow_runs']
     if not os.environ.get('GITHUB_TOKEN'):
         try:
             tmp = kam + '.' + str(os.getpid())
@@ -231,11 +233,31 @@ def stari_dluhu(b, ted):
     return (ted - kdy).total_seconds() / 3600
 
 
+def prohlizece(stari=170):
+    """(řádek, chyby) posledního doběhlého běhu appky v jiných prohlížečích; zrušený se přeskočí."""
+    hotove = [x for x in behy(stari, BEH_PROHL) if x['status'] == 'completed' and x['conclusion'] not in ('cancelled', 'skipped')]
+    if not hotove: return '❔ appka v Safari a Firefoxu: na GitHubu ještě nedoběhla', []
+    x = hotove[0]
+    if x['conclusion'] == 'success': return 'OK    appka v Safari a Firefoxu: %s, %s prošla' % (x['created_at'][:10], x['head_sha'][:7]), []
+    zle = [l for j in api('runs/%d/jobs?per_page=100' % x['id'])['jobs'] if j['conclusion'] not in ('success', 'skipped', None)
+           for l in [j['name'] + ' (' + str(j['conclusion']) + ')'] + [r for m in hlasky(j) for r in m.split('\n') if r.startswith('FAIL')]]
+    return '⚠ appka v Safari a Firefoxu nesedí: %s · %s' % (x['head_sha'][:7], x['html_url']), zle
+
+
+def prohlizece_ven():
+    try: radek, zle = prohlizece()
+    except (OSError, ValueError, KeyError) as e: pis('❔ appka v Safari a Firefoxu: GitHub teď neodpoví (%s)' % str(e)[:80]); return 3
+    for z in zle: pis('   ' + z[:900])
+    pis(radek); return 1 if zle else 0
+
+
 def dluh():
     """Řádek pro smoke. Nedostupný GitHub nahrávání nezastaví (§24: nevím není chyba)."""
     try:
         b = behy(900); h = stari_dluhu(b, datetime.datetime.now(datetime.timezone.utc))
-        if h is None: pis('OK    zkoušky kontrol na GitHubu: nic nevyřešeného'); return 0
+        try: p = prohlizece(900); p = '' if p[0].startswith('OK') else ' · ' + p[0]
+        except (OSError, ValueError, KeyError): p = ''
+        if h is None: pis('OK    zkoušky kontrol na GitHubu: nic nevyřešeného' + p); return 0
         posledni = next(x for x in b if x['status'] == 'completed' and x['conclusion'] not in ('success', 'cancelled', 'skipped'))
         for z in chyby(posledni)[:8]: pis('  ' + z[:400])
         pis(('FAIL' if h > DLUH_H else 'OK  ') + '  zkoušky kontrol na GitHubu: nesedí %d h (zastavuje po %d h) — oprav kontrolu nebo útok v scripts/protipriklady.py · %s' % (h, DLUH_H, posledni['html_url']))
@@ -316,6 +338,12 @@ def samotest():
     prvni, druhy = behy(), behy(); os.utime(SDILENE, (1, 1)); behy()
     SDILENE, api = puv
     if klic: os.environ['GITHUB_TOKEN'] = klic
+    puv2 = api, globals()['behy'], globals()['hlasky']
+    globals()['behy'] = lambda stari, co: [dict(f('cancelled', 'x'), id=1, html_url='u'), dict(f('failure', 'abcdefgh'), id=2, html_url='u')]
+    globals()['hlasky'] = lambda j: ['FAIL  webkit verify_x.js\nvýpis']
+    api = lambda c: {'jobs': [{'name': 'webkit', 'conclusion': 'failure'}, {'name': 'firefox', 'conclusion': 'success'}]}
+    chci('appka v jiném prohlížeči: zrušený běh se přeskočí, chyba se vypíše', prohlizece() == ('⚠ appka v Safari a Firefoxu nesedí: abcdefg · u', ['webkit (failure)', 'FAIL  webkit verify_x.js']))
+    api, globals()['behy'], globals()['hlasky'] = puv2
     chci('čekající sdílejí odpověď, stará se nebere', prvni == druhy and len(dotazu) == 2)
     chci('stejná chyba jednou s počtem', slouc(['FAIL a', 'FAIL a', 'FAIL b']) == ['FAIL a (2 útoků)', 'FAIL b'])
     chci('zelený poslední běh = bez dluhu', stari_dluhu([b('success', '2027-01-02'), b('failure', '2027-01-01')], ted) is None)
@@ -327,6 +355,7 @@ def samotest():
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a == ['--prohlizece']: sys.exit(prohlizece_ven())
     if a == ['--test']: sys.exit(samotest())
     if a == ['--vyber']: sys.exit(vyber())
     if a == ['--dluh']: sys.exit(dluh())
@@ -334,4 +363,4 @@ if __name__ == '__main__':
     if a == ['--stav']: sys.exit(stav())
     if len(a) == 2 and a[0] == '--pust': sys.exit(pust(a[1]))
     if len(a) == 2 and a[0] == '--cekej': sys.exit(cekej(git('rev-parse', a[1]).stdout.strip()))
-    pis('utoky_github.py umí: --stav · --cekej <sha> · --dluh · --vyber · --pust 1,2 · --souhrn · --test'); sys.exit(2)
+    pis('utoky_github.py umí: --stav · --cekej <sha> · --dluh · --prohlizece · --vyber · --pust 1,2 · --souhrn · --test'); sys.exit(2)

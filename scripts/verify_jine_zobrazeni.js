@@ -5,6 +5,7 @@
 // (A) písmo 130 a 200 % (víc Android nedovolí), EN i IS: na žádné obrazovce ani v okně se neuřízne, nepřeteče z vlastního prvku ani nezačne jezdit do stran nic, co je při 100 % celé (text zkrácený třemi tečkami smí) ·
 // (B) vysoký kontrast: tlačítko nabídky, šipka u jména a čáry u noty jsou vidět · (C) tisk: čtení černě, bez lišt a tlačítek ·
 // (D) překladač v prohlížeči, který každý text obalí vlastním prvkem: čtení (celé věty, ne po slovech), význam runy, deník i přepnutí jazyka fungují.
+// (F) nikde v appce nestojí znak, který iPhone kreslí jako barevný obrázek (✉ a ⬇ v nabídce, 2027-01-02) · 
 // (E) HOW IT WORKS u názvu obrazovky (2027-01-01): na 320–1280 px, EN i IS, při písmu 100–200 % i s připnutou nabídkou nesedí na názvu ani na nabídce;
 // kde se slova nevejdou, stojí „?“; plocha pro prst aspoň 44 px · Neumí: skutečný telefon a skutečný překladač; písmo zvětšuje vlastností, kterou používá Chrome na Androidu.
 //   node scripts/verify_jine_zobrazeni.js
@@ -39,6 +40,7 @@ const OKNA = {
     await s.az("!document.documentElement.classList.contains('uvod')", 10000); await s.ev(ZAKLAD); if (jazyk === 'is') await s.ev("setLang('is'); 1"); s.beh = (k) => s.ev('(async () => {' + k + '})()'); return s; };
   const pust = zkousky(ok);
   const pismo = (jazyk, mista, co) => pust('(A) ' + jazyk + ' ' + co, async () => {
+    if (process.env.RUNAR_PROHLIZEC) throw new Error('NEUMÍ -webkit-text-size-adjust');   // Firefox ani WebKit na Windows ho nemají (jiny_prohlizec.js)
     const s = await nova(jazyk), vady = []; let zvetsilo = true;
     for (const [m, kod] of Object.entries(mista)) {
       const r = await s.beh(`${kod}; await cekej(250); await pismo(100); var z = uriznute(), p0 = parseFloat(getComputedStyle(document.querySelector('.topbar')).fontSize), v = []; for (var p of [130, 200]) { await pismo(p); uriznute().forEach(function (x) { if (z.indexOf(x) < 0) v.push(p + ' %: ' + x); }); } var p1 = parseFloat(getComputedStyle(document.querySelector('.topbar')).fontSize); await pismo(100); return { v: v, vetsi: p1 > p0 * 1.3 };`);
@@ -55,7 +57,8 @@ const OKNA = {
       ok('(B) vysoký kontrast: nabídka, šipka u jména a čáry u noty jsou vidět', b.aktivni && b.nabidka !== b.pod && b.sipka !== b.pod && b.nabidka !== 'rgba(0, 0, 0, 0)' && b.sipka !== 'rgba(0, 0, 0, 0)' && b.cara === '1px', b);
       await s.c('Emulation.setEmulatedMedia', { media: 'print', features: [] });
       const c = await s.beh(`await cekej(150); var v = function (q) { return [].filter.call(document.querySelectorAll(q), function (e) { return e.getClientRects().length; }).length; }, o = document.getElementById('out-short'); return { barva: getComputedStyle(o).color, papir: getComputedStyle(document.body).backgroundColor, text: v('#out-short'), kamen: v('#layer1-lbl .rune-svg'), navic: v('.topbar,#br-btn,#start-over-btn,#ask-input,.nota-misto') };`);
-      const w = await s.beh(`document.body.classList.remove('appka'); var e = document.getElementById('out-short'), b = getComputedStyle(e).color; document.body.classList.add('appka'); return b;`);
+      // barva se čte na nové kopii: Firefox si po přepnutí třídy při tisku nechá u starého prvku původní výpočet (2027-01-02); web tu třídu nepřepíná
+      const w = await s.beh(`document.body.classList.remove('appka'); var e = document.getElementById('out-short'), n = e.cloneNode(true); e.parentElement.appendChild(n); var b = getComputedStyle(n).color; n.remove(); document.body.classList.add('appka'); return b;`);
       ok('(C) tisk na webu (stejný soubor stylů, karta Rúnakort) zůstává v barvách', w === 'rgb(230, 226, 216)', w);
       ok('(C) tisk: kámen a čtení černě na bílém, bez lišt a tlačítek', c.barva === 'rgb(0, 0, 0)' && c.papir === 'rgb(255, 255, 255)' && c.text === 1 && c.kamen >= 1 && !c.navic, c);
     }),
@@ -71,6 +74,14 @@ const OKNA = {
         renderJournal([zaznam(1), zaznam(2)]); showAppTab('journal'); otevriZaznam('cd1'); await cekej(200); o.denik = /light holds/.test(document.getElementById('journal-open').textContent);
         resetReader(); setLang('is'); await cekej(200); o.is = document.getElementById('nav-nazev').textContent; setLang('en'); await cekej(200); o.en = document.getElementById('nav-nazev').textContent; o.obaleno = document.querySelectorAll('font').length; o.chyby = __chyby; return o;`);
       ok('(D) překladač v prohlížeči appku nerozbije', /gate stands open,/.test(d.cteni) && d.ask && !d.slov && d.vyznam && d.denik && d.is !== d.en && /^journal~/i.test(d.en) && d.obaleno > 100 && !d.chyby.length, d);
+    }),
+    pust('(F)', async () => {
+      const s = await nova('en'), vady = [], ZNAKY = '/[\\u2194-\\u21aa\\u231a-\\u23f3\\u25aa-\\u25fe\\u2600-\\u2604\\u260e-\\u2668\\u267b-\\u267f\\u2692-\\u26ff\\u2702-\\u2712\\u2714\\u2716\\u271d-\\u27bf\\u2934-\\u2b55]|\\p{Emoji_Presentation}/u';
+      for (const j of ['en', 'is']) for (const [m, kod] of Object.entries(Object.assign({}, OBRAZOVKY, OKNA))) {
+        const r = await s.beh(`setLang('${j}'); var ib = document.getElementById('sp-install-btn'); ib.style.display = ''; ${kod}; await cekej(150); var o = [], n, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while ((n = w.nextNode())) { var e = n.parentElement; if (${ZNAKY}.test(n.data) && e.getClientRects().length && !/^(SCRIPT|STYLE)$/.test(e.nodeName)) o.push(n.data.trim().slice(0, 30)); } return o;`);
+        if (!Array.isArray(r) || r.length) vady.push([j, m, r]);
+      }
+      ok('(F) žádný znak, který iPhone kreslí jako barevný obrázek', !vady.length, vady.slice(0, 5));
     }),
     pust('(E)', async () => {
       const s = await nova('en'), vady = [], slova = {};

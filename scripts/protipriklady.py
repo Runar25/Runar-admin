@@ -771,6 +771,7 @@ PRIPADY = [
  ('chyti', 'verify_verze_hlaseni.js', 'v2/sw.js', 'replace', 'JS_SHELL.includes(soubor)', "JS_SHELL.includes(soubor) && !soubor.endsWith('.html')"),   # HTML zase ze sítě
  ('chyti', 'verify_verze_hlaseni.js', 'v2/sw.js', 'replace', "url.pathname === koren ? new URL('runar-reader.html', self.registration.scope).href : e.request", 'e.request'),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'replace', "  if (typeof _rodPushOdhlas === 'function') await _rodPushOdhlas();", ''),
+ ('chyti', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'replace', "sb.auth.signOut({ scope: 'local' })", "sb.auth.signOut()"),   # SIGN OUT odhlásí i ostatní zařízení
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'replace', '  try { localStorage.removeItem(sb.auth.storageKey); } catch (e) {}', ''),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'replace', "window.addEventListener('hashchange', _kortZAdresy);", ''),
  ('chyti', 'verify_cile_utoku.py', 'v2/runar-runa-dne.js', 'replace', '    if (jiny()) return;', '    if (jiny()) { return; }'),   # přepsaný řádek, na který míří útok
@@ -962,6 +963,8 @@ PRIPADY = [
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "  if (btn.disabled) return;   // Enter podruhé", "  // Enter podruhé"),   # Enter dvakrát = dva pokusy
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "      if (input.value) return;   // píše se další kód", "      // píše se další kód"),   # druhá karta: sekce zmizí pod rukama
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "if (input.value === code) input.value = '';", "input.value = '';"),   # pomalá síť: rozepsaný další kód smaže úspěch prvního
+ ('chyti', 'verify_neztratit.js', 'v2/runar-svicka.js', 'replace', "[a, 'error', naChybu], ", ''),   # Safari a Firefox: nota svítí, i když nahrávka nedorazila
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-app.js', 'replace', '(_SP_KRESBA[m[1]] || escapeHtml(m[1]))', 'escapeHtml(m[1])'),   # iPhone kreslí obálku v nabídce barevně
  ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', '.appka{overflow-wrap:break-word;}', ''),   # vložený odkaz roztáhne stránku do strany
  ('chyti', 'verify_vstupy.js', 'v2/runar-utils.js', 'replace', ".replace(/&/g, '&amp;').replace(/</g, '&lt;')", ".replace(/&/g, '&amp;')"),   # text se vykoná jako kód
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', "if (ta && ta.value.trim() === text) { ta.value = ''; closeLine(); }", "if (ta) ta.value = ''; closeLine();"),   # pomalá síť: text připsaný při odesílání zmizí

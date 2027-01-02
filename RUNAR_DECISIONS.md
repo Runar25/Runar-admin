@@ -180,3 +180,13 @@
 - **Hranice:** hlídá se v Chromu se zadrženou odpovědí a s `RUNAR_POMALU=1200,3`; skutečná slabá síť na telefonu nezkoušena. Kredity ze dvou zařízení naráz se srovnají až po návratu do appky.
 - **Nosič:** `scripts/verify_neztratit.js` (Ú), `scripts/verify_vstupy.js` (F), 11 podstrčených chyb v `scripts/protipriklady.py`.
 - Affected doc(s): `RUNAR_BACKLOG.md`.
+
+## 2027-01-02 (3) — Appka se zkouší i v jádru Safari a ve Firefoxu; odhlášení platí jen na tomto zařízení
+
+- **Rozhodl:** owner 2027-01-02 (rozhodnutí, T-59: *„urcite ano. at to mame otestovane vsude.“*; T-44: *„ano“*).
+- **Zkoušky:** všech 14 zkoušek chování appky běží i ve WebKitu (jádro Safari) a ve Firefoxu, po každém nahrání změny appky a každou noc na GitHubu. Nález ukáže smoke a týdenní úklid, nahrávání nezastaví: vada v jednom prohlížeči by blokovala i práci, která s appkou nesouvisí.
+- **Co našly:** po přerušené nahrávce nechaly Safari i Firefox přehrávač „hrát“, nota svítila a první klepnutí po návratu signálu jen zastavilo ticho; obálku v nabídce kreslilo jádro Safari jako barevný obrázek, teď je to (i šipka u INSTALL) naše čára; stránka za nabídkou se v Safari nerozostřovala.
+- **Odhlášení:** ostatní zařízení zůstanou přihlášená. Ztracený telefon tedy odhlášením jinde neodhlásíš; smazání účtu platí dál všude.
+- **Hranice:** zkušební WebKit ve Windows není iPhone: neumí upozornění, větší písmo telefonu, čtečku ani zákaz zvuku bez klepnutí (zkoušky to vypíšou jako VYNECHÁNO). Prohlížeč Samsungu a skutečný telefon dál nezkoušené. Prohlížeče leží mimo repo v `~/.runar-prohlizece`.
+- **Nosič:** `.github/workflows/jine-prohlizece.yml`, `scripts/utils/jiny_prohlizec.js`, `scripts/verify_odchod_uctu.js` (A), `scripts/verify_neztratit.js` (J), `scripts/verify_jine_zobrazeni.js` (F).
+- Affected doc(s): `RUNAR_BACKLOG.md`, `RUNAR_UDRZBA.md`, `docs/stav/CODE-tune.md`.

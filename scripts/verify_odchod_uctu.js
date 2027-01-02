@@ -18,10 +18,11 @@ const { spust } = require('./utils/appka_situace.js');
 
   await Promise.all([
     pust('(A)', async () => {
-      const s = await situace({ ulozena: 3600 });
+      const rozsah = [], s = await situace({ ulozena: 3600, odpoved: (u) => { if (/auth.v1.logout/.test(u)) rozsah.push((u.match(/scope=(\w+)/) || [])[1]); return null; } });
       await s.ev("_rodPush.sub = { endpoint: 'https://fcm.googleapis.com/fcm/send/zkouska' }; handleAuthBtn(); 1");
       const pryc = await s.az('!' + KLIC, 9000), d = s.volani.indexOf('DELETE /rest/v1/push_subscriptions'), l = s.volani.indexOf('POST /auth/v1/logout');
       ok('(A) odhlášení napřed odpojí upozornění na runu dne, pak skončí relaci', pryc && d >= 0 && l > d, { pryc, d, l });
+      ok('(A) odhlásí se jen tohle zařízení, ostatní zůstanou přihlášená', rozsah.join() === 'local', rozsah);   // owner 2027-01-02, T-44
     }),
     pust('(B)', async () => {
       const s = await situace({ ulozena: -5000, token503: true });

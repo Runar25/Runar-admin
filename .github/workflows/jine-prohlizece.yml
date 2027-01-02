@@ -1,0 +1,45 @@
+# Appka v jádru Safari (WebKit) a ve Firefoxu: tytéž zkoušky, které smoke pouští v Chromu (owner 2027-01-02, T-59: „at to mame otestovane vsude“).
+# Běží po nahrání změny appky a každou noc, na strojích GitHubu, aby nezatěžovala počítač ownera. Nic nenahrává a žádný klíč nedostane.
+# Co nesedí, ukáže smoke (nahrávání nezastaví) a `utoky_github.py --prohlizece`. Ručně tady: node scripts/utils/jiny_prohlizec.js [webkit|firefox]
+name: Appka v Safari a Firefoxu
+
+on:
+  push:
+    branches: [main]
+    paths: ['v2/**', 'scripts/utils/jiny_prohlizec.js', 'scripts/utils/appka_situace.js', '.github/workflows/jine-prohlizece.yml']
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jine-prohlizece
+  cancel-in-progress: false
+
+jobs:
+  zkousky:
+    name: ${{ matrix.p }}
+    strategy:
+      fail-fast: false
+      matrix:
+        p: [webkit, firefox]
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Prohlížeč
+        run: |
+          npm install --prefix "$HOME/.runar-prohlizece" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          PLAYWRIGHT_BROWSERS_PATH="$HOME/.runar-prohlizece/prohlizece" node "$HOME/.runar-prohlizece/node_modules/playwright-core/cli.js" install ${{ matrix.p }}
+      - name: Zkoušky
+        run: node scripts/utils/jiny_prohlizec.js ${{ matrix.p }}

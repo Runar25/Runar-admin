@@ -2479,10 +2479,13 @@ function toggleTierDesc() {
 // ─── ÚČET V LIŠTĚ (2026-10-28, schválený návrh docs/nahledy/2026-10-28-ucet-a-menu-navrh.html) ───
 // Položka menu: úvodní značka textu („? GUIDE & FAQ“) do vlastního <span class="sp-ik"> (1,35 × text) — značka zůstává v překladu (jedno místo).
 // Značka = první slovo bez písmene a číslice (\p{L}\p{N}); rozsah À–ɏ bral i × (U+00D7) za písmeno a „× DELETE ACCOUNT“ zůstal bez ikony.
+// ✉ a ⬇ kreslí iPhone jako barevné obrázky (2027-01-02, nález z WebKitu), proto naše čára jako u INSTAGRAM a WEB
+var _SP_KRESBA = { '✉': '<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>',
+  '⬇': '<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>' };
 function _spText(id, v) {
   var el = document.getElementById(id); if (!el || v === undefined) return;
   var m = /^(\S+)\s+([\s\S]*)$/.exec(String(v));
-  if (m && !/[\p{L}\p{N}]/u.test(m[1])) el.innerHTML = '<span class="sp-ik" aria-hidden="true">' + escapeHtml(m[1]) + '</span>' + escapeHtml(m[2]);
+  if (m && !/[\p{L}\p{N}]/u.test(m[1])) el.innerHTML = '<span class="sp-ik" aria-hidden="true">' + (_SP_KRESBA[m[1]] || escapeHtml(m[1])) + '</span>' + escapeHtml(m[2]);
   else el.textContent = v;
 }
 // RÚNAR v liště = domů v appce: Rúnarova obrazovka (hlášení 228c8f1c; vlastní obrazovka od 2026-12-26). Rozdělané čtení zůstává, kde bylo.

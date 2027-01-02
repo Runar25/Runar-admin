@@ -1,5 +1,5 @@
 # CODE-tune — stav
-**Aktualizováno:** 2027-01-01 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
+**Aktualizováno:** 2027-01-02 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
 **Poslední číslo otázky:** T-62
 
 ## Cíl
@@ -25,13 +25,12 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **T-44** (2026-12-29) Má odhlášení platit jen na zařízení, kde člověk klepne? Dnes odhlásí všechna.
 - **T-48** (2026-12-30) Platí nové znění výjimky u pravidla T06 (kdy smí Rúnar mluvit v první osobě)? Owner: „ano, ale podivame se na to pozdeji“ → odložené, sám se nepřipomínat.
 - **T-58** (2026-12-31) Sloučit deset pravidel zapsaných dvakrát (`kostra/runar.md` × `kostra/pravidla-textu.json`: T01–T03, T05–T08, T09–T11, T12, T13)? Znění by zůstalo v JSON, v kartě název a odkaz.
-- **T-59** (2026-12-31) Stáhnout zkušební Firefox a WebKit (Playwright)?
 - **T-60** (2027-01-01) Dát šest vět do CLAUDE.md místo toho, co nahrazují?
 
 ## Zodpovězeno
+- (2027-01-02) T-44 a T-59 „ano“ → odhlášení jen na tomto zařízení, zkoušky v jádru Safari a ve Firefoxu (DECISIONS 2027-01-02 (3)).
 - (2026-12-31) T-57 „ano“, u strachu s dotazem, zda už to není zapsané: je, obojí jen v `kostra/runar.md`, a balíček to pisateli dává → do JSON nepřidáno, byla by to druhá kopie.
 - (2026-12-31) T-56 „ano“, nota nemá mizet → postavené (DECISIONS 2026-12-31 (3)). Zeptat se po vyzkoušení na iPhonu, zda hlas začne sám.
 

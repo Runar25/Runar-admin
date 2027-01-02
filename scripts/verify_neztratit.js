@@ -193,6 +193,9 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
       await s.c('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
       const j2 = await g(`await cekej(300); document.getElementById('coll-misto').click(); return await cekejNa(function () { var a = document.getElementById('coll-a'); return a && !a.paused && a.currentTime > 0; }, 6000);`);
       ok('(J) hlas bez signálu to řekne a po návratu signálu na první klepnutí hraje', j1.length === 1 && j2 === true, { j1, j2 });
+      // Safari a Firefox nechají přehrávač po chybě „hrát“ (2027-01-02); Chrome ne, proto se tu chyba hrajícímu zvuku podstrčí.
+      const j3 = await g(`var a = document.getElementById('coll-a'); toasty.length = 0; Object.defineProperty(a, 'error', { configurable: true, get: function () { return { code: 2 }; } }); a.dispatchEvent(new Event('error')); await cekej(200); var o = { ticho: a.paused, stav: _SVICKY.coll._stav().stav, rekl: toasty.length }; delete a.error; return o;`);
+      ok('(J) nahrávka, která se přeruší, se netváří, že hraje', j3.ticho === true && j3.stav !== 'jede' && j3.rekl === 1, j3);
     }),
     pust.bind(null, '(K) (N)', async () => {
       const hlaseni = [], s = await situace({ ulozena: 3600, profil: { is_tester: true }, odpoved: (u, m, telo) => { if (/bug_reports/.test(u) && m === 'POST') { hlaseni.push(telo); return /refused text/.test(telo) ? { kod: 400, telo: { code: '23514', message: 'check' } } : { kod: 201, telo: [] }; } return null; } }); await s.ev(POMOC);

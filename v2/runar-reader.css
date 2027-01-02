@@ -72,7 +72,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .hamburger-btn span{display:block;width:22px;height:1.5px;background:var(--gold);opacity:0.82;transition:opacity 0.2s;}
 .hamburger-btn:hover span{opacity:1;}
 /* ── SIDE PANEL ── */
-.side-overlay{position:fixed;inset:0;background:rgba(10,12,18,0.55);z-index:150;display:none;backdrop-filter:blur(3px);}
+.side-overlay{position:fixed;inset:0;background:rgba(10,12,18,0.55);z-index:150;display:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
 .side-overlay.open{display:block;}
 .side-panel{position:fixed;top:0;right:-280px;width:260px;height:100vh;height:100dvh;background:var(--panel);border-left:1px solid rgba(46,74,112,0.5);z-index:151;transition:right 0.32s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;padding:0;overflow-y:auto;overscroll-behavior:contain;}
 /* 2026-12-06: overflow-y — menu vyšší než obrazovka se neposouvalo a DELETE ACCOUNT zůstalo pod okrajem (412 × 800, admin 849 px; s písmem 140 % 1007 px).

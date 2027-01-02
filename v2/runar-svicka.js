@@ -174,6 +174,7 @@ function svickaNapoj(prefix) {
     // prohlížeč přehrání odmítl (bez gesta, chyba zvuku) → zpátky do klidu
     var pr = a.play(); if (pr && pr.catch) pr.catch(function () {
       if (a.error && a.getAttribute('src') && typeof showToast === 'function') showToast(_voiceErrMsg(null, 0));   // nahrávka nedorazila (2026-12-30: do té doby bez slova)
+      if (a.error && !a.paused) a.pause();   // Safari a Firefox po chybě dál tvrdí, že zvuk hraje (viz naChybu)
       // iPhone nepustí hlas, který dorazil až po ťuknutí: pruh zůstane venku a nota dvakrát blikne, že čeká na další
       if (a.paused && S.stav === 'jede') { stav(a.currentTime || (vPruhu && !a.error) ? 'stoji' : 'klid'); if (!a.error) blikni(); }
     });
@@ -191,6 +192,14 @@ function svickaNapoj(prefix) {
   function naPause() { zamcenaStav(false); if (!a.ended && S.stav === 'jede' && a.paused) stav('stoji'); }
   function naCas() { if (!S.tah && S.stav === 'stoji' && delka()) { S.p = Math.min(1, a.currentTime / delka()); kresli(); } }
   function naPrazdno() { if (S.stav !== 'tvori' && a.paused && !box.classList.contains('hotov')) stav('klid'); }   // nový zvuk při čekání
+  // Nahrávka nedorazila: Safari a Firefox na rozdíl od Chromu nechají přehrávač „hrát“ potichu (2027-01-02, změřeno v obou).
+  // Nota pak svítila jako hrající a první ťuknutí po návratu signálu jen zastavilo ticho.
+  function naChybu() {
+    if (!a.error || a.paused || !a.getAttribute('src')) return;
+    var uprostred = a.currentTime > 0; a.pause();
+    if (S.stav === 'jede') stav('klid');
+    if (uprostred && typeof showToast === 'function') showToast(_voiceErrMsg(null, 0));   // chybu na začátku řekne hraj()
+  }
   function naKonec() { stav('klid'); a.currentTime = 0; }
   function naNotu() { if (!a.paused) a.pause(); else hraj(); }
   var ztlaceno = false;
@@ -208,7 +217,7 @@ function svickaNapoj(prefix) {
     e.preventDefault();
   }
   var udalosti = [[a, 'play', naPlay], [a, 'pause', naPause], [a, 'timeupdate', naCas], [a, 'seeked', naCas], [a, 'seeked', zamcenaPoloha], [a, 'loadedmetadata', kresli],
-    [a, 'durationchange', kresli], [a, 'emptied', naPrazdno], [a, 'ended', naKonec], [nota, 'click', function () { _notaBlikni(prefix); naNotu(); }], [cara, 'pointerdown', naDolu], [cara, 'click', naTuk],
+    [a, 'durationchange', kresli], [a, 'emptied', naPrazdno], [a, 'error', naChybu], [a, 'ended', naKonec], [nota, 'click', function () { _notaBlikni(prefix); naNotu(); }], [cara, 'pointerdown', naDolu], [cara, 'click', naTuk],
     [cara, 'pointermove', naTah], [cara, 'pointerup', naNahoru], [cara, 'pointercancel', naNahoru], [cara, 'keydown', naKlavesu]];
   udalosti.forEach(function (u) { u[0].addEventListener(u[1], u[2]); });
   window.addEventListener('scroll', drzi, { passive: true, capture: true });

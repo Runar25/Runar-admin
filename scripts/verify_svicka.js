@@ -74,7 +74,7 @@ const MERIC = `var cekej = function (ms) { return new Promise(function (r) { set
 
 (async () => {
   const { situace, konec, sleep } = await spust(170);
-  const vady = []; let mereni = 0;
+  const vady = []; let mereni = 0, vynechano = 0;
   const jedna = async (jazyk, pismo, sirka) => {
     const kde = jazyk + ' ' + (pismo || 'běžné') + ' px, šířka ' + sirka + ': ';
     const s = await situace({ ulozena: 3600, profil: { tier: 'premium', lang: jazyk },
@@ -84,7 +84,8 @@ const MERIC = `var cekej = function (ms) { return new Promise(function (r) { set
     const b = await s.ev(`(async () => { var ce = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, o = {}; _rodAdmin = function () { return true; }; _rodUkaz('Fehu', 'Text.', lang); showAppTab('runeday'); await ce(200);
       svickaTvor('rdv'); document.getElementById('rdv-a').src = '/audio/ritual_en.mp3'; svickaHotovo('rdv'); await ce(600); var x = document.getElementById('rdv-svp'), S = _SVICKY.rdv; o.ceka = S._stav().stav === 'stoji' && x.classList.contains('hotov') && pruhVyska() > 0 && document.getAnimations().some(function (q) { return q.animationName === 'notaBlik' && q.effect.target === x.querySelector('.svp-nota svg'); }); o.hral = !S.a.paused;
       svickaStop('rdv'); return o; })()`);
-    if (!b || b.hral || !b.ceka) vady.push(kde + 'hlas, který prohlížeč nepustil, nečeká v pruhu ' + JSON.stringify(b));
+    if (process.env.RUNAR_PROHLIZEC && b && b.hral) vynechano++;   // zkušební WebKit a Firefox pustí zvuk i bez ťuknutí, skutečný iPhone ne
+    else if (!b || b.hral || !b.ceka) vady.push(kde + 'hlas, který prohlížeč nepustil, nečeká v pruhu ' + JSON.stringify(b));
     for (const type of ['mousePressed', 'mouseReleased']) await s.c('Input.dispatchMouseEvent', { type, x: 195, y: 2, button: 'left', clickCount: 1 });   // bez skutečného dotyku prohlížeč zvuk nepustí
     const r = await s.ev('(async () => {' + MERIC + `
       if (lang !== '${jazyk}') setLang('${jazyk}');
@@ -108,6 +109,7 @@ const MERIC = `var cekej = function (ms) { return new Promise(function (r) { set
   const vse = [['en', 0, 390], ['is', 0, 390], ['en', 15, 390], ['is', 21, 320], ['en', 21, 320], ['is', 0, 1280]];
   await Promise.all(vse.map((x) => jedna(...x).catch((e) => vady.push(x.join(' ') + ' spadlo: ' + (e && e.message)))));
   vady.forEach((v) => console.log('FAIL  ' + v));
+  if (vynechano) console.log('VYNECHÁNO  hlas, který prohlížeč nepustil: ' + process.env.RUNAR_PROHLIZEC + ' ho pustil i bez ťuknutí');
   console.log(vady.length ? 'FAIL  přehrávač: ' + vady.length + ' vad' : 'přehrávač: ' + mereni + ' míst (návod, BEFORE WE BEGIN, runa dne, Kolekce, deník, čtení; EN i IS, tři velikosti písma, telefon i počítač): nota pod runou stojí, pruh vyjede z lišty, nic přes text');
   konec(vady.length || !mereni ? 1 : 0);
   await sleep(0);
