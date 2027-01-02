@@ -66,6 +66,11 @@
 # (4) ROURA — výstup se čte, dokud smoke běží, ne dokud se roura zavře: vnuk, který zdědil rouru a žije dál, push už nezdrží.
 import atexit, os, shutil, subprocess, sys, tempfile, time
 
+# 2027-01-02 (CODE-tune): push z vedlejší kopie (git worktree) předá hooku GIT_DIR skutečného repa a zdědí ho i smoke. Samotesty, které si
+# zakládají zkušební repo (`git init --bare`, `git config user.name t`), tak přepsaly .git/config celého Rúnara: bare = true, podpis „t“, a žádná
+# session nemohla commitnout. Repo si git najde ze složky sám. Zkouší test_prepush.py (push z vedlejší kopie).
+for _k in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE', 'GIT_PREFIX'): os.environ.pop(_k, None)
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = [sys.executable, '-X', 'utf8']
 NAD_SDILENYM = ['verify_canonical_files.js', 'verify_memory_index.js']   # hledají neverzované soubory — mají smysl jen tady

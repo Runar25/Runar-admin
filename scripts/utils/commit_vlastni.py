@@ -178,6 +178,7 @@ def commit(lane, msgfile, R=None):
     if not srovnano: raise SystemExit(3)
 
 def _test():
+    for k in [k for k in os.environ if k.startswith('GIT_')]: del os.environ[k]   # jinak `git config` níž píše do repa, ze kterého test někdo pustil (2027-01-02)
     R = tempfile.mkdtemp(prefix='vlastni_test_'); ok = []
     def sh(*a): return git(list(a), R)
     def wt(p, s): io.open(os.path.join(R, p), 'w', encoding='utf8', newline='').write(s)

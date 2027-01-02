@@ -12,6 +12,9 @@
 
 import subprocess, re, os, sys
 
+# 2027-01-02: z vedlejší kopie dostane hook GIT_DIR skutečného repa a samotesty by mu přepsaly nastavení (pre-push.py). Index zůstává: nese obsah commitu.
+for _k in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_PREFIX'): os.environ.pop(_k, None)
+
 # Repo root = parent of this script's parent (hooks/)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SW_PATH = os.path.join(REPO, 'v2', 'sw.js')

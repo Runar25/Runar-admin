@@ -6,6 +6,7 @@
 #   python -X utf8 scripts/utils/test_prepush.py
 # Lokální přenos (ne HTTPS): HTTPS-specifické podstrčení jména větve nezkouší; to, že hook pošle sha, ne jméno, ano.
 import os, shutil, subprocess, sys, tempfile
+for _k in [k for k in os.environ if k.startswith('GIT_')]: del os.environ[_k]   # `git init` níž by psal do repa, ze kterého test někdo pustil (2027-01-02)
 HOOK = os.environ.get('RUNAR_TEST_HOOK') or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'hooks', 'pre-push.py')
 
 def run(args, cwd, env=None, check=True):
@@ -29,6 +30,9 @@ if a == 'nonff':
     subprocess.run(['git', '-C', o, 'add', 'jinde.txt'])
     subprocess.run(['git', '-C', o, '-c', 'user.name=X', 'commit', '-qm', 'jinde'])
     subprocess.run(['git', '-C', o, '-c', 'core.hooksPath=/dev/null', 'push', '-q', 'origin', 'HEAD:refs/heads/main'])
+if a == 'samotest':   # kontrola, která si zakládá vlastní zkušební repo
+    import tempfile
+    z = tempfile.mkdtemp(prefix='pp-zk-'); subprocess.run(['git', 'init', '-q', '--bare', z]); subprocess.run(['git', 'config', 'user.name', 'ZLE'], cwd=z)
 if a == 'fail':
     print('  ❌ falešná vada'); sys.exit(1)
 if a in ('visi', 'roura'):
@@ -90,6 +94,17 @@ def pripad(nazev, akce, ocek_rc, ocek_srv, ocek_text, pred=None):
     shutil.rmtree(d, ignore_errors=True)
 
 pripad('bez posunu', '', 0, 's1', ['[pre-push] OK'])
+def pripad_kopie():
+    # 2027-01-02: push z vedlejší kopie (git worktree) přepsal nastavení skutečného repa
+    d, bare, sh, oth = setup()
+    kop = os.path.join(d, 'kopie'); run(['git', 'worktree', 'add', '-q', '-b', 'vedlejsi', kop], sh); commit(kop, 'nove.txt')   # bez nového commitu by hook smoke nepustil
+    cti = lambda: open(os.path.join(sh, '.git', 'config'), encoding='utf-8').read()
+    pred = cti(); r = run(['git', 'push', 'origin', 'vedlejsi'], kop, env=dict(os.environ, TEST_AKCE='samotest', TEST_SHARED=sh, TEST_OTHER=oth), check=False)
+    ok = r.returncode == 0 and cti() == pred
+    vysl.append(ok); print(('PASS ' if ok else 'FAIL ') + 'push z vedlejší kopie: samotest nepřepíše nastavení repa  rc=%d' % r.returncode)
+    if not ok: print(r.stdout + r.stderr + cti())
+    shutil.rmtree(d, ignore_errors=True)
+pripad_kopie()
 pripad('cizí commit během smoke', 'commit', 1, 's1', ['HOTOVO', 'NEOPAKUJ', 'CODE-cizi: cizi commit', 'už smoke prošel'])
 def ff(sh):
     # moje.txt je S1; přidám S1b, server během smoke dostane S1 (předka) → ff posun
