@@ -49,10 +49,16 @@ function radkyZaznamu(text) {
 }
 
 // Sféry z hesla: „### 3.1 Name (v2 label S1)“ a jejich napětí (tabulka se sloupcem state)
+// 2027-01-02: hesla osekané verze (H382, první Hagalaz) mají sféry i napětí jako řádky tabulek „| 3.1 | **Name** |“ a „| 3.1a | … |“.
+// Skladač je neznal a o schváleném Hagalazu psal „heslo nemá sféry“. Stav nese nadpis oddílu (✅), 🔶 u řádku ho přebije.
 function sferyHesla(text) {
   const L = (text || '').split('\n'), sf = [];
-  let cur = null;
+  let cur = null, oddil = false;
   for (const l of L) {
+    if (/^## /.test(l)) oddil = /^## 3\. Spheres.*✅/.test(l);
+    const ks = oddil && l.match(/^\| 3\.(\d) \| \*\*(.+?)\*\*/), kn = oddil && l.match(/^\| 3\.(\d)([a-z])\b([^|]*)\|/);
+    if (ks) { sf.push({ n: +ks[1], jmeno: ks[2].trim(), napeti: [] }); continue; }
+    if (kn) { const s = sf.find((x) => x.n === +kn[1]); if (s) s.napeti.push({ id: kn[2], stav: /❌/.test(kn[3]) ? 'ne' : /🔶/.test(kn[3]) ? 'ceka' : 'ok' }); continue; }
     const h = l.match(/^### 3\.(\d) (.+?)(?: \(|$)/);
     if (h) { cur = { n: +h[1], jmeno: h[2].trim(), napeti: [] }; sf.push(cur); continue; }
     if (/^## /.test(l)) cur = null;
@@ -97,6 +103,12 @@ function stav(runa, io) {
   const zaznam = io.cti('docs/runy/' + runa.toLowerCase() + '.zkouseno.md');
   const rows = radkyZaznamu(zaznam).filter((r) => r.runa === runa);
   const sf = sferyHesla(heslo);
+  const obrazy = {};
+  for (const m of (heslo || '').matchAll(/^\| (K\d+) \|[^|]*\|[^|]*\| S(\d) \|/gm)) obrazy[m[1]] = +m[2];
+  for (const r of rows) if (!r.sfera) {
+    const cast = r.label.split(' — ')[0], a = cast.match(/\b3\.(\d)[a-z]?\b/), k = cast.match(/· (K\d+)\b/);
+    r.sfera = a ? +a[1] : k && obrazy[k[1]] || null;
+  }
   const tab = sf.map((s) => {
     const bunky = VRSTVY.map(([druh]) => {
       if (druh === 'tension') return { ok: s.napeti.filter((x) => x.stav === 'ok').length, ceka: s.napeti.filter((x) => x.stav === 'ceka').length };
@@ -238,6 +250,11 @@ function test() {
   chk('12. verdikt cituje schválenou větu = stojí jen ta', /first one is good/.test(c) && !/second one is bad/.test(c));
   chk('13. řádek schválený zčásti bez citace = nestojí nic', !/first one is good/.test(b('*The first one is good.* · *The second one is bad.*', '✅ H1 for one; ❌ the other')));
   chk('14. ❌ od slepých čtenářů schválení nemaže', /first one is good/.test(b('*The first one is good.*', '✅ H1: in the app; ❌ by the readers: a riddle')));
+  const HK = '## 3. Spheres ✅ (owner)\n| | sphere | event |\n|---|---|---|\n| 3.1 | **One** | M1 |\n| 3.2 | **Two** | M2 |\n| tension | a | b |\n|---|---|---|\n| 3.1a | x | y |\n| 3.2a 🔶 | x | y |\n## 7. Images\n| id | EN | IS | sphere |\n|---|---|---|---|\n| K2 | t | — | S2 |\n';
+  const s15 = stav('Kenaz', io(Z(['| 1 | image · Kenaz · 3.1a · v1 — a | d | ✅ H1 | w |', '| 2 | mirror · Kenaz · K2 step · v1 — b | d | ✅ H1 | w |']), HK));
+  chk('15. krátký tvar hesla: dvě sféry z tabulky, napětí podle značky, řádky záznamu podle 3.1a a K2', s15.sf.map((x) => x.jmeno).join() === 'One,Two' && s15.sf[0].napeti[0].stav === 'ok' && s15.sf[1].napeti[0].stav === 'ceka'
+    && s15.tab[0].bunky[1].ok === 1 && s15.tab[1].bunky.reduce((x, c) => x + c.ok, 0) === 1);
+  chk('16. týž tvar bez ✅ v nadpisu oddílu sféry nedá', stav('Kenaz', io(Z([]), HK.replace('Spheres ✅', 'Spheres 🔶'))).sf.length === 0);
   for (const [j, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + j);
   const zle = ok.filter((x) => !x[1]).length;
   console.log(zle ? 'FAIL  stav_runy --test: ' + zle + ' nesedí' : 'OK    stav_runy --test: ' + ok.length + ' stavů');
