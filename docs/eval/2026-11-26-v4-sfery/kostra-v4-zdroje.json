@@ -5893,6 +5893,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H410": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "the third sheet of Gebo, docs/runy/gebo.zkouseno.md #61 to #81; no new rule is written before Hagalaz, Gebo and Jera are done (H382)",
+   "vyklad": "The garden says everything in its first sentence and has no tension; it is a story, near the weak Gebo of V2. Images of Gebo are to be built the way Kenaz and Hagalaz were. Lantern 1 speaks of the rune, not only of the last sentence.",
+   "otazka": "his message asks how images are put together and by what; the three quoted sentences are statements",
+   "puvod": {
+    "otisk": "47e2e4277578",
+    "kde": [
+     "2027-01-02 18:57 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

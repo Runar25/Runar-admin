@@ -1,13 +1,13 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2027-01-02 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-235
+**Poslední číslo otázky:** V-236
 
 ## Cíl
 - **Schválené texty pro 25 run, napřed EN, IS až na konec (H392).** Kenaz je vzor. „Dokončit Kenaz“ znovu nenavrhovat (H376).
 
 ## Další krok
 - **Platí osekaná verze (H382): tři listy na runu, owner schvaluje jen je.** 1 význam, sféry, napětí → 2 obrazy → 3 čtení, ✦, Zrcadlo, Lucerny, runa dne. Pořadí, zdroje a pravidla: `docs/postup-v4.md`, přečíst celý před každým návrhem.
-- **Hagalaz:** všechny tři listy schválené anglicky (H382, H385, H390), `docs/runy/hagalaz.md`. **Gebo:** listy 1 a 2 schválené (H406, H409), `docs/runy/gebo.md`, **list 3 (čtení a texty po něm) čeká na V-235**, potom Jera, pak zastávka a vlny (`docs/postup-v4.md`, H397, H398) (poznámky k nim: lab `docs/eval/2027-01-01-zkousky-definic/README.md` §12, konec).
+- **Hagalaz:** všechny tři listy schválené anglicky (H382, H385, H390), `docs/runy/hagalaz.md`. **Gebo:** listy 1 a 2 schválené (H406, H409), `docs/runy/gebo.md`, **list 3 neprošel (H410), zpátky k obrazu 3.1, čeká na V-236**, potom Jera, pak zastávka a vlny (`docs/postup-v4.md`, H397, H398) (poznámky k nim: lab `docs/eval/2027-01-01-zkousky-definic/README.md` §12, konec).
 - **Zmrazeno, dokud tyhle tři nejsou hotové:** žádné nové pravidlo, karta, kontrola ani lab; chyba jde do záznamu runy. Neprojde-li list ani napotřetí, zastavit a říct to.
 - Před návrhem o vrstvě i `kostra/vrstvy-v4.md` (H366). Zrcadlo ve zkoušce §8 neprošlo ani jednou: P26 (10 volání, má ownerovo ano) počká na výklady: v jednom čtení je Zrcadlo psané a na modelu se neladí (H293, H134).
 - Řádek karty z 🔶 jen přes `scripts/utils/ano.py` (H247); do appky až po druhém ano.
@@ -27,6 +27,6 @@
 - **V-45** která čtení, která se ti líbila, máš na mysli? (Kenaz, neptat se teď)
 
 ## Zodpovězeno
-- **V-235** platí celý list 3 Geba? (`docs/runy/gebo.zkouseno.md` #61 až #81)
-- V-233, V-234 → H409; V-232 → H407; V-229 až V-231 → H406; V-228 → H405; V-226 → H403; V-227 → H404; V-222, V-225 → H402; V-220 → H402; V-223, V-224 → H399; V-221 → H397, H398; V-219 → H392; V-216, V-218 → H390 (řádek Lucerny 1 v kartě přepsat až po třech runách); V-217 → H391; V-215 → H386, H387; V-214 → H385; V-213 → H384; V-212 → H383; V-210, V-211 → H382; V-186 → H367; V-190 → H368; V-181 → H351; V-163 → H338.
+- **V-236** platí kůň místo zahrady, i s novým napětím 3.1b a rozkladem? (`docs/runy/gebo.zkouseno.md` #98)
+- V-235 → H410; V-233, V-234 → H409; V-232 → H407; V-229 až V-231 → H406; V-228 → H405; V-226 → H403; V-227 → H404; V-222, V-225 → H402; V-220 → H402; V-223, V-224 → H399; V-221 → H397, H398; V-219 → H392; V-216, V-218 → H390 (řádek Lucerny 1 v kartě přepsat až po třech runách); V-217 → H391; V-215 → H386, H387; V-214 → H385; V-213 → H384; V-212 → H383; V-210, V-211 → H382; V-186 → H367; V-190 → H368; V-181 → H351; V-163 → H338.
 - V-1 až V-42, R-2 až R-48: registr H206–H246; 132–161 → H295–H334. V-147 → H313: věty pod sférami Kenaze zkoušet jeho čtyřmi otázkami. Změna EN vět → říct CODE-web.

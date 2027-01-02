@@ -62,7 +62,7 @@ Rejected images and those in store are in the record of tries `docs/runy/gebo.zk
 
 | id | EN text | IS text | sphere | world | state | origin | used where today | lives in | tension |
 |---|---|---|---|---|---|---|---|---|---|
-| K1 | The garden has given more than you can eat, and the neighbour is by the fence. | — | S1 | craft/work | ✅ (owner 2027-01-02, H409) · #43 | CODE, start by the owner | nowhere | this entry | ✅ 3.1a |
+| K1 | The garden has given more than you can eat, and the neighbour is by the fence. | — | S1 | craft/work | ⚠ H410: no tension, a new image waits for the owner (V-236) · was ✅ H409 · #43 | CODE, start by the owner | nowhere | this entry | ✅ 3.1a |
 | K2 | Someone lays a coat over your shoulders and stands there in a sweater. | — | S2 | people | ✅ (owner 2027-01-02, H409) · #44 | CODE | nowhere | this entry | ✅ 3.2a |
 | K3 | Someone has saved you the seat beside them again, and neither of you ever mentioned it. | — | S3 | people | ✅ (owner 2027-01-02, H409) · #45 | CODE | nowhere | this entry | ✅ 3.3a |
 
