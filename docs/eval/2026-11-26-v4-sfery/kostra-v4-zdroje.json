@@ -5497,6 +5497,42 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H386": {
+   "typ": "hodnocení",
+   "vaha": "example",
+   "overeno": "chat 2027-01-02, his answer to question 215.",
+   "vyklad": "The third sheet of Hagalaz read line by line. Kept: both the thoughts of the wind and the step, the Mirrors of the step and the plate, all three lines for the rune of the day. To change: the last question and the Mirror of the wind, sentence 3 of the step, and at the plate the many people, the last question, the thought and both Lanterns.",
+   "puvod": {
+    "otisk": "fd6f02ef55ce",
+    "kde": [
+     "2026-12-13 12:30 session 19d97179",
+     "2026-12-27 20:25 session 009e0353",
+     "2027-01-02 11:34 session 009e0353"
+    ],
+    "nejnizsi_shoda": 0.6,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
+  },
+  "H387": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "chat 2027-01-02, his answer to question 215.",
+   "jednorazove": "tried on sheet 3 of Hagalaz (docs/runy/hagalaz.zkouseno.md, third sheet, second version); goes into the Lantern card only after Hagalaz, Gebo and Jera are done (H382)",
+   "vyklad": "First say in plain words what the Mirror tells, sentence by sentence. Lantern 1 grows from that, not from the image and not from a new subject.",
+   "puvod": {
+    "otisk": "d3336433124a",
+    "kde": [
+     "2027-01-02 11:34 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   },
+   "otazka": "The question mark stands inside the instruction (what is the Mirror trying to say? describe it); the instruction itself is plain: take it apart, and let that be the base of Lantern 1."
   }
  }
 }
