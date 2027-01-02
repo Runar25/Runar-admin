@@ -5811,6 +5811,24 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H405": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "his message to Gemini 2027-01-02, https://share.gemini.google/emmclLHZzav0; he sent the link to this chat and asked for an answer to it, session 009e0353.",
+   "jednorazove": "the name of one sphere of one rune, docs/runy/gebo.zkouseno.md #15 and #17",
+   "vyklad": "The name For Me? is weak: not bad, rather too short. It goes in store, the sphere of receiving gets a longer and calmer name.",
+   "otazka": "the question mark belongs to the name itself; the sentence is his verdict",
+   "puvod": {
+    "otisk": "bde17845e9c8",
+    "kde": [
+     "2026-12-29 13:07 session 009e0353"
+    ],
+    "nejnizsi_shoda": 0.47,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }

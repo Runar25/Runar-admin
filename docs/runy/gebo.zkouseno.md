@@ -83,5 +83,22 @@ The same source (package 015786fdc7). Changed against version 2: gladness and wh
 **For the writer:** 2 and 6 hold the thoughts that receiving can be hard and that a forced gift is no gift; they must not go into a text word for word, they sound like ready sayings (Gemini).
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
-| 15 | rune entry · Gebo · core and spheres · v3 (tunes v2) · V4 · proposal · package 015786fdc7 — the table above | 2027-01-02 | 🔶 V-228 | this record |
+| 15 | rune entry · Gebo · core and spheres · v3 (tunes v2) · V4 · proposal · package 015786fdc7 — the table above | 2027-01-02 | ❌ H405: *For Me?* is weak, too short; two tensions did not belong to the gift (replaced by #17); the description stays as it is | this record |
 | 16 | rune entry · Gebo · names of spheres · the ones left out · V4 · proposal · package 015786fdc7 — *Nothing in Return* · *Thank You, But* · *Before Any Answer* · *What Is Offered* · *Given Gladly* · *Yours and Mine* · *What Began There* | 2027-01-02 | ❌ not proposed · the first two negative (H404) · vague · flat · settles the mood in advance · a song title · points at nothing | this record |
+
+### First sheet, tensions that belong to the gift (2027-01-02, H405)
+The description is the table of version 3 above, word for word. Changed: the name of the second sphere, all three tensions, and the time of the first and the third sphere, so that the three follow one another (before, on arrival, later).
+**Label: rune entry · Gebo · core and spheres · v4 (tunes v3) · V4 · proposal · package 015786fdc7**
+| sphere | from | when | shadow | one side × other side |
+|---|---|---|---|---|
+| **Without Being Asked** | 1, 4, 5, 6 | it has not been given yet, or is just being given | giving in order to be owed; or giving nothing until the return is certain | *giving before anyone asks, and it comes as a surprise, though it may not be what is needed × asking first, and it is more likely to be of use, though the surprise is gone* |
+| **When It Reaches You** | 2, 5 | it is being offered, or has just arrived | taking it without noticing that anything was given; or turning everything down so as to owe nobody | *taking it and simply being glad, though the giver may never know what it meant × giving something back soon, and the gladness goes both ways, though it starts to look like a trade* |
+| **Neither Yours nor Mine** | core, 3 | later, when what began with the gift is becoming part of ordinary life | treating it as one’s own; or leaving it to both, so that nobody looks after it | *leaving it to come on its own, and it is a gift each time, though it may slowly fade × making it a fixed thing, and it lasts, though it becomes something expected* |
+
+**Why:** in version 3 the first tension was about being noticed and the third about a thing kept or changed; neither is what the sphere is about (giving unasked; what begins between the two sides).
+**How it was tried:** one blind reader, old and new wording side by side, order mixed. First tension: new one better (fits the name 5 against 3). Third: the new one fits the name (5 against 3), the old one was the fairer pull (5 against 3), because *free × duty* made one side secretly right; *duty* was therefore replaced. Second: the first side had no real cost, now it has. This last wording has not been read blind again.
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 17 | rune entry · Gebo · core and spheres · v4 (tunes v3) · V4 · proposal · package 015786fdc7 — description of v3, the three spheres above | 2027-01-02 | 🔶 V-229 | this record |
+| 18 | rune entry · Gebo · name of the sphere of receiving · v2 (replaces *For Me?*) · V4 · proposal · package 015786fdc7 — *When It Reaches You* | 2027-01-02 | 🔶 V-229 · clear 4, want to open 4, calm, the same kind of phrase as the two others; can be read as a parcel or news | this record |
+| 19 | rune entry · Gebo · name of the sphere of receiving · the ones left out · V4 · proposal · package 015786fdc7 — *For Me?* · *Is This for Me?* · *With Nothing to Give Back* · *Only a Thank You* · *Taking It In* · *Before Giving Back* | 2027-01-02 | *For Me?* in store for the time when names change (H403, H405) · the others ❌ not proposed: a question again · clear, but sounds like poverty · sounds like too little · could be about news · assumes a debt | this record |
