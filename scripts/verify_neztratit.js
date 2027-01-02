@@ -9,7 +9,7 @@
 // (J) hlas bez signálu to řekne a po návratu signálu hraje · (K) zpět telefonu zavře okno i na hlavní obrazovce · (L) zaseknutá databáze skončí
 // hláškou · (M) ohlédnutí nepřepíše poznámku z jiného zařízení a rozepsaný text přežije nové načtení · (N) hlášení: text přežije zavření a druhé
 // klepnutí nic nepošle · (O) upozornění patří tomu, kdo je zapnul, a zaniklý odběr se obnoví · (P) ťuknuté upozornění běžící appku nenačte znovu ·
-// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px · (W) čekání mluví jazykem appky · (X) neuložené jméno se neztratí · (Y) nápověda a zásady v jazyce appky ·
+// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px · (W) čekání mluví jazykem appky · (Ě) poznámka uložená během načítání deníku nezmizí · (X) neuložené jméno se neztratí · (Y) nápověda a zásady v jazyce appky ·
 // (U) překlep v datu narození jde opravit, dokud text životní runy nevznikl; neuložená změna nechá platit staré datum ·
 // (Z) účet, kterému se při přihlášení nezaložil profil, ho dostane při dalším spuštění; nejde-li to, appka to řekne a datum nehlásí jako uložené ·
 // (V) prohlížeč, který ukládat nedovolí, i plné úložiště: appka nastartuje, jazyk i oslovení jdou přepnout.
@@ -208,6 +208,18 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
         rad('cr200').scrollIntoView({ block: 'center' }); await cekej(300); var pred = top(); otevriZaznam('cr200'); await cekej(300); zavriZaznam(); await cekej(300); o.zpet = Math.round(top() - pred);
         pred = top(); otevriZaznam('cr200'); await cekej(200); var n = document.getElementById('jn-cr200'); n.value = 'A long note of my own. '.repeat(8); n.dispatchEvent(new Event('input', { bubbles: true })); await denikUloz('cr200'); o.ulozeno = (_journalCache[200].note || '').length > 50; await cekej(200); zavriZaznam(); await cekej(400); o.poPoznamce = Math.round(top() - pred); return o;`);
       ok('(Ď) velký deník: řádky mimo obrazovku se nerozměřují, návrat ze záznamu na týž řádek i po uložené poznámce', (!d.umi || (d.videt && !d.daleko)) && Math.abs(d.zpet) <= 2 && d.ulozeno && Math.abs(d.poPoznamce) <= 2, d);
+    }),
+    // Uložení poznámky, zatímco běží načtení puštěné před ním (na GitHubu 2027-01-02 vypadla poznámka z obrazovky, v databázi byla).
+    pust.bind(null, '(Ě)', async () => {
+      const R = [{ id: 'r0', rune_name: 'Fehu', rune_glyph: 'x', lang: 'en', short_text: 'The ice holds still.', area: 'work', note: null, note_later: null, drawn_at: new Date(Date.now() - 864e5).toISOString() }], DNY = [{ den: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10), rune: 'Isa', text: 'A day.', lang: 'en', note: null, note_later: null, created_at: new Date(Date.now() - 2 * 864e5).toISOString() }];
+      let po = 0; const s = await situace({ ulozena: 3600, profil: { tier: 'premium' }, odpoved: (u, m, telo) => { const T = /\/readings\?/.test(u) ? R : /\/rune_day\?/.test(u) ? DNY : null; if (!T) return null;
+        if (m === 'PATCH') { Object.assign(T[0], JSON.parse(telo)); return { telo: [{ id: 'r0', den: DNY[0].den }] }; } const jeden = /[?&](id|den)=eq\./.test(u); return { telo: JSON.parse(JSON.stringify(/maybe|den=eq/.test(u) && !jeden ? [] : T)), po: jeden ? 0 : po }; } }); await s.ev(POMOC);
+      await beh(s, `showAppTab('journal'); await cekejNa(function () { return document.querySelectorAll('#journal-list .j-row').length === 2 && !_jBezi; }, 8000); return 1;`);
+      const v = {};
+      for (const [jm, k] of [['cteni', 'cr0'], ['den', 'd' + DNY[0].den]]) { po = 1200;
+        v[jm] = await beh(s, `var k = '${k}', o = {}, zaz = function () { return _jZaznamy().find(function (z) { return z.k === k; }).e.note; }; otevriZaznam(k); var n = document.getElementById('jn-' + k); n.value = 'My own words.'; n.dispatchEvent(new Event('input', { bubbles: true }));
+          loadJournal(); await cekej(100); o.bezi = !!_jBezi; await denikUloz(k); o.hned = zaz(); o.pak = o.hned; for (var i = 0; i < 90; i++) { await cekej(18); if (zaz() !== o.hned) o.pak = 'zmizela'; } await cekejNa(function () { return !_jBezi; }, 5000); o.nakonec = zaz(); o.pole = document.getElementById('jn-' + k).value; zavriZaznam(); return o;`); po = 0; }
+      ok('(Ě) poznámka uložená během načítání deníku z obrazovky nezmizí, u čtení i u runy dne', ['cteni', 'den'].every((j) => v[j].bezi && [v[j].hned, v[j].pak, v[j].nakonec, v[j].pole].every((x) => x === 'My own words.')), v);
     }),
     pust.bind(null, '(K) (N)', async () => {
       const hlaseni = [], s = await situace({ ulozena: 3600, profil: { is_tester: true }, odpoved: (u, m, telo) => { if (/bug_reports/.test(u) && m === 'POST') { hlaseni.push(telo); return /refused text/.test(telo) ? { kod: 400, telo: { code: '23514', message: 'check' } } : { kod: 201, telo: [] }; } return null; } }); await s.ev(POMOC);

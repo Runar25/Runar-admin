@@ -227,3 +227,11 @@
 - **Kde ne (CODE-tune):** uložený dnešní text, návrat na obrazovku a text v jiném jazyce, než má appka, stojí hned celý; přepisoval by se před očima.
 - **Nosič:** `verify_cekani.js` (M).
 - Affected doc(s): `kostra/rozhrani-v2.md`.
+
+## 2027-01-02 (8) — Poznámka uložená během načítání deníku z obrazovky nezmizí
+
+- **Rozhodl:** CODE-tune 2027-01-02 podle ownerova pokynu *„pokračuj v hledání dalších děr a oprav je“*.
+- **Díra:** kdo na pomalé síti uložil poznámku, než se deník donačetl, tomu ji odpověď puštěná před uložením smazala z obrazovky i z pole. V databázi zůstala. Našla ji zkouška velkého deníku na GitHubu.
+- **Oprava:** uložení zapíše poznámku do záznamu, který platí teď, a běžící načtení nahradí novým; starší odpověď s runami dne se zahodí, i když patří jinému účtu.
+- **Nosič:** `verify_neztratit.js` (Ě).
+- Affected doc(s): žádný.

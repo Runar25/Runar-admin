@@ -2,7 +2,7 @@
 // verify_odchod_uctu.js, verify_cesty_cteni.js a verify_administrace.js; vyňato 2026-12-30, aby druhá kontrola nebyla kopií první (§18).
 //   const { situace, konec, UID, UCET, relace, b64, sleep, ref } = await spust(75);   // strop v sekundách
 //   const s = await situace({ ulozena: 3600, profil: { tier: 'rune_seeker' } });   s.ev(kód) · s.az(podmínka, ms) · s.volani · s.c(příkaz prohlížeče)
-// Jiná stránka: stranka: '/runar-shrine.html', email, hotovo: 'podmínka'. odpoved(url, metoda, telo) smí vrátit { kod, telo } a přebije
+// Jiná stránka: stranka: '/runar-shrine.html', email, hotovo: 'podmínka'. odpoved(url, metoda, telo) smí vrátit { kod, telo, po: ms zpoždění } a přebije
 // podvrženou databázi. Stránky dostávají stejná pravidla obsahu (CSP) jako ostrá adresa, z hosting/_headers (2026-12-30: náhled hlasu tím neprošel).
 // Zkoušky: const pust = zkousky(ok);   await pust('(A)', async () => { … })   — spadlá zkouška je FAIL jen své zkoušky a karty, které si
 // otevřela, se po ní zavřou (2026-12-31: dřív zůstaly do konce, na konci kontroly běžela celá appka až v 70 kartách naráz).
@@ -45,7 +45,7 @@ function odpovedDb({ u, met, data, volani, odpoved, token503, rel, ucet, profil,
   if (!opt) volani.push(met + ' ' + u.replace(/^https?:\/\/[^/]+/, '').split('?')[0]);
   const vl = !opt && odpoved && odpoved(u, met, data);
   const telo = vl ? vl.telo : opt ? {} : tok ? (token503 ? { message: 'test' } : rel(3600)) : /auth.v1.user/.test(u) ? ucet : /user_profiles/.test(u) ? [Object.assign({}, PROFIL, profil)] : /push_subscriptions/.test(u) && met === 'GET' ? odber : [];
-  return { telo, kod: vl && vl.kod ? vl.kod : tok && token503 ? 503 : 200 };
+  return { telo, po: POMALU + (vl && vl.po || 0), kod: vl && vl.kod ? vl.kod : tok && token503 ? 503 : 200 };
 }
 const skriptStart = (ref, rel) => `if (!localStorage.getItem('zkouska')) { localStorage.setItem('zkouska','1');
       localStorage.setItem('sb-${ref}-auth-token', ${JSON.stringify(JSON.stringify(rel))}); localStorage.setItem('runar_lang','en'); localStorage.setItem('runar_wts_seen','1'); }
@@ -81,9 +81,9 @@ async function spust(strop) {
     const c = (m, p) => cmd(m, p, sessionId), volani = [];
     posluchac[sessionId] = (d) => {
       if (d.method !== 'Fetch.requestPaused') return;
-      const { telo, kod } = odpovedDb({ u: d.params.request.url, met: d.params.request.method, data: d.params.request.postData || '', volani, odpoved, token503, rel, ucet, profil, odber });
+      const { telo, kod, po } = odpovedDb({ u: d.params.request.url, met: d.params.request.method, data: d.params.request.postData || '', volani, odpoved, token503, rel, ucet, profil, odber });
       const vydej = () => c('Fetch.fulfillRequest', { requestId: d.params.requestId, responseCode: kod, responseHeaders: HLAV, body: Buffer.from(JSON.stringify(telo)).toString('base64') });
-      if (POMALU) setTimeout(vydej, POMALU); else vydej();
+      if (po) setTimeout(vydej, po); else vydej();
     };
     for (const x of ['Page', 'Runtime']) await c(x + '.enable');
     await c('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
@@ -115,7 +115,7 @@ async function spustJiny(strop, ZAKLAD) {
     const { ulozena, token503 = false, odber = [], profil = {}, stranka = '/runar-reader.html', email = '', hotovo = '', odpoved = null } = v;
     const ucet = email ? Object.assign({}, UCET, { email }) : UCET, rel = (za) => Object.assign(relace(za), { user: ucet }), volani = [];
     const k = await J.karta({ adresa: ZAKLAD.replace('/runar-reader.html', stranka), skript: skriptStart(ref, rel(ulozena)),
-      odpovez: async (u, met, data) => { const o = odpovedDb({ u, met, data, volani, odpoved, token503, rel, ucet, profil, odber }); if (POMALU) await sleep(POMALU);
+      odpovez: async (u, met, data) => { const o = odpovedDb({ u, met, data, volani, odpoved, token503, rel, ucet, profil, odber }); if (o.po) await sleep(o.po);
         return { kod: o.kod, telo: JSON.stringify(o.telo), hlavicky: Object.fromEntries(HLAV.map((h) => [h.name, h.value])) }; } });
     const karty = mojeKarty.getStore(); if (karty) karty.push(k);
     const az = azPro(k.ev);

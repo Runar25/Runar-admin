@@ -544,7 +544,9 @@ PRIPADY = [
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "    if (error && error.code === '42703')", '    if (false)'),   # databáze bez sloupců poznámek = deník se nenačte
  ('chyti', 'verify_write_surface.js', 'v2/runar-journal.js', 'replace', "sb.from('readings').update({ note: zmena.note,", "sb.from('readings').update({ credits_used: true, note: zmena.note,"),   # klient píše cenu čtení
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  l.an.forEach(function (a) { a.cancel(); }); l.pryc.forEach(function (e) { e.remove(); });', '  l.an.forEach(function (a) { a.cancel(); });'),   # letící kámen a otisky zůstanou na obrazovce
- ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  window.scrollTo(0, _jStav.y);', '  window.scrollTo(0, 0);'),   # ‹ BACK vrátí na začátek seznamu
+ ('chyti', 'verify_neztratit.js', 'v2/runar-journal.js', 'replace', '  if (_jBezi) loadJournal();\n', ''),   # starší načtení smaže z obrazovky právě uloženou poznámku
+ ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', '    if (!plati()) return;\n', ''),   # totéž u runy dne
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  if (_jSiroky()) return;\n  window.scrollTo(0, _jStav.y);', '  if (_jSiroky()) return;\n  return window.scrollTo(0, 0);'),   # ‹ BACK vrátí na začátek seznamu
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '      if (lim) return q().limit(lim);', ''),   # Rune Seeker stáhne celý deník
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    return _jTyp(z) && (mez < 0 || i <= mez)', '    return _jTyp(z)'),   # pod posledním čtením Rune Seekera pokračují runy dne, starší čtení jako by nebyla
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "  if (!_jCely() && _jStav.co !== 'day') { _denikZavoj(true); return; }", ''),   # zamčený kámen neukáže závoj

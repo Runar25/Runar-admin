@@ -290,11 +290,14 @@ async function _rodCti(r) {
 // ohlédnutí později. Od 2026-12-26 je runa dne v jednom seznamu se čteními (runar-journal.js, DECISIONS 2026-12-26 (4)); tady zůstává načtení.
 // Poznámky zapisuje denikUloz (runar-journal.js) stejně jako u čtení (2026-12-28).
 var _rodJ = { rows: [], chyba: false };
+var _rodJKolik = 0;   // starší odpověď nepřepíše novější ani deník jiného účtu (2027-01-02), jako _jNacitani u čtení
 async function rodDenikNacti() {
   if (!currentUser) return;
+  var uid = currentUser.id, moje = ++_rodJKolik, plati = function () { return moje === _rodJKolik && !!currentUser && currentUser.id === uid; };
   try {
     const { data, error } = await sb.from('rune_day').select('den, rune, text, lang, note, note_later, created_at')
       .eq('user_id', currentUser.id).order('den', { ascending: false }).limit(1000);
+    if (!plati()) return;
     if (error) throw error;
     _rodJ.rows = data || []; _rodJ.chyba = false;
   } catch (e) {

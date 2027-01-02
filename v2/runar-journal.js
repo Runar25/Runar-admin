@@ -27,6 +27,7 @@ var _J_MOJE = 'reading_mode.is.null,reading_mode.eq.mine';
 var _J_SLOUPCE = 'id, rune_name, rune_glyph, lang, short_text, deep_text, area, aol, seeking, intention, question, life_rune, credits_used, drawn_at, follow_up, usage';
 var _J_STRANKA = 1000;
 var _jNacitani = 0;   // číslo načtení: při přihlášení běží dvě (ještě s limitem Rune Seekera a s pravým účtem) a starší nesmí přepsat novější
+var _jBezi = 0;      // číslo načtení, které ještě neskončilo (denikUloz)
 async function loadJournal() {
   if (!currentUser) { hideJournal(); return; }
   const uid = currentUser.id, moje = ++_jNacitani;
@@ -34,6 +35,7 @@ async function loadJournal() {
   _jUkazObsah();
   // Relaci server teprve obnovuje: dotaz bez ní vrátí prázdno a deník by tvrdil „zatím žádná čtení“. Po obnově se načte znovu (initAuth).
   if (typeof relaceCeka !== 'undefined' && relaceCeka) return;
+  _jBezi = moje;
   const lim = journalLimit();
   const dny = _jDenSmi() ? rodDenikNacti() : null;
   const pocet = lim ? sb.from('readings').select('id', { count: 'exact', head: true }).eq('user_id', uid).or(_J_MOJE)
@@ -63,7 +65,7 @@ async function loadJournal() {
   } catch (e) {
     if (_jUcet === uid && moje === _jNacitani) _journalLoadFailed();
   }
-  vedle.then(function () { if (_jUcet === uid && _jNacteno) renderJournal(); });
+  vedle.then(function () { if (_jBezi === moje) _jBezi = 0; if (_jUcet === uid && _jNacteno) renderJournal(); });
 }
 
 // Chyba načtení u přihlášeného (2026-10-10): čtení, která už na obrazovce jsou, zůstanou; prázdný deník dostane hlášku místo „zatím žádná
@@ -423,6 +425,9 @@ async function denikUloz(k) {
     }
   }
   if (_jUcet !== uid) return;   // mezitím odhlášení nebo jiný účet
+  // Deník se mezitím mohl načíst znovu (pomalá síť, návrat do appky): z je pak starý záznam a poznámka by z obrazovky zmizela, i když v databázi
+  // je (2027-01-02). Zapíše se do záznamu, který platí teď, a načtení puštěné před uložením se nahradí novým.
+  z = _jZaznamy().find(function (x) { return x.k === k; }) || z;
   Object.assign(z.e, zmena);
   // Uložené už rozepsané není; co člověk mezitím připsal, zůstane a navazuje na to, co právě poslal.
   ['note', 'note_later'].forEach(function (c) {
@@ -431,6 +436,7 @@ async function denikUloz(k) {
   });
   _jRozUloz();
   renderJournal();
+  if (_jBezi) loadJournal();
   showToast(t('st_saved'));
 }
 // Pole poznámky má jeden řádek a roste s textem (owner 2026-12-28; do té doby dva řádky od začátku). Skryté pole výšku nemá, změří se při ukázání.
