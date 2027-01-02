@@ -5777,6 +5777,40 @@
      "nejistota"
     ]
    }
+  },
+  "H403": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "the names stand in docs/runy/hagalaz.md and docs/runy/kenaz.md, the name kept for later in docs/runy/hagalaz.zkouseno.md #87",
+   "vyklad": "The names of the spheres are not for ever, in time they will change, so that it looks new; perhaps they will take turns. Not Like Before and Taking Shape stay for now, Will It Hold? waits in store. When and how, he will say later.",
+   "puvod": {
+    "otisk": "f7b05c5a3b2a",
+    "kde": [
+     "2027-01-02 16:08 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   },
+   "otazka": "his \"perhaps\" belongs to taking turns and to the names of Kenaz being left for later; that Not Like Before stays, that Will It Hold? goes in store and that names will change in time he says without doubt"
+  },
+  "H404": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "sheet 1 of Gebo, docs/runy/gebo.zkouseno.md #15; the next runes are checked the same way",
+   "vyklad": "The names of the spheres of Gebo were negative. A name says what happens in the rune, not what can go wrong with it; that is the shadow, which nobody sees.",
+   "otazka": "he asks whether they do not seem negative and whether it is the right approach; taken as his objection, because he names the first two as certain",
+   "puvod": {
+    "otisk": "c39542cddceb",
+    "kde": [
+     "2027-01-02 16:08 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

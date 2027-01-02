@@ -52,5 +52,36 @@ Written from the English Collection text (package 015786fdc7). 👤 stands in it
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
 | 12 | rune entry · Gebo · core and spheres · v1 (new) · V4 · proposal · package 015786fdc7 — seven rows, the same three names | 2027-01-02 | ❌ not proposed · blind judge: what giving costs was missing, two rows too absolute, the tension of the first sphere held only between two people who talk | this record |
-| 13 | rune entry · Gebo · core and spheres · v2 (tunes v1) · V4 · proposal · package 015786fdc7 — the table above | 2027-01-02 | 🔶 V-227 | this record |
+| 13 | rune entry · Gebo · core and spheres · v2 (tunes v1) · V4 · proposal · package 015786fdc7 — the table above | 2027-01-02 | ❌ H404: the names are negative, the first two for certain; the description and the tensions leaned the same way | this record |
 | 14 | rune entry · Gebo · names of spheres · v1, the ones left out · V4 · proposal · package 015786fdc7 — *Given, Not Forgotten* · *Hard to Accept* · *Between the Two* | 2027-01-02 | ❌ not proposed · reads like a memorial · reads like bad news · vague | this record |
+
+### First sheet, balanced (2027-01-02, H404)
+The same source (package 015786fdc7). Changed against version 2: gladness and what begins come first, each tension names a good and a cost on both sides, the third tension is about the gift itself. 👤 stands in the source · 🔧 ours.
+**Label: rune entry · Gebo · core and spheres · v3 (tunes v2) · V4 · proposal · package 015786fdc7**
+| part | text | origin |
+|---|---|---|
+| core | *Something is given that nobody had to give. Once it is received, something begins between the two sides, and it belongs to both.* | 👤 |
+| 1 | *It could have been kept, and it is given. Help, time, trust or something small. It costs something, and is often given gladly all the same.* | 👤 what are you willing to give · 🔧 the rest |
+| 2 | *It has to be received, too. Taking it in is the other half of the gift. It can be a plain pleasure, and it can be hard.* | 👤 · 🔧 last sentence |
+| 3 | *Something new begins between the two sides. It may be trust, a habit or a friendship. It was not there before.* | 👤 · 🔧 second sentence |
+| 4 | *Nobody knows what comes back. The answer may be late, may be something else, or may not come.* | 👤 without knowing it will return · 🔧 the rest |
+| 5 | *It keeps no count of who owes whom. The more it is counted, the more it turns into a trade.* | 👤 · 🔧 last sentence |
+| 6 | *It is free on both sides. It can be offered without a reason, and it can be declined. What is forced is no gift.* | 👤 last sentence · 🔧 the rest |
+| who | *The other side need not be a person. Work, an animal or a place can give something too.* | 🔧 (H239) |
+| too much | *So much comes from one side that the other has no room to give.* | 🔧 |
+| missing | *Everything is kept, or paid back at once, and nothing has time to begin.* | 🔧 |
+| not 1 | *It is not two acting as one; it begins when something passes from one side to the other.* | 🔧 against Ehwaz |
+| not 2 | *It is not about having much or little; it is about what passes between the two sides.* | 🔧 against Fehu |
+
+| sphere | from | when | shadow | one side × other side |
+|---|---|---|---|---|
+| **Without Being Asked** | 1, 4, 5 | something is being given, or has just been given | giving in order to be owed; or giving nothing until the return is certain | *giving without saying so, and the gift stays light, though it may never be noticed × letting the other side know, and both can be glad of it, though it may look like asking for thanks* |
+| **For Me?** | 2, 6 | it is being offered, or has just arrived | taking it without noticing that anything was given; or turning everything down so as to owe nobody | *taking it and simply being glad, though there is nothing to give back yet × giving something back soon, and both have had the joy of giving, though it starts to look like a trade* |
+| **Neither Yours nor Mine** | core, 3 | later, when the gift has become part of ordinary life | treating it as if it had always been one’s own; or never daring to touch it | *keeping it just as it was given, and what the giver meant is still in it, though it may lie unused × changing it so that it is used every day, though it is no longer quite what was given* |
+
+**How it was tried:** three blind readers. The names, in four sets: the set of version 2 made the reader feel *warned*, the set with *Without Being Asked* and *For Me?* made them feel *met*. Weak spot: *For Me?* is clear at once (5 of 5), but it is a spoken question beside two quiet names, and a little light. The description, with one bad row planted in it (a promise that givers are never alone): the row was found, the rest holds, neither dark nor sweet; the tensions of that draft named only costs and the third fitted any shared thing, so all three were rewritten. The rewritten tensions: good and cost on both sides, balanced, leaning warm, and they hold with no second person too (*For Me?* slightly forced there). After that unclear words were changed (*leaving it quietly*, *stays free*, *cannot grow*); this last wording has not been read blind again.
+**For the writer:** 2 and 6 hold the thoughts that receiving can be hard and that a forced gift is no gift; they must not go into a text word for word, they sound like ready sayings (Gemini).
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 15 | rune entry · Gebo · core and spheres · v3 (tunes v2) · V4 · proposal · package 015786fdc7 — the table above | 2027-01-02 | 🔶 V-228 | this record |
+| 16 | rune entry · Gebo · names of spheres · the ones left out · V4 · proposal · package 015786fdc7 — *Nothing in Return* · *Thank You, But* · *Before Any Answer* · *What Is Offered* · *Given Gladly* · *Yours and Mine* · *What Began There* | 2027-01-02 | ❌ not proposed · the first two negative (H404) · vague · flat · settles the mood in advance · a song title · points at nothing | this record |

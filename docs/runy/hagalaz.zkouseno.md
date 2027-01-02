@@ -196,8 +196,8 @@ The sentence under a sphere was tried in two ways: one reader got only the names
 
 ### Names of the spheres alone (2027-01-02, H402)
 A blind reader saw only names, for Kenaz, Hagalaz and Gebo (know what it is about · want to open, each 1 to 5): The Uninvited Change 5 · 4; Not Like Before 3 · 2; Gone and Still Here 4 · 5. Two or three small words beside a name made it worse in two of three cases: *a name that needs the extra words is a weak name*.
-Kenaz: What the Light Shows 4 · 3, Taking Shape 4 · 2, Keeping the Flame 4 · 3: clear, but calm, little is at stake; to be looked at at the stop after Jera (H397).
+Kenaz: What the Light Shows 4 · 3, Taking Shape 4 · 2 (the weakest), Keeping the Flame 4 · 3: clear, but calm, little is at stake. The owner keeps them: Taking Shape is good, names will change later (H403). The question this reader got, whether something is at stake, pulls names towards trouble (H404).
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
-| 87 | rune entry · Hagalaz · name of sphere 3.2 · v2 (replaces *Not Like Before*) · V4 · proposal · package 3216647fd8 — *Will It Hold?* | 2027-01-02 | 🔶 V-226 · 4 · 5, the best of four: three words, something at stake, no answer given | this record |
+| 87 | rune entry · Hagalaz · name of sphere 3.2 · v2 (replaces *Not Like Before*) · V4 · proposal · package 3216647fd8 — *Will It Hold?* | 2027-01-02 | 🔶 in store for the time when names change (H403); *Not Like Before* stays, he likes it · 4 · 5, the best of four: three words, something at stake, no answer given | this record |
 | 88 | rune entry · Hagalaz · name of sphere 3.2 · v3, v4 · V4 · proposal · package 3216647fd8 — *Mended, Not Trusted* · *Needed Again* | 2027-01-02 | ❌ not proposed · the first gives the verdict already (5 · 4), the second is unclear (2 · 3) | this record |
