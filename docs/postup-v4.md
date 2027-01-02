@@ -32,7 +32,7 @@ Pro každý text navíc platí `kostra/runar.md` a `kostra/pravidla-textu.json`.
 
 ## Co přijde po Jeře (H395, H397, H398)
 1. **Zastávka:** Kenaz, Hagalaz, Gebo a Jera do appky za vypínač jen pro adminy; zkouší owner a Sigrún (iPhone). Slepý čtenář dostane všechny čtyři runy zamíchané: pozná runu, není stavba pořád stejná, zní to jako Rúnar? Hagalaz a Kenaz islandsky na zkoušku. Životní runa Hagalazu jako čtvrtý list.
-2. **První vlna:** zbylých 20 run, první Isa a Tiwaz, Blank zvlášť. Jeden obraz na sféru, z téhož listu 1 i životní runa a na konci nová Kolekce.
+2. **První vlna:** zbylých 20 run, první Isa a Tiwaz, Blank zvlášť. Jeden obraz na sféru, z téhož listu 1 (celého, i s oddíly 5 a 5.1) i životní runa, jen portrét (H399), a na konci nová Kolekce.
 3. **Další vlny:** vždy jeden další obraz na sféru pro všechny runy, až když je předchozí vlna celá.
 
 ## Pravidla

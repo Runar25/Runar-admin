@@ -61,6 +61,7 @@ Breadth does not come from further sources but from the rune's meaning. Eight qu
 3. An answer that goes beyond the owner's description is marked with its origin in the entry.
 
 ## 4. Portrait (the first text) ✅ according to Tiwaz
+**In the first wave the life rune is this portrait and nothing more** (owner 2027-01-02, H399): five short paragraphs, 100 to 130 words, from the whole first sheet of the rune. Model: `docs/runy/hagalaz.md` section 14.5. Sections 4a to 4c wait for a later wave.
 1. **The subject is the rune.** It is described like a character: what it is, what it needs, what it gives up, where it goes too far, what remains in it.
 2. **The whole in brief:** each thought of the owner's description gets one or two sentences, none is exhausted.
 3. **Content from the owner's description.** Myth is allowed even if it is not in the description (for Isa the owner wanted it, H162; then section 4b applies) — it is heard in the portrait and in at most one other part that stands wholly on it (for Tiwaz "the price", owner 2026-12-15), nowhere else (the owner: they

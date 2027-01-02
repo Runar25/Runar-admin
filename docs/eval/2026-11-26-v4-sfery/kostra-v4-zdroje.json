@@ -5711,6 +5711,54 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H399": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "the form stands in docs/postup-zivotni-runa.md section 4 and docs/postup-v4.md; the texts in docs/runy/hagalaz.md section 14",
+   "vyklad": "The portrait, five short paragraphs from the description of the rune, is the one form of the life rune in the first wave. The portrait of Hagalaz and the mended Lantern 2 of the wind hold; the opening of Kenaz changed after Gemini and comes back to him.",
+   "puvod": {
+    "otisk": "6e8583dfe881",
+    "kde": [
+     "2027-01-02 15:25 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H400": {
+   "typ": "pokyn",
+   "vaha": "decision",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "one line of the rune of the day, docs/runy/hagalaz.zkouseno.md #77 and #84",
+   "vyklad": "The line with *everyone* does not hold: he sees no reason for the word and the line had to be explained to him. A plainer one is wanted.",
+   "otazka": "the first sentence asks for the reason of the word; taken as his objection to it, because he asks for the whole line to be explained",
+   "puvod": {
+    "otisk": "ca98f7f3d14d",
+    "kde": [
+     "2027-01-02 15:25 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
+  },
+  "H401": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "the trial is in docs/runy/hagalaz.zkouseno.md #85 and #86",
+   "vyklad": "A sentence under a sphere only where the name alone does not say what a person needs to know; he decides when he sees one.",
+   "puvod": {
+    "otisk": "6505575ded5d",
+    "kde": [
+     "2027-01-02 15:25 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

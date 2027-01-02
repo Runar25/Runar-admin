@@ -3,7 +3,7 @@
 **This file alone owns:** everything valid we know about Hagalaz and may draw from. What holds for spheres and images in general: card
 `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md`. The order of work: `docs/postup-v4.md`. Rejected texts and earlier versions are not here;
 they are in the record of tries `docs/runy/hagalaz.zkouseno.md`.
-*Changelog: 2027-01-01 founded (Rúnar V4) from the first sheet of the rune, approved by the owner whole (H382). 2027-01-02 the second sheet: three images, what lies under them and tension 3.1b (H385); the third sheet, section 14, and with it the image K3 (H390).*
+*Changelog: 2027-01-01 founded (Rúnar V4) from the first sheet of the rune, approved by the owner whole (H382). 2027-01-02 the second sheet: three images, what lies under them and tension 3.1b (H385); the third sheet, section 14, and with it the image K3 (H390); the life rune, section 14.5, and the question of Lantern 2 under the wind, which may now be answered no (H399).*
 
 **State:** ✅ approved by the owner · 🔶 proposal.
 **Origin:** 👤 the description of the rune (written by a model on the owner's prompt, accepted by him, H240) · 🔧 our addition, approved with the sheet.
@@ -122,7 +122,7 @@ Patterns for the writer: copy the craft, never the sentences. The Mirror grows f
 - **✦:** *The price of holding on is often paid somewhere else.* (#37)
 - **Mirror:** *Once the help falls away, carrying on takes more strength. Some stop there, and some go on. Whoever goes on takes the strength from somewhere, usually from what complains the least.* (#56)
 - **Lantern 1:** *The same goal can look close at the start of the day and out of reach the moment something goes wrong.* (#68)
-- **Lantern 2:** *The body often tightens before the mind knows why. Where is yours tight right now?* (#46)
+- **Lantern 2:** *The body often tightens before the mind knows why. Is any part of yours tight right now?* (#81, H399)
 
 ### 14.2 step · K2 · Not Like Before · 3.2a
 - **reading:** *The step that broke has a new board, and the foot still skips it. Managing without something can become a habit before anyone has decided on it. Then both arms are full, there is no looking down, and the foot stops in mid-air. What is the foot waiting for?* (#61)
@@ -145,3 +145,14 @@ Patterns for the writer: copy the craft, never the sentences. The Mirror grows f
 - leads to 3.1: *How much has to change before a plan becomes a different plan?* (#69, from tension 3.1a)
 - leads to 3.2: *How long does a thing stay broken after it has been mended?* (#70, from sphere 3.2)
 - leads to 3.3: *When does "at least" help, and when does it end the conversation?* (#71, from shadow of 3.3)
+
+### 14.5 life rune · portrait (H399; #83, from the core, M1 to M4 and N1)
+> Hagalaz is hail. Nobody sends for it, and nobody can tell it where to fall.
+>
+> It comes all at once. One moment the greenhouse is whole, the next there is glass between the rows. What gave way was something people relied on, and the day has to be put together differently.
+>
+> It is easily taken for a verdict. But hail does not know whose roof it falls on.
+>
+> It leaves things standing, too. Some panes are gone and some are still in place, side by side.
+>
+> Then the hail melts, and what it broke stays broken. Hagalaz is brief. What it changes is not.
