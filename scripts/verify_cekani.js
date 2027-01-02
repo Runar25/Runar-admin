@@ -9,6 +9,7 @@
 // (G) jazyk přepnutý při čekání světlo nezhasne · (H) při omezeném pohybu nic nesvítí ani neběží a runa dne padne hned.
 // (I) text se píše po slovech, každé začne zlaté a přejde do barvy textu, světlo předtím dohasne (W-59) · (J) při psaní jde pustit hlas, START OVER platí
 // hned a Ask přijde až po dopsání · (K) výklad: hlas zlatí svou část už při psaní, dlouhý text se dopíše do 15 s.
+// (M) text runy dne se po tahu píše stejně (W-77); uložený text, jiný jazyk a omezený pohyb ho ukážou hned celý a po odhlášení se neukáže nic.
 // (L) čtečka obrazovky se dozví, že se čeká, a přečte došlý text (2027-01-01; do té doby mlčela).
 // Netvrdí nic o ostatních časech (návrh, jde je měnit) ani o tom, zda se pohyb líbí.
 //   node scripts/verify_cekani.js
@@ -98,6 +99,22 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
       await s.c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
       const h = await s.beh(JEDNA + `pust_({ text: ${JSON.stringify(DLOUHY)} }); await cekej(250); return { slov: document.querySelectorAll('#out-short .word').length, text: document.getElementById('out-short').textContent.length, ask: videt('#ask-runar').length };`);
       ok('(H) omezený pohyb: text stojí hned celý', !h.slov && h.text === DLOUHY.length && h.ask === 1, h);
+    }),
+    pust('(M)', async () => {
+      const s = await nova(), DVA = ('The gate stands open, and the road waits beyond it. '.repeat(5).trim() + '\n\n').repeat(2).trim();
+      const TAHNI = `pust_ = null; showAppTab('runeday'); _rodMa = false; _rodHleda = false; rodMrizka(); _rodNaStav('tah'); document.querySelectorAll('#rod-grid .rb')[2].click(); await volano(250); var T = ${JSON.stringify(DVA)}, R = function () { return document.getElementById('rod-cteni'); }, slov = function (x) { return R() ? R().querySelectorAll('.word' + (x || '')).length : 0; }; `;
+      const m = await s.beh(TAHNI + `var k0 = document.querySelector('#rod-state .obeh'), a = kde('#rod-state .tema-kamen'); pust_({ text: T }); await az_(function () { return document.querySelector('#rod-state.wait-out'); });
+        var o = { tyz: document.querySelector('#rod-state .obeh') === k0 && !!k0 }; await az_(function () { return slov('.on') > 3; }); var w = R().querySelectorAll('.word'); o.slov = w.length; o.psano = slov('.on'); o.odst = R().querySelectorAll('p').length; o.kamen = a === kde('#rod-result .tema-kamen');
+        o.skryte = getComputedStyle(w[w.length - 1]).color; for (var n = 0; n < 60 && !o.zlata; n++) { o.zlata = [].some.call(R().querySelectorAll('.word.on'), function (e) { var c = getComputedStyle(e).color.match(/[\\d.]+/g).map(Number); return c[0] > 150 && c[2] < c[0] * .4; }); await cekej(15); }
+        o.vyska = R().offsetHeight; showAppTab('runar'); await cekej(300); showAppTab('runeday'); await az_(function () { return slov() === 0; }); o.zbylo = slov(); o.vyska2 = R().offsetHeight; o.cely = R().textContent === T.replace('\\n\\n', ''); return o;`);
+      ok('(M) runa dne: světlo dohasne, slova naskakují zlatá, řádky ani kámen se nehnou a po dopsání zbude prostý text', m.tyz && m.psano < m.slov && m.odst === 2 && m.kamen && m.skryte === 'rgba(0, 0, 0, 0)' && m.zlata && m.vyska === m.vyska2 && !m.zbylo && m.cely, m);
+      const u = await s.beh(TAHNI + `_rodUkaz('Fehu', T, lang); var o = { ulozeny: slov() }; _rodNaStav('ceka'); await volano(0); _rodJazykBezi = true; setLang('is'); pust_({ text: T }); await az_(function () { return _rodStav === 'text'; }); await cekej(100); o.jazyk = slov(); o.cely = R().textContent === T.replace('\\n\\n', ''); _rodJazykBezi = false; setLang('en'); return o;`);
+      ok('(M) runa dne: uložený text i text v jiném jazyce, než má appka, stojí hned celý', !u.ulozeny && !u.jazyk && u.cely, u);
+      const z = await s.beh(TAHNI + `var p = currentUser, psal = false, puv = _rodUkaz; _rodUkaz = function () { psal = true; }; pust_({ text: T }); await az_(function () { return document.querySelector('#rod-state.wait-out'); }); currentUser = null; await cekej(700); currentUser = p; _rodUkaz = puv; _rodBezi = false; return { psal: psal };`);
+      ok('(M) runa dne: odhlášení při dohasínání světla text neukáže', z.psal === false, z);
+      await s.c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+      const h = await s.beh(TAHNI + `pust_({ text: T }); await az_(function () { return _rodStav === 'text'; }); return { slov: slov(), cely: R().textContent === T.replace('\\n\\n', '') };`);
+      ok('(M) runa dne: při omezeném pohybu stojí text hned celý', !h.slov && h.cely, h);
     }),
     pust('(L)', async () => {
       const s = await nova();

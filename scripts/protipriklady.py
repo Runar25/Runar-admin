@@ -511,6 +511,9 @@ PRIPADY = [
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _hlasMisto(_hlasSmi);\n  var psani", "  var psani"),   # nota při psaní chybí
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  ohlas(text);\n", ""),   # čtečka se nedozví, že čtení přišlo
  ('chyti', 'verify_cekani.js', 'v2/runar-runa-dne.js', 'replace', " _rodJazyk(); ohlas(res.text);", " _rodJazyk();"),   # čtečka se nedozví, že přišla runa dne
+ ('chyti', 'verify_cekani.js', 'v2/runar-runa-dne.js', 'replace', "if (L === lang) stream('rod-cteni');", ''),   # text runy dne naskočí naráz
+ ('chyti', 'verify_cekani.js', 'v2/runar-runa-dne.js', 'replace', "if (L === lang) stream('rod-cteni');", "stream('rod-cteni');"),   # text v cizím jazyce se píše a vzápětí se vymění
+ ('chyti', 'verify_cekani.js', 'v2/runar-runa-dne.js', 'replace', "st.classList.remove('wait-out'); if (jiny()) return;", "st.classList.remove('wait-out');"),   # po odhlášení cizí text
  ('chyti', 'verify_cekani.js', 'v2/runar-reader.css', 'replace', ".sr-say{position:absolute;", ".sr-say{display:none;position:absolute;"),   # schované i čtečce
  ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', ".runa-rada{display:block;min-height:34px;", ".runa-rada{display:block;height:34px;"),   # rada pod jménem runy se při větším písmu uřízne
  ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', "gap:7px;min-height:44px;padding:0 4px;", "gap:7px;min-height:44px;white-space:nowrap;padding:0 4px;"),   # nabídka při větším písmu přeteče
@@ -777,7 +780,7 @@ PRIPADY = [
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'replace', "window.addEventListener('hashchange', _kortZAdresy);", ''),
  ('chyti', 'verify_cile_utoku.py', 'v2/runar-runa-dne.js', 'replace', '    if (jiny()) return;', '    if (jiny()) { return; }'),   # přepsaný řádek, na který míří útok
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', '    if (jiny()) return;', ''),
- ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', '_rodUkaz(res.rune || r.n, res.text, L, den); _rodJazyk();', '_rodUkaz(res.rune || r.n, res.text, lang, den);'),
+ ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', "_rodUkaz(res.rune || r.n, res.text, L, den); if (L === lang) stream('rod-cteni'); _rodJazyk();", '_rodUkaz(res.rune || r.n, res.text, lang, den);'),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', 'return muj || chyba ? true : null;', 'return true;'),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-app.js', 'replace', 'if (prevUser && currentUser && prevUser.id !== currentUser.id)', 'if (false)'),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-tree.js', 'replace', '  _lifeRuneLang = L;', '  _lifeRuneLang = lang;'),

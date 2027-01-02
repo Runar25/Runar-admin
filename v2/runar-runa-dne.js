@@ -273,7 +273,12 @@ async function _rodCti(r) {
     if (res.error || !res.text) { _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic')); return; }
     // Server mohl vrátit dnešní text z jiného zařízení — pak platí jeho runa, ne ta, kterou člověk právě zvolil.
     _rodZnovu = false;
-    _rodUkaz(res.rune || r.n, res.text, L, den); _rodJazyk(); ohlas(res.text);   // jazyk přepnutý během čekání: táž runa v něm; kdo mezitím odešel jinam, toho runa dne z obrazovky nevytrhne (2026-12-26)
+    // Čerstvý text přichází jako čtení (owner 2027-01-02, W-77: „text runy dne ať se objevuje ze zlaté do bílé“): světlo na kameni dohasne a slova
+    // naskakují zlatá. Jen tady; uložený text, návrat a text v jiném jazyce, než má appka teď, stojí hned celý.
+    var st = document.getElementById('rod-state'); st.classList.add('wait-out');
+    if (!bezPohybu()) await new Promise(function (hotovo) { setTimeout(hotovo, 450); });
+    st.classList.remove('wait-out'); if (jiny()) return;
+    _rodUkaz(res.rune || r.n, res.text, L, den); if (L === lang) stream('rod-cteni'); _rodJazyk(); ohlas(res.text);   // jazyk přepnutý během čekání: táž runa v něm; kdo mezitím odešel jinam, toho runa dne z obrazovky nevytrhne (2026-12-26)
   } catch (e) {
     console.error('rune day:', e && e.message);
     if (!jiny()) _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic'));   // obrazovka nesmí zůstat viset na čekání

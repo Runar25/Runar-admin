@@ -144,7 +144,7 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
         var veta = function () { return document.querySelector('#rod-state .reading-loading-motto').textContent; }, v0 = veta(); o.stejna = true; for (var i = 0; i < 12; i++) { updateUIText(); if (veta() !== v0) o.stejna = false; }
         setLang('is'); await cekej(50); o.nadpis = document.querySelector('#rod-state .whispers-loading-label').textContent === t('reading_loading'); o.motto = motta().indexOf(document.querySelector('#rod-state .reading-loading-motto').textContent) > -1;
         var d = document.createElement('div'); d.innerHTML = runaTemaHtml(r); o.runa = tema('rod-state') === d.textContent && tema('rod-state') !== en; o.pozdrav = [t('greet_hello'), t('greet_again')].indexOf(document.getElementById('topbar-greeting').textContent) > -1;
-        window.__pust({ text: 'Text of the day.', rune: r.n }); await cekej(150); o.text = _rodStav === 'text'; window.__pust({ error: 'x' }); await cekej(50);
+        window.__pust({ text: 'Text of the day.', rune: r.n }); for (var i = 0; i < 60 && _rodStav === 'ceka'; i++) await cekej(50); await cekej(50); o.text = _rodStav === 'text'; window.__pust({ error: 'x' }); await cekej(50);
         setLang('en'); await cekej(50); o.runaText = tema('rod-result') === en; return o;`);
       ok('(W) jazyk přepnutý během čekání na runu dne: čekání, jméno runy i pozdrav se přepnou hned, bez odpovědi serveru', w.ceka && w.stejna && w.nadpis && w.motto && w.runa && w.pozdrav && w.text && w.runaText, w);
     }),

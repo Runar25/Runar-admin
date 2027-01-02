@@ -219,3 +219,11 @@
 - **Zkoušky hlasu** nezní z reproduktoru (owner 2027-01-02: *„muzes ten hlas zkouset bez toho aby mi sel z repraku nahlas?“*).
 - **Nosič:** `verify_neztratit.js` (Ď), `verify_web_push.js` (5), `scripts/utils/jiny_prohlizec.js` (TICHO).
 - Affected doc(s): `RUNAR_BACKLOG.md`.
+
+## 2027-01-02 (7) — Text runy dne přichází po slovech jako čtení
+
+- **Rozhodl:** owner 2027-01-02 (rozhodnutí, W-77): *„ano, text runy dne ať se objevuje ze zlaté do bílé“*.
+- **Jak:** po tahu světlo na kameni dohasne a slova naskakují zlatá (`stream` v `v2/runar-utils.js`, totéž jako čtení).
+- **Kde ne (CODE-tune):** uložený dnešní text, návrat na obrazovku a text v jiném jazyce, než má appka, stojí hned celý; přepisoval by se před očima.
+- **Nosič:** `verify_cekani.js` (M).
+- Affected doc(s): `kostra/rozhrani-v2.md`.
