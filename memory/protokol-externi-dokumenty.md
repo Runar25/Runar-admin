@@ -24,7 +24,7 @@ Dokument zvenku (patch, design doc, vložený text, rozbor GPT / Gemini):
    tématu, oddíl „Nápady, které čekají“ (číslo N, odkud, jak vyzkoušet). Ve zprávě ownerovi: kolik jich bylo a kam šly. Bez tématu → `docs/zasobnik.md`.
 0c. **Rozhovor s Gemini zpracuje jedna session, proti kartě, ne proti všemu** (owner 2026-12-20 k otázce „stavět Gemini × můj pohled × lab ×
    owner?“: *„7. ano“* a *„6. moje znění se může zapsat doslova, ale taky je potřeba to zapsat, jak tomu rozumíš, ať nedochází k šumu!“*):
-   - **ownerovy věty** = zadání: doslova + hned pod ně „jak tomu rozumím“ (definice + váha) — pravidlo i nosič už stojí v [[ownerovo-slovo-neni-spec]];
+   - **ownerovy věty** = zadání: doslova + hned pod ně „jak tomu rozumím“ (definice + váha) — pravidlo i nosič už stojí v `docs/pravidla.md` „Věta 4“;
      owner to 2026-12-20 zopakoval, takže tu platí bez výjimky i pro rozhovor s Gemini;
    - **návrh Gemini** se porovná **jen s kartou** (co platí): už tam je → zahodit; odporuje → zahodit s jednou větou proč; nové → čekající nápad
      v kartě (N, odkud, jak vyzkoušet) podle 0b; lab není strana srovnání, jen dílna;

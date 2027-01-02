@@ -199,3 +199,13 @@
 - **Hranice:** session, která píše nebo soudí text bez balíčku, si znění musí otevřít; karta to říká v hlavičce. Spor výjimky u T06 zůstává otevřený (T-48).
 - **Nosič:** `scripts/verify_zdroje.js`, `scripts/verify_pravidla_textu.js`.
 - Affected doc(s): `kostra/runar.md`, `docs/stav/CODE-tune.md`.
+
+## 2027-01-02 (5) — Šest vět na začátku CLAUDE.md místo pravidel, která nahrazují
+
+- **Rozhodl:** owner 2027-01-02 (rozhodnutí, T-60: *„ano“* na „Mám do hlavních pravidel (CLAUDE.md) zapsat připravených šest vět a smazat pravidla, která nahrazují?“). Znění je doslova z `docs/eval/2026-12-19-kontrola-systemu/naprava.md`, krok 2.
+- **Kam co odešlo:** paměti `napred-existujici-postup` a `napred-dohledej-co-uz-je` → věta 1 · `ownerovo-slovo-neni-spec` → věta 4 · `write-for-owner-not-process` → věta 6; postupy, které věta neříká, drží `docs/pravidla.md` „Šest vět“, čtyři soubory paměti jsou smazané.
+- **Co se mění ve významu:** „při sporu vyhrává produkce“ (CLAUDE.md §20, KOSTRA.md, MEMORY.md) nahrazuje věta 5: jak to má být, říká ownerovo poslední potvrzené slovo; appka říká jen, jak to je. Nový ownerův výrok jde do řádku karty až po jeho „ano“ k přesné větě.
+- **Zároveň** opravy z údržby 2026-12 v §2, §32, řádcích CODE-tree a CODE-web a v předponách otázek. Vždy načtený text má o 1,2 kB méně než ráno (strop 43 000 → 42 200 B).
+- **Hranice:** věty 2, 3 a 5 nehlídá stroj. Jestli pomohly, ukáže, kolikrát owner napíše totéž podruhé (vyhodnotit 2027-01-16).
+- **Nosič:** `scripts/verify_kostra_v4.js` (věta 4), `hooks/claude/runar-zprava-check.py` (věta 6), `scripts/utils/pravidla_mapa.json` (postupy při dotyku), `scripts/verify_doc_length.js` (strop).
+- Affected doc(s): `CLAUDE.md`, `docs/pravidla.md`, `kostra/KOSTRA.md`, `memory/MEMORY.md`, `docs/stav/CODE-tune.md`, `docs/udrzba/2026-12.md`.

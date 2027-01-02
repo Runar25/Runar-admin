@@ -19,4 +19,4 @@ tohle upřesňuju asi po desáté."* Otázka se vracela, protože odpověď nikd
   Jsou-li to účty týmu → poznámka do zápisu kontroly, žádná otázka ownerovi.
 - Nález o soukromí se týká **kódu a slibů** (co appka uloží novému uživateli, co zásady říkají) — ne stavu admin dat.
 - Až budou v DB skuteční uživatelé, totéž měř jen na nich (filtr mimo tým — testeři z `allowed_emails` jsou uživatelé).
-- Souvisí: [[ask-owner-for-checks-you-cannot-run]], [[napred-dohledej-co-uz-je]].
+- Souvisí: [[ask-owner-for-checks-you-cannot-run]], `docs/pravidla.md` „Věta 1“.

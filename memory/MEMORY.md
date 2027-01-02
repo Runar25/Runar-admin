@@ -12,7 +12,7 @@ Přidáváš sem fakt? Nepřidávej — patří k vlastníkovi; sem nanejvýš j
 5. **proč:** `RUNAR_DECISIONS.md` (7 dní) a archiv — celé se nečtou, hledá se `node scripts/utils/uz_vime.js <pojmy>`. Pak: „Mám kontext — jsem připraven."
 🔔 Změny systému od jiných session: Code je ukáže hook při každé zprávě ownera. **Cowork** (hooky nemá) při startu: `git log --since=3.days --format="%h %an %s" -- CLAUDE.md hooks memory RUNAR_DECISIONS.md`.
 ⚠️ Nová funkce nebo změna chování → napřed ownerem schválený plán; rozpory, duplikáty a vlastní kontroly oprav bez ptaní (working-style).
-⭐ Rozejdou-li se zdroje nebo jde-li o rozhodnutou věc → CLAUDE.md §20 (vyhrává produkce; dohledat, neptat se).
+⭐ Rozejdou-li se zdroje nebo jde-li o rozhodnutou věc → CLAUDE.md, věta 5 (dohledat, neptat se).
 
 ---
 
@@ -45,14 +45,12 @@ Druh pravdy: 🔒 externě ukotveno · 📜 kánon · 🔄 interně rozhodnuto �
 - [edit-tool-escapes-new-text.md](edit-tool-escapes-new-text.md) — soubor s escapy u+XXXX (runar-translations.js): Edit přepíše i nový text, kotvu měň patch skriptem po celých řádcích
 - [guard-test-the-lifecycle.md](guard-test-the-lifecycle.md) — nová kontrola do smoke: projdi všechny stavy hlídané věci; `count != 1` v patchi = duplikát, napřed zjisti proč
 - [push-jednou-na-ukol.md](push-jednou-na-ukol.md) — commity úkolu pushni jednou na konci, na pozadí; po „Push NEOPAKUJ“ neopakuj
-- [napred-dohledej-co-uz-je.md](napred-dohledej-co-uz-je.md) — před měřením/položkou prohledej docs a git log ostatních lane
 - [parallel-code-sessions-collision.md](parallel-code-sessions-collision.md) — víc session ve sdíleném stromě: commit_vlastni, pathspec nikdy prázdný, status před sáhnutím
 - [loading-a-page-proves-existence-not-authenticity.md](loading-a-page-proves-existence-not-authenticity.md) — načtená URL ≠ pravá stránka
 - [break-your-own-work-before-reporting.md](break-your-own-work-before-reporting.md) — na hotový kus zaútoč sám, pak hlas
 - [soudce-vidi-jen-co-uzivatel.md](soudce-vidi-jen-co-uzivatel.md) — slepý soudce dostane jen to, co vidí uživatel; nález soudce (GPT, „you“) je podnět k ověření, ne vada
 - [selhany-verifier-neni-vyvraceny-nalez.md](selhany-verifier-neni-vyvraceny-nalez.md) — agent nebo verifier, který spadl, hlas zvlášť — ne jako „vyvráceno“ (pozor na .filter(Boolean) ve workflow)
 - [rekni-kterou-variantu-testujes.md](rekni-kterou-variantu-testujes.md) — před testem řekni, kterou variantu testuješ
-- [ownerovo-slovo-neni-spec.md](ownerovo-slovo-neni-spec.md) — ownerovo hodnotící slovo („delší“) převeď na číslo, nebo se zeptej; verdikt zapiš vlastní větou, jeho příklad = směr
 - [glyph-text-vs-our-svg.md](glyph-text-vs-our-svg.md) — tvar runy ověř proti NAŠÍ kresbě
 - [sanity-check-measurements.md](sanity-check-measurements.md) — výsledek 0/N nebo N/N ověř protipříkladem; páka musí hýbat vazbou, která výsledek drží; slovo z jednoho vzorku není vada
 - [co-dela-cteni-silnym.md](co-dela-cteni-silnym.md) — co dělá čtení silným (ownerem potvrzeno)
@@ -63,7 +61,6 @@ Druh pravdy: 🔒 externě ukotveno · 📜 kánon · 🔄 interně rozhodnuto �
 - [always-show-reading-samples.md](always-show-reading-samples.md) — ownerovi ukaž text čtení i instrukce; **každý návrh textu pro Rúnara jen anglicky, nepřekládat** (owner 2026-12-25)
 - [modelove-stromy-neposilat.md](modelove-stromy-neposilat.md) — ownerovi jen jeho strom před/po
 - [testovani-jedne-runy-je-zamer.md](testovani-jedne-runy-je-zamer.md) — owner testuje jednu runu schválně
-- [write-for-owner-not-process.md](write-for-owner-not-process.md) — zpráva ownerovi: výsledek, ne proces; cesty od C:, každý bod a otázka s číslem, otázky neopakovat v průběžných zprávách
 - [cheapest-deciding-measurement-first.md](cheapest-deciding-measurement-first.md) — před agenty, dávkou nebo API: nejlevnější rozhodující měření, záměr + předpoklad, agenti max 3–5, API nad ~50 jen s ano; žádný proces pro uklidnění
 - [fix-substance-not-shape.md](fix-substance-not-shape.md) — security: oprav podstatu, ne tvar
 - [copy-always-in-runar-voice.md](copy-always-in-runar-voice.md) — copy vždy hlasem Rúnara
@@ -80,7 +77,6 @@ Druh pravdy: 🔒 externě ukotveno · 📜 kánon · 🔄 interně rozhodnuto �
 
 - [Bez okna s otázkou](bez-okna-s-otazkou.md) — na konci tahu wrap_up jen s recapem; otázky číslovaně do zprávy (owner 2026-11-27)
 - [Celá cesta k souboru](cela-cesta-k-souboru.md) — soubor ve zprávě ownerovi vždy jako klikací odkaz s celou cestou od disku, náhled rovnou otevřít v panelu (owner 2026-11-28, 2026-12-26)
-- [Napřed existující postup](napred-existujici-postup.md) — před měřením najdi postup (obrazy: docs/postup-obraz.md 3) a jdi podle něj; vlastní otázka pro soudce četla kánon špatně (2026-11-28)
 - [V4: otevřené otázky v kartách](v4-otevrene-otazky-8a.md) — vše, na co owner neodpověděl, žije v kartě pojmu kostry V4 (kostra-v4/, „Hluchá místa a otevřené“); výroky doslova do kostra-v4-historie.md
 - [V4: vady v2 nepředávat](v4-vady-v2-predat-tune.md) — co lab najde a dělá i v2, do v2 nejde (v2 se neopravuje, každá session své téma sama)
 - [Naplánovaná úloha a povolení](naplanovana-uloha-povoleni.md) — úloha ze session neběží v Auto; dlouhou práci pusť hned, nebo úlohu napřed vyzkoušej (2026-12-16)

@@ -88,8 +88,8 @@ Každá změna docs = malý commit + push IHNED, prefix `[docsync]`.
 2. **Bydlí v jiném docu → odkaz, ne převyprávění.**
 3. **Nebydlí nikde → urči vlastníka a napiš to TAM.**
 4. **Stav („hotovo/TODO/nasazeno“, SW verze, hash) vlastní kód a `git log`**; `RUNAR_DECISIONS.md` vlastní rozhodnutí, ne stav.
-Nový doc musí umět říct, **co vlastní on a žádný jiný** — „shrnutí všeho“ nevzniká. **Při sporu vyhrává PRODUKCE**, pak karta kostry, pak nejnovější
-datovaný záznam (`RUNAR_DECISIONS.md` + archiv); na rozhodnutou věc se ownera neptej — dohledej ji.
+Nový doc musí umět říct, **co vlastní on a žádný jiný** — „shrnutí všeho“ nevzniká. **Při sporu platí věta 5**
+(postup níž, „Šest vět“); na rozhodnutou věc se ownera neptej — dohledej ji.
 **Najdeš duplikát nebo chybu, i mimo zadání → hned oprav, nebo zapiš do `RUNAR_BACKLOG.md`** (s kontextem); nikdy tiše přejít.
 ### §21 — Ownerův nápad = směr k dopracování, ne hotové zadání (platí pro VŠECHNY session)
 Nejdřív **kritický pohled + proveditelnost** (kde to drhne, riziko, „střecha před základy“), návrh korekce, teprve pak konat. Rozhodnutí = směr,
@@ -152,6 +152,34 @@ Pravidlo porušené podruhé → nepiš ho jen do paměti, přidej mechanismus (
 ### §32 — Základ produkce se nesmí odebrat (platí pro VŠECHNY session)
 **Základ** = Rúnarova fotka, čtyři obrazovky v nabídce u šipky, všech pět výkladů, 25 run v tahu i v Safn rúna; seznam vlastní `scripts/verify_zaklad_produkce.js` (smoke ㉼,
 skutečný prohlížeč, návštěvník i přihlášený, všechny stavy). Změna toho, co uživatel vidí: porovnej celou obrazovku PŘED a PO; co ze základu zmizí, je chyba — napřed se zeptej ownera.
+## Šest vět z CLAUDE.md — postup k nim
+Znění vět vlastní `CLAUDE.md`. Tady je jen to, co k nim patří z pamětí, které 2027-01-02 nahradily (T-60; doklady v `docs/archive/pamet-doklady/`).
+### Věta 1 — přečíst, co je zapsané
+- `node scripts/utils/uz_vime.js <pojmy>` (rozhodnuto, hotovo, zamítnuto) · `git log --since=2.days` všech lane · grep v PRICING, DECISIONS, BACKLOG, `scripts/`.
+- Před měřením, tříděním nebo otázkou pro soudce najdi hotový postup (`docs/postup-*.md`; obrazy `docs/postup-obraz.md` oddíl 3) a jeho kroky vyjmenuj v zadání;
+  přidej jen to, co postup nemá, a výsledek porovnej se vzory vad, které uvádí. Vlastní otázka „napětí = akce“ 2026-11-28 pustila vadné obrazy.
+- Pokus přes API až když odpověď nemají data, která už leží: `node scripts/utils/najdi_cteni.js`; co v nich bylo, napiš do zprávy.
+- „To už máme“ nikdy bez důkazu: porovnej nalezené bod po bodu a ukaž, co chybí (H362).
+- Doklad ownerovi jen z čtení pod současným promptem (`najdi_cteni.js` ukazuje verzi a datum); starší jen s poznámkou proč.
+### Věta 4 — co se smí zapsat jako platné
+- U převzaté věty (owner, jiná session, Gemini) urči typ: rozhodnutí · pokyn · směr · otázka · pochybnost · přemýšlení · příklad · hodnocení.
+- Hodnotící slovo („delší“) převeď na číslo nebo pozorovatelný jev, nebo se jednou zeptej; příklad ukazuje směr, ne úplný seznam.
+- **Ownerova věta je doklad, ne pravidlo:** za doslovnou větou stojí, jak jí rozumíme (co znamená, co ne, kde platí, váha). Bez definice se nezapisuje
+  (owner 2026-12-15). Ověřená citace není ověřený obsah; verdikt zapiš vlastní větou: věc, ✔/✘, proč.
+- Před zápisem do kostry V4 přečti celou původní zprávu i to, na co odpovídala: `python -X utf8 scripts/utils/citace_ownera.py --ukaz "<text>"`, po zápisu `--zapis`.
+- Rozhovor s Gemini čti celý: každý návrh, i ten, který owner nekomentoval, posuď pro Rúnara (teď · později · ne, s důvodem) → memory `protokol-externi-dokumenty`.
+- Cokoli, co by ubralo islandštinu (§2), se jako rozhodnutí zapíše až po otázce.
+Hlídá `scripts/verify_decisions_followthrough.js` (typ věty v DECISIONS) a `scripts/verify_kostra_v4.js`.
+### Věta 5 — kde je poslední potvrzené slovo
+Řádek karty s ownerovým „ano“; mlčí-li karta, nejnovější datovaný záznam (`RUNAR_DECISIONS.md` a archiv, rejstřík výroků). Jak appka funguje, říká kód, ne doc.
+Appka proti potvrzenému slovu: řekni to ownerovi a oprav, co schválil; doc proti appce bez rozhodnutí o změně: oprav doc.
+### Věta 6 — zpráva ownerovi
+- Co se změnilo v produktu, co funguje jinak a co od něj potřebuju. Neohlašuj, co uděláš; udělej to v témže tahu.
+- Body i otázky číslované; otázka stojí sama a celá, věci, o kterých se ptá, cituje a v závorce řekne číslo bodu, např. „(k bodu 5)“. Nevyřízené otázky neopakuj.
+- Žádné interní značky (číslo sekce, jméno funkce, hash) bez věty, co to je. Jmenuje-li složky, každá má své číslo, ne jen součet.
+- Ukázka čtení celá a jen anglicky, česky jen vysvětlení kolem (memory `always-show-reading-samples`). Soubor jako klikací odkaz s celou cestou.
+- Tvrzení o appce (délka, paměť, co kdo vidí) napřed ověř v datech nebo v kódu. Zprávy jiných session mu nepřeposílej.
+Hlídá `hooks/claude/runar-zprava-check.py`.
 ## Pasti systémů (popis stavu → `docs/projekt-mapa.md`)
 **Tiery:** zdroj pravdy `v2/runar-config.js` (`TIERS`, `TIER_LIMITS`), neopisuje se. DB hodnoty `free_trial` · `rune_seeker` · `standard` · `premium`; ADMIN → `isAdmin()`.
 **VŽDY testovat i jako visitor/rune_seeker.** Testeři = lidé z `allowed_emails` (role `tester`; počet z DB, nepiš ho); další 4 účty jsou týmu (owner, Sigrún) —

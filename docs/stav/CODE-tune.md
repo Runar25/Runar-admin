@@ -6,8 +6,7 @@
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
 
 ## Další krok
-- **Náprava systému:** týden změřen 2027-01-01 (26.–31. 12. proti 20.–24. 12.): textu 18 200 → 3 334 znaků na zprávu, zhuštění 22 → 51 na 100 zpráv (horší),
-  vracení 63 → 0, protože bylo vypnuté; vada se našla dál zhruba ve stejném podílu zpráv. Vypínač zůstává. Dál podle odpovědi na T-60: šest vět z `docs/eval/2026-12-19-kontrola-systemu/naprava.md` krok 2 do CLAUDE.md a zároveň smazat, co nahrazují.
+- **Náprava systému:** šest vět je v CLAUDE.md (DECISIONS 2027-01-02 (5)); 2027-01-16 vyhodnotit, kolikrát owner napsal totéž podruhé. Vypínač `mene-textu.json` zůstává (týden změřen 2027-01-01).
 - **Přechod na Cloudflare:** hotový (DECISIONS 2026-12-22 (1) a dál); zbývá soukromé repo, F4 a zvuky run ze Storage, vše jen s ano (BACKLOG).
 - **Přihlášení a start appky** (DECISIONS 2026-12-25 (2)): po dalších dnech se podívat do `ops_events` na `repeat sign-in` (prázdné úložiště = maže ho telefon, plné = zmizela relace).
 - **Nový vzhled** (DECISIONS 2026-12-26 (4), (5), 2026-12-27 (2), (7)): počkat, co owner řekne po vyzkoušení v telefonu (start, posun, ‹ BACK a krok zpět na iPhonu, „Aa“, deník, Kolekce a stojan run).
@@ -26,9 +25,9 @@
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-48** (2026-12-30) Platí nové znění výjimky u pravidla T06 (kdy smí Rúnar mluvit v první osobě)? Owner: „ano, ale podivame se na to pozdeji“ → odložené, sám se nepřipomínat.
-- **T-60** (2027-01-01) Dát šest vět do CLAUDE.md místo toho, co nahrazují?
 
 ## Zodpovězeno
+- (2027-01-02) T-60 „ano“ → šest vět v CLAUDE.md, čtyři paměti pryč (DECISIONS 2027-01-02 (5)).
 - (2027-01-02) T-58 „ano“ → znění pravidel T01–T13 jen v JSON (DECISIONS 2027-01-02 (4)).
 - (2027-01-02) T-44 a T-59 „ano“ → odhlášení jen na tomto zařízení, zkoušky v jádru Safari a ve Firefoxu (DECISIONS 2027-01-02 (3)).
 - (2026-12-31) T-57 „ano“, u strachu s dotazem, zda už to není zapsané: je, obojí jen v `kostra/runar.md`, a balíček to pisateli dává → do JSON nepřidáno, byla by to druhá kopie.

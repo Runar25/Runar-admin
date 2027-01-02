@@ -340,7 +340,7 @@ def main():
     odrazky = [l for l in radky if re.match(r'^[-*•]\s+\S', l)]
     if len(odrazky) >= 2:
         vady.append('ČÍSLOVÁNÍ: ' + str(len(odrazky)) + ' odrážek na nejvyšší úrovni (např. „' + odrazky[0][:60] + '“). Každý bod hlášení má '
-                    'číslo 1, 2, 3… průběžně přes celou zprávu; odrážky jen odsazené uvnitř bodu (memory write-for-owner-not-process).')
+                    'číslo 1, 2, 3… průběžně přes celou zprávu; odrážky jen odsazené uvnitř bodu (docs/pravidla.md, Věta 6).')
     otazky = [l for l in radky if l.strip().endswith('?') and not re.match(r'^\s*(\d+[.)]|[-*•>]|\*?„|")', l) and not l.startswith(' ')]
     if otazky and len(zprava) >= 700:
         vady.append('ČÍSLOVÁNÍ: otázka ownerovi bez čísla („' + otazky[0].strip()[:70] + '“). Otázky a návrhy mají vlastní čísla.')

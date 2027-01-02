@@ -59,7 +59,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..')).replace(/\\/g, '/');
 const DIR = 'docs/eval/2026-11-26-v4-sfery/';
 const K = DIR + 'kostra-v4.md', KARTY = DIR + 'kostra-v4/';
-// typ „pokyn“ (2026-12-03): paměť ownerovo-slovo-neni-spec ho po zkrácení (CODE-tune) počítá mezi typy, které smí do pravidel
+// typ „pokyn“ (2026-12-03): paměť ownerovo-slovo-neni-spec (dnes docs/pravidla.md „Věta 4“) ho po zkrácení (CODE-tune) počítá mezi typy, které smí do pravidel
 const PLATNE_TYPY = ['rozhodnutí', 'pokyn', 'směr'];
 const MAX_CITACE = 10;
 // 2027-01-01: celek 70 → 75 (hlavička oddílu návrhů jsou čtyři řádky navíc); co se čte napřed, hlídá nový strop platné části

@@ -17,4 +17,4 @@ obrázky je dobrá. nevím, co má být ta 4 obrázky pod ní, ale to nechci.“
 - Obrázek pro ownera = jeho strom (log z `_tree_state.json`), dnes vs nanečisto; růst jeho stromu po 30/100/200/388 čteních je v pořádku.
 - Chci-li ukázat účinek na jiný typ člověka, napiš to jednou větou s číslem („strom samé minulosti: hloubka 58 → 76 %“), bez obrázku.
 - Okrajovou poznámku k obrázku, která nemění to, co schválil, beru jako „tohle neposílat“ a jedu dál — nerozebírám ji otázkami.
-  Souvisí [[write-for-owner-not-process]], [[ownerovo-slovo-neni-spec]] (tam, kde poznámka MĚNÍ zadání, se ptát dál musí).
+  Souvisí `docs/pravidla.md` „Věta 6“ a „Věta 4“ (tam, kde poznámka MĚNÍ zadání, se ptát dál musí).

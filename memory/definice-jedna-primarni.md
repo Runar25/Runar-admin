@@ -21,4 +21,4 @@ jen tehdy, je-li nápad lepší a owner to potvrdí, a zapiš kdy, kdo a proč.
 řekni krátce, co je zapsané teď, co by změnila (na hotovém textu), silné a slabé stránky. Soubor jeho pohledů z různých dní nenazývej definicí. Viz CLAUDE.md §21.
 
 **How to apply:** platí pro všechny části stejně. Návrh, který definici nesplní, nedostane jen „ne“: řekni, co mu brání, a pracuj s ním dál.
-Modelu, který píše, nedávej hotové ani vzorové věty (opisuje je) — jen definici a čtení. Viz [[ownerovo-slovo-neni-spec]].
+Modelu, který píše, nedávej hotové ani vzorové věty (opisuje je) — jen definici a čtení. Viz `docs/pravidla.md` „Věta 4“.

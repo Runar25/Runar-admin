@@ -14,4 +14,4 @@ Cowork se zprávou ze session dosáhnout nedá, takže každý takový handoff j
 
 **How to apply:** než navrhneš „předat Coworku“, zeptej se, jestli to neudělá Code. Hranice, které platí dál: Dverg Tarot (`dverg-tarot/`)
 je samostatný produkt, Rúnarovy session tam nepracují (DECISIONS 2026-10-21 (1)). Souvisí [[handoff-text-in-code-block]],
-[[write-for-owner-not-process]].
+`docs/pravidla.md` „Věta 6“.

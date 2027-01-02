@@ -3,7 +3,7 @@
   "oblasti": [
     {
       "oblast": "pravidla a docs",
-      "cesty": ["CLAUDE.md", "memory/**/*.md", "RUNAR_*.md"],
+      "docs": [{"soubor": "docs/pravidla.md", "nadpis": "Věta 4"}], "cesty": ["CLAUDE.md", "memory/**/*.md", "RUNAR_*.md"],
       "pravidla": ["§20", "§16", "§28"],
       "hlavicky": ["scripts/utils/commit_vlastni.py"],
       "uz_vime": true
@@ -49,7 +49,7 @@
     {
       "oblast": "kostra čtení a rejstřík pokusů",
       "_proc": "KUKY 2026-11-23: „jakmile sáhneš na kostru, tak to musíš zjistit, ať tam nezapisuješ znovu … že tam máš něco napsat a kam“ · „zkouška by měla mít jméno nebo číslo“. Kostra a pokusy jsou data v docs/kostra/; při prvním dotyku se vypíše, jak hledat, kam psát a jak kontrolovat.",
-      "cesty": ["docs/kostra/**", "docs/eval/2026-11-23-kostra-cteni/**"],
+      "docs": [{"soubor": "docs/pravidla.md", "nadpis": "Věta 4"}], "cesty": ["docs/kostra/**", "docs/eval/2026-11-23-kostra-cteni/**"],
       "pravidla": ["§20", "§24", "§25"],
       "hlavicky": ["scripts/verify_kostra.js"]
     },
@@ -160,7 +160,7 @@
       "_proc": "Owner 2026-12-13: „bude potřeba vymyslet pravidla pro tvorbu podobných agentů tak, aby každá session šla a věděla, co má dělat, věděla, jaká pravidla jsou, a hledat zlepšení“ → „ano, zapiš“. Pravidla byla v pěti pamětech a pokyn čtenáře se psal každé kolo znovu. Při spuštění podagenta, který soudí text, se ukáže celý postup a definice čtení V4.",
       "cesty": ["docs/postup-agenti.md", "docs/slepy-ctenar.md"],
       "obsah": "\\[\\[nastroj:Agent\\]\\][\\s\\S]*([Ss]oudc|[Jj]udge|[Bb]lind reader|[Ss]lep[ýy] [čc]ten|[Ss]lep[ýy] soud)",
-      "docs": [
+      "docs": [{"soubor": "docs/pravidla.md", "nadpis": "Věta 1"}, 
         {"soubor": "docs/postup-agenti.md", "nadpis": "1. Než agenta postavíš"},
         {"soubor": "docs/postup-agenti.md", "nadpis": "3. Vzory v pokynu"},
         {"soubor": "docs/postup-agenti.md", "nadpis": "4. Zkouška, než se agentovi věří"},

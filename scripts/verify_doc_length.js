@@ -43,7 +43,7 @@ function kontrolaClaude() {
   // Rozpočet VŽDY NAČTENÉHO textu (2026-12-20, owner „pust se do toho“ k T-2; DECISIONS 2026-12-20 (8)): CLAUDE.md + jeho importy (@cesta)
   // + memory/MEMORY.md se načtou každé session a po každém compactu. 2026-12-20 bylo 57 kB (pravidla se v tom ředila — definice od Gemini
   // zapadla, kniha selhání 2026-12-20-004821); po přesunu plného znění do docs/pravidla.md 41,6 kB. Strop jen klesá: zmenšíš-li, sniž ho.
-  const VZDY_STROP_B = 43000;
+  const VZDY_STROP_B = 42200;   // 2027-01-02 z 43 000: karta Rúnara odkazuje na pravidla textů, čtyři paměti pryč
   const importy = (buf.toString('utf8').match(/(?:^|\s)@([\w./-]+\.md)\b/g) || []).map((m) => m.trim().slice(1));
   let vzdy = buf.length, rozpis = ['CLAUDE.md ' + buf.length];
   for (const p of importy.concat(['memory/MEMORY.md'])) {

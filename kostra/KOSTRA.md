@@ -14,7 +14,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 ## Where to write what
 | you have | it goes to |
 |---|---|
-| a new owner statement | the register (verbatim + how we understand it), then the row of the card it changes |
+| a new owner statement | the register (verbatim + how we understand it); the card row only after his "yes" to its exact sentence, until then an idea |
 | a change of what is valid | rewrite the card row (definition, weight, source); a short entry in `RUNAR_DECISIONS.md` only if it is a technical or architectural decision |
 | a good idea that is not for now | the card of its topic, section "Waiting ideas" (number N, idea, origin, how to test it); a rune idea into the rune entry ("in store") |
 | a new topic without a card | one row in "On the table" below |
@@ -89,5 +89,6 @@ get the record; the finished draft is checked against it (`zdroje.js --check`), 
 | system check: what slows sessions down (one session for months, always-loaded text, blocking checks, shared working tree), what the core of a reading must hold, what to change; waits for the owner | `docs/eval/2026-12-19-kontrola-systemu/README.md` | CODE-v4 → CODE-tune |
 
 ## When two records disagree
-Production wins (the code), then the card here, then the newest dated record. If the card is silent, it is a question for the owner — never a guess.
+How it should be: the owner's last confirmed word (the card row, then the newest dated record). How it works now: the app. If they differ, say so
+(`CLAUDE.md`, sentence 5). If the card is silent, it is a question for the owner — never a guess.
 Search: `node scripts/utils/uz_vime.js <words>`; the owner's earlier messages: `node scripts/utils/najdi_v_konverzacich.js "<text>" --kdo owner`.

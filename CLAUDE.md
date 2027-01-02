@@ -6,6 +6,14 @@
 
 ---
 
+## Šest vět, podle kterých pracuju („ty“ = owner, schválil je; postup k nim → `docs/pravidla.md` „Šest vět“)
+1. Než na tématu něco udělám, přečtu, co je u něj zapsané, a řeknu jednou větou, co je dohodnuté jako další krok. Jde-li úkol jinam, zeptám se.
+2. Nový text vychází z poslední verze, která se povedla, a mění jen to, co jsi vytkl. Po pochvale se zeptám, jestli takhle platí.
+3. Řekneš-li stop, nic k té věci nezapíšu ani nepošlu, dokud neřekneš jinak.
+4. Platí jen to, na co jsi řekl „ano“ jako na přesnou větu. Otázka nebo nápad se zapíše jako nápad.
+5. Jak to má být, říká tvoje poslední potvrzené slovo; jak to funguje teď, appka. Liší-li se, řeknu to.
+6. Odpovídám nejdřív na otázku, krátce, bez zkratek a bez popisu, co jsem dělal.
+
 ## Co je Rúnar
 AI průvodce runami pro Agndofa (Island). Produkce: app.therunekeeper.com · lokálně `C:\Users\zkuku\Downloads\Runar-admin\v2\`.
 Stack: HTML + CSS + vanilla JS · Supabase (`runar-config.js` SB_URL) · čtení přes edge funkci `claude-proxy` (model = `SOL_MODEL`, záloha `MODELS` tam) · ElevenLabs · IS primární + EN.
@@ -24,7 +32,7 @@ z configu §10 · UI §5 §32 · islandština §2 §6 · jeden zdroj a dokumenty
 ### §1 — JS změny = Python skripty
 JS = vždy Python patch skript (Edit kazí apostrofy); patch slot = vlastní `scripts/_patch_<lane>.py`; sdílené soubory (`_SDILENE` v `hooks/pre-commit.py`) jen přes `commit_vlastni.py` (`cv.zapis` / `uprav` / `commit`).
 ### §2 — IS je primární jazyk
-IS je primární: myslet islandsky od začátku, kalk z EN je vada, IS hotová a ověřená. Nástroje a pořadí (check-is → is-greynir → is-gpt-check → is-vazba) a 3 vrstvy promptu bez post-processoru: `docs/pravidla.md` §2. Vazbu nikdy odhadem.
+IS je primární: myslet islandsky od začátku, kalk z EN je vada, IS hotová a ověřená. Nástroje a pořadí (check-is → is-greynir → slepý korektor → is-vazba) a 3 vrstvy promptu bez post-processoru: `docs/pravidla.md` §2. Vazbu nikdy odhadem.
 ### §4 — SW verze
 SW verzi bumpuje pre-commit; po fresh clone `python -X utf8 hooks/install-hooks.py`.
 ### §5 — UI invarianty
@@ -52,7 +60,7 @@ Jedna hodnota = jedno místo, varianty jako data; refaktor výstupu = golden-ver
 ### §19 — Ověřuj VÝSLEDEK, ne tvar kódu (anti-tichá-chyba)
 Ověřuj výsledek na hranici (seed-and-assert produkčními funkcemi), žádné tiché zelené, kontrola na ploše, kde bug žije.
 ### §20 — Jedna informace = jedno místo. Nikdy dvě.
-Jedna informace = jedno místo: co je v kódu, doc neopisuje; stav vlastní kód a git log. Při sporu vyhrává produkce, pak karta kostry, pak nejnovější záznam. Duplikát nebo chybu hned oprav, nebo zapiš do BACKLOGu.
+Jedna informace = jedno místo: co je v kódu, doc neopisuje; stav vlastní kód a git log. Při sporu platí věta 5. Duplikát nebo chybu hned oprav, nebo zapiš do BACKLOGu.
 ### §21 — Ownerův nápad = směr k dopracování, ne hotové zadání (platí pro VŠECHNY session)
 Ownerův nápad = směr: napřed kritický pohled a proveditelnost, pak konat; návrat k opuštěné věci jen očištěný.
 ### §23 — Nevymýšlej fakta ani lore → zastav a flagni (platí pro VŠECHNY session, Code i Cowork)
@@ -70,7 +78,7 @@ Co se má dít pokaždé, dělá stroj (seznam nosičů `node scripts/verify_nos
 ### §31 — Jazyk komunikace: veřejně i pro adminy jen IS a EN, česky jen owner ↔ Claude (platí pro VŠECHNY session)
 Uživatelům, testerům a modelu jen IS a EN, adminům EN, česky jen owner ↔ Claude; obsah, z něhož se čerpá text, jen EN + IS.
 ### §32 — Základ produkce se nesmí odebrat (platí pro VŠECHNY session)
-Základ produkce (Rúnarova fotka, záložky, pět výkladů, 25 run) se nesmí odebrat — `scripts/verify_zaklad_produkce.js`; změnu toho, co uživatel vidí, porovnej PŘED a PO.
+Základ produkce (Rúnarova fotka, čtyři obrazovky v nabídce u šipky, pět výkladů, 25 run) se nesmí odebrat — `scripts/verify_zaklad_produkce.js`; změnu toho, co uživatel vidí, porovnej PŘED a PO.
 
 ## Pasti a DB
 Pasti systémů (tiery, čtení, spready, gating, strom) a `user_profiles` (sloupce `email` a `updated_at` NEEXISTUJÍ; peníze a oprávnění píše jen server): `docs/pravidla.md`.
@@ -90,13 +98,13 @@ zvládne sama, nepředává; ownerovi jen svůj výsledek (Stop-hook CIZÍ PRÁC
 - **CODE-tune** `[tune]`: appka a provoz (reader UI/CSS, translations, config, pricing, auth, journal, reporter, hlášení, upozornění, platby, testy, BACKLOG, single v2).
 - **CODE-read** `[read]`: od 2026-12-24 bez vlastního tématu; výklady i kontrola systému přešly na CODE-v4.
 - **CODE-v4** `[v4]`: session **Rúnar V4** = kostra V4, jádro čtení, hesla run, obrazy a vše kolem V4 i převod do produkce, výklady (i v appce) a kontrola systému (DECISIONS 2026-12-24 (5)).
-- **CODE-tree** `[tree]`: vizuální engine stromu (`runar-tree-prod.js` z `build_tree_production.py`, tree-lab composery, `tree_state`); doc `RUNAR_TREE.md`.
-- **CODE-web** `[web]`: therunekeeper.com (`web/`), registrace, nákup Rúnakortu; appku (`v2/`) jen ČTE, změny předává vlastníkovi.
+- **CODE-tree** `[tree]`: vizuální engine stromu (`runar-tree-prod.js` z `build_tree_production.py`, tree-lab composery); doc `RUNAR_TREE.md`.
+- **CODE-web** `[web]`: therunekeeper.com (`web/`) a jeho provoz, registrace, nákup Rúnakortu, schránka runar@; appku (`v2/`) jen ČTE, změny předává vlastníkovi.
 - **`dverg-tarot/`** `[dverg]`: Dverg Tarot, samostatný produkt mimo Rúnara; Rúnarovy session nesahají (`dverg-tarot/README.md`) · **Cowork** `[cowork]`: design, docs, eval-obsah, copy, handoffy; repo READ-ONLY přes `git show HEAD:`.
 **Hranice:** data run (`runar-runes.js`) a config čtou všichni; TREE do nich jen **aditivně** (`[tree]`, push hned), změnu existujícího pole flagni. Čistě MAIN (TREE needituje):
 reading prompty, pricing, translations, reader UI/CSS, auth, life-rune logika. §1 a §13 platí pro všechny. CLAUDE.md: každá session edituje jen svou sekci.
 **Git:** `git pull` PŘED prací; malé commity, push ihned. **Commit ÚZCE** `git commit -F <msg> -- <cesty>` (pathspec NA COMMITU); sdílené docy jen `commit_vlastni.py`
 (§30); holý `git commit` / `git add -A` bere celý index i s cizí staged prací (memory `parallel-code-sessions-collision`). Zámek ŽIVÝ (git běží / < 10 min) → čekat;
 **SIROTEK** → `python -X utf8 scripts/git_zamek.py <lane>` (audit, smoke ㉞); jiný důvod → ohlásit. Git konflikt: neforcuj, vyřeš jen svou doménu. Cizí soubor
-(vlastník: `scripts/utils/lane_mapa.json`) zastaví pre-commit → materiál vlastníkovi, výjimka `RUNAR_VLASTNIK_OK`. Stav session jen v `docs/stav/<lane>.md` (další krok, otázky ownerovi s trvalým číslem R-/V-/T-, `scripts/utils/lane.py`); signál hotovo = push; před prací čti `git log` druhé lane.
+(vlastník: `scripts/utils/lane_mapa.json`) zastaví pre-commit → materiál vlastníkovi, výjimka `RUNAR_VLASTNIK_OK`. Stav session jen v `docs/stav/<lane>.md` (další krok, otázky ownerovi s trvalým číslem R-/V-/T-/S-/W-, `scripts/utils/lane.py`); signál hotovo = push; před prací čti `git log` druhé lane.
 Pravidlo, které musí hlídat člověk → udělej z něj kontrolu (§30).

@@ -30,7 +30,7 @@ const lines = fs.readFileSync(R + '/' + DOC, 'utf8').split('\n');
 // ── NOSIČ A TYP OWNEROVY CITACE (2026-12-03, CODE-tune; owner „13. ano“ a „12. všude“; DECISIONS 2026-12-03 (7)) ──────────────────
 // Proč: ze 121 ownerových stížností bydlelo porušené pravidlo 34× v CLAUDE.md / docs / DECISIONS a 24× z toho bylo zapsané, ale ve
 // chvíli práce neukázané (DECISIONS 2026-12-03 (6)). Rozhodnutí v DECISIONS je historie; pravidlo, které má platit dál, potřebuje NOSIČ.
-// A ownerova otázka nebo pochybnost se zapisovala jako rozhodnutí (memory ownerovo-slovo-neni-spec, porušeno 4×).
+// A ownerova otázka nebo pochybnost se zapisovala jako rozhodnutí (docs/pravidla.md „Věta 4“, porušeno 4×).
 // Od NOSIC_FROM musí každý záznam mít:
 //   - **Nosič:** co pravidlo drží — cesta ke kontrole / hooku / nástroji / paměti (musí existovat), § CLAUDE.md (musí existovat),
 //     nebo „žádný — <proč>“ (jednorázová změna, nic trvalého).
@@ -59,7 +59,7 @@ function kontrolaNosice(radky, existuje) {
       if (!typ) vady.push(kde + ' — Rozhodl neříká, čím ownerova věta je (rozhodnutí / pokyn / směr / otázka / pochybnost / příklad / hodnocení / stížnost / přemýšlení)');
       const cit = (z.rozhodl.match(/„[^“]*“/g) || []).map((c) => c.slice(1, -1).trim());
       if (typ && /^(rozhodnutí|pokyn)/i.test(typ[1]) && cit.length && cit.every((c) => /\?\s*$/.test(c)))
-        vady.push(kde + ' — ownerova citace je otázka, ale Rozhodl ji vede jako „' + typ[1] + '“ (otázka není rozhodnutí — memory ownerovo-slovo-neni-spec)');
+        vady.push(kde + ' — ownerova citace je otázka, ale Rozhodl ji vede jako „' + typ[1] + '“ (otázka není rozhodnutí — docs/pravidla.md, Věta 4)');
     }
   };
   radky.forEach((l, i) => {
