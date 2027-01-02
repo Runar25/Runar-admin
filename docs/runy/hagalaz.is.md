@@ -1,7 +1,7 @@
 # Rune entry: Hagalaz ᚺ — Icelandic version (empty frame)
 
 **This file alone owns:** the Icelandic text of the entry. The English one is `docs/runy/hagalaz.md`.
-**State:** nothing is written here yet. The English of sections 2, 3, 5, 7 and 7.1 is approved (H382, H385); the Icelandic is written anew in Icelandic, not translated
+**State:** nothing is written here yet. The English of sections 2, 3, 5, 7, 7.1 and 14 is approved (H382, H385, H390); the Icelandic is written anew in Icelandic, not translated
 (`CLAUDE.md` §2), together with the Icelandic of the first readings.
 *Changelog: 2027-01-01 created (Rúnar V4): EN and IS files are founded at the same time (`RUNAR_DECISIONS.md` 2026-12-15 (3)).*
 
@@ -27,3 +27,6 @@
 
 ## 13. Already thought and tried
 Kept in `docs/runy/hagalaz.zkouseno.md`.
+
+## 14. Approved texts
+— not written yet.

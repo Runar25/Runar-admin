@@ -5564,6 +5564,36 @@
      "otázka"
     ]
    }
+  },
+  "H390": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "chat 2027-01-02, his answers to questions 216 and 218.",
+   "jednorazove": "holds for Hagalaz; stands in docs/runy/hagalaz.md section 14. The Lantern 1 row of the card is rewritten only after Hagalaz, Gebo and Jera (H382); until then the entry carries it",
+   "vyklad": "The third sheet of Hagalaz is approved whole. Lantern 1 opens the last question of the reading until the areas of life are written. At the wind the general sentence proposed by Gemini replaces the bad night: something goes wrong, no matter what.",
+   "puvod": {
+    "otisk": "af9b2fdd46f0",
+    "kde": [
+     "2027-01-02 13:08 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H391": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "chat 2027-01-02, his answer to question 217.",
+   "vyklad": "The rune of the day never belongs to an image. A set of a rune mixes lines that lead to one sphere with lines that lead to none, so that a person has more places to look. He wants to see sphere lines before he decides.",
+   "puvod": {
+    "otisk": "e2a801b118a6",
+    "kde": [
+     "2027-01-02 13:08 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   },
+   "jednorazove": "being tried on Hagalaz (docs/runy/hagalaz.zkouseno.md #69 to #71, V-219); that a line may touch a sphere or not already holds in the card of the rune of the day (H121, H355)"
   }
  }
 }

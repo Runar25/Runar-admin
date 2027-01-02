@@ -3,7 +3,7 @@
 **This file alone owns:** everything valid we know about Hagalaz and may draw from. What holds for spheres and images in general: card
 `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md`. The order of work: `docs/postup-v4.md`. Rejected texts and earlier versions are not here;
 they are in the record of tries `docs/runy/hagalaz.zkouseno.md`.
-*Changelog: 2027-01-01 founded (Rúnar V4) from the first sheet of the rune, approved by the owner whole (H382). 2027-01-02 the second sheet: three images, what lies under them and tension 3.1b (H385).*
+*Changelog: 2027-01-01 founded (Rúnar V4) from the first sheet of the rune, approved by the owner whole (H382). 2027-01-02 the second sheet: three images, what lies under them and tension 3.1b (H385); the third sheet, section 14, and with it the image K3 (H390).*
 
 **State:** ✅ approved by the owner · 🔶 proposal.
 **Origin:** 👤 the description of the rune (written by a model on the owner's prompt, accepted by him, H240) · 🔧 our addition, approved with the sheet.
@@ -64,10 +64,10 @@ Rejected images and those in store are in the record of tries `docs/runy/hagalaz
 |---|---|---|---|---|---|---|---|---|---|
 | K1 | Halfway across the lake, the wind turns. | — | S1 | nature/physics | ✅ (owner 2027-01-02, H385) · #24 | CODE | nowhere | this entry | ✅ 3.1b |
 | K2 | The step that broke has a new board, and the foot still skips it. | — | S2 | everyday/home | ✅ (owner 2027-01-02, H385) · #32 | CODE, start by Gemini | nowhere | this entry | ✅ 3.2a |
-| K3 | The plate hits the floor, and for a moment nobody moves. | — | S3 | everyday/home | ✅ (owner 2027-01-02, H385) · #33 | CODE | nowhere | this entry | ✅ 3.3a |
+| K3 | The plate hits the floor, and for a moment everything stops. | — | S3 | everyday/home | ✅ (owner 2027-01-02, H390) · #54, before it #33 | CODE | nowhere | this entry | ✅ 3.3a |
 
 To watch when writing (owner through Gemini, H384, H385): **K1** the boat or the oars come by sentence 3; the pressure is strength, not which way to go (that is Raidho) ·
-**K2** no comfort about trust needing time (4J5) · **K3** sentence 3 shows what is still whole, not only the pieces, and it stays at the break, not at a stillness (that is Isa).
+**K2** no comfort about trust needing time (4J5) · **K3** sentence 3 shows what is still whole, not only the pieces, and it stays at the break, not at a stillness (that is Isa); *everything stops* is the one second of a fright, and one person is enough (H386).
 
 ## 7.1 Breakdown under the image
 Written before any sentence, never part of a reading. The side a person keeps and what it costs stand in the tension.
@@ -113,3 +113,32 @@ Written before any sentence, never part of a reading. The side a person keeps an
 
 ## 13. Already thought and tried
 Kept in `docs/runy/hagalaz.zkouseno.md` (H178). A writer does not get it; the finished draft is checked against it (`node scripts/utils/zdroje.js --check <draft>`).
+
+## 14. Approved texts ✅ (owner 2027-01-02, H390)
+Patterns for the writer: copy the craft, never the sentences. The Mirror grows from what happens in the reading; Lantern 1 opens its last question, several things it can mean, none of them the answer and nothing from the image, until the areas of life are written.
+
+### 14.1 wind · K1 · The Uninvited Change · 3.1b
+- **reading:** *Halfway across the lake, the wind turns. While something goes well, it is hard to tell what is helping it along. The same stroke of the oars that moved the boat a moment ago now barely holds it in place. How far away does the other shore look now?* (#52)
+- **✦:** *The price of holding on is often paid somewhere else.* (#37)
+- **Mirror:** *Once the help falls away, carrying on takes more strength. Some stop there, and some go on. Whoever goes on takes the strength from somewhere, usually from what complains the least.* (#56)
+- **Lantern 1:** *The same goal can look close at the start of the day and out of reach the moment something goes wrong.* (#68)
+- **Lantern 2:** *The body often tightens before the mind knows why. Where is yours tight right now?* (#46)
+
+### 14.2 step · K2 · Not Like Before · 3.2a
+- **reading:** *The step that broke has a new board, and the foot still skips it. Managing without something can become a habit before anyone has decided on it. Then both arms are full, there is no looking down, and the foot stops in mid-air. What is the foot waiting for?* (#61)
+- **✦:** *Once is enough to learn caution, and seldom enough to unlearn it.* (#38)
+- **Mirror:** *When something has failed once, it is often easiest to do without it. That works, and the same disappointment does not come twice. Nobody finds out whether it could be relied on again, and at times it is still missed.* (#41)
+- **Lantern 1:** *Some wait for proof that it will hold, some for someone else to go first, and some until they forget to be careful.* (#63)
+- **Lantern 2:** *Attention slides past most of what it already knows. What is close by that you had not noticed until now?* (#47)
+
+### 14.3 plate · K3 · Gone and Still Here · 3.3a
+- **reading:** *The plate hits the floor, and for a moment everything stops. When something goes wrong, people often start with the part they know how to do. You gather the pieces one by one, and on the table behind you the soup goes cold. What else is waiting on that table?* (#54)
+- **✦:** *Nobody checks on what did not break.* (#55)
+- **Mirror:** *Damage gets attention first, and that is a way of caring. Whatever is still whole can wait, so it waits. It asks for nothing, and may be left waiting longer than anyone meant.* (#42)
+- **Lantern 1:** *What waits can be someone who went quiet when it happened, a plan that was going well, or simply hunger.* (#64)
+- **Lantern 2:** *One loud thing can make everything else seem silent. What is the quietest thing you can hear right now?* (#60)
+
+### 14.4 rune of the day · the whole rune
+- *When something breaks and it is nobody's fault, who gets the blame?* (#49)
+- *How much of a day rests on things nobody thinks about until they fail?* (#50)
+- *At what moment does a change stop being a surprise and become the way things are?* (#51)

@@ -6,9 +6,9 @@ Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá n
 ## Hagalaz
 | sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|---|
-| 1 The Uninvited Change | ✅ 2 | — · 🔶 4 | — · 🔶 1 | ✅ 1 | — | ✅ 1 | — · 🔶 3 | **obraz** (napřed projít čekající nápady karty: N3, N4, N17, N18, N19, N33) |
-| 2 Not Like Before | ✅ 1 | ✅ 1 · 🔶 4 | ✅ 1 · 🔶 1 | ✅ 1 | — | ✅ 1 | ✅ 1 · 🔶 3 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
-| 3 Gone and Still Here | ✅ 1 | ✅ 1 · 🔶 3 | ✅ 1 | ✅ 1 | — | ✅ 1 | — · 🔶 4 | **Lucerna** (napřed projít čekající nápady karty: N1, N32, N8, N2, N24, N25, N26, N27) |
+| 1 The Uninvited Change | ✅ 2 | — · 🔶 4 | ✅ 1 | ✅ 1 | — · 🔶 1 | ✅ 1 | ✅ 2 | **obraz** (napřed projít čekající nápady karty: N3, N4, N17, N18, N19, N33) |
+| 2 Not Like Before | ✅ 1 | ✅ 1 · 🔶 4 | ✅ 1 | ✅ 1 | — · 🔶 1 | ✅ 1 | ✅ 2 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
+| 3 Gone and Still Here | ✅ 1 | ✅ 1 · 🔶 3 | ✅ 1 | ✅ 1 | — · 🔶 1 | ✅ 1 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 **Čeká na ownera** (ukázané, bez verdiktu): nic
 
 ## Isa
