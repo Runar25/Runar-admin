@@ -99,6 +99,20 @@ The description is the table of version 3 above, word for word. Changed: the nam
 **How it was tried:** one blind reader, old and new wording side by side, order mixed. First tension: new one better (fits the name 5 against 3). Third: the new one fits the name (5 against 3), the old one was the fairer pull (5 against 3), because *free × duty* made one side secretly right; *duty* was therefore replaced. Second: the first side had no real cost, now it has. This last wording has not been read blind again.
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
-| 17 | rune entry · Gebo · core and spheres · v4 (tunes v3) · V4 · proposal · package 015786fdc7 — description of v3, the three spheres above | 2027-01-02 | 🔶 V-229 | this record |
-| 18 | rune entry · Gebo · name of the sphere of receiving · v2 (replaces *For Me?*) · V4 · proposal · package 015786fdc7 — *When It Reaches You* | 2027-01-02 | 🔶 V-229 · clear 4, want to open 4, calm, the same kind of phrase as the two others; can be read as a parcel or news | this record |
+| 17 | rune entry · Gebo · core and spheres · v4 (tunes v3) · V4 · proposal · package 015786fdc7 — description of v3, the three spheres above | 2027-01-02 | replaced by #20: two shadows still belonged to older tensions | this record |
+| 18 | rune entry · Gebo · name of the sphere of receiving · v2 (replaces *For Me?*) · V4 · proposal · package 015786fdc7 — *When It Reaches You* | 2027-01-02 | 🔶 V-230 · clear 4, want to open 4, calm, the same kind of phrase as the two others; can be read as a parcel or news | this record |
 | 19 | rune entry · Gebo · name of the sphere of receiving · the ones left out · V4 · proposal · package 015786fdc7 — *For Me?* · *Is This for Me?* · *With Nothing to Give Back* · *Only a Thank You* · *Taking It In* · *Before Giving Back* | 2027-01-02 | *For Me?* in store for the time when names change (H403, H405) · the others ❌ not proposed: a question again · clear, but sounds like poverty · sounds like too little · could be about news · assumes a debt | this record |
+
+### First sheet, two shadows (2027-01-02)
+Found by Gemini in the message the owner pasted: the shadows of the first and the third sphere came from older tensions. Everything else is version 4, word for word; the second sphere is unchanged.
+**Label: rune entry · Gebo · core and spheres · v5 (tunes v4) · V4 · proposal · package 015786fdc7**
+| sphere | from | shadow |
+|---|---|---|
+| **Without Being Asked** | 1, 4, 6 | giving what one would like to get oneself, without looking; or asking so long that nothing is given |
+| **Neither Yours nor Mine** | core, 3, 5 | counting whose turn it is; or no longer noticing that anything is given |
+
+**Why:** each shadow is now the two sides of its own tension taken too far. *Giving in order to be owed* is not lost: counting stands in the description (5) and in the shadow of the third sphere. Not read blind.
+**For the second sheet (Gemini):** asking first is mostly about people, so work, a place or an animal fits the second and the third sphere better; the second side of the first tension leans on usefulness.
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 20 | rune entry · Gebo · core and spheres · v5 (tunes v4) · V4 · proposal · package 015786fdc7 — description of v3, spheres of v4, the two shadows above | 2027-01-02 | 🔶 V-230 | this record |
