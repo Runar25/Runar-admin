@@ -5648,6 +5648,69 @@
     ]
    },
    "otazka": "said to Gemini in the shared talk, not in a session with Claude, so the transcripts do not hold it; read in the share itself 2027-01-02"
+  },
+  "H395": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "stands in docs/postup-v4.md, rule 1 and the part after Jera; the form of the life rune waits for his word (V-223)",
+   "vyklad": "Sheet 1 is the one description of a rune: checked before every reading, written in one style, the ground of the life rune and later of the Collection, which is to be redone. The life rune is to settle on one form.",
+   "puvod": {
+    "otisk": "48d43dc2e60c",
+    "kde": [
+     "2027-01-02 15:00 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   },
+   "otazka": "the message also asks how the descriptions look today and what comes next; the two sentences taken here are what he wants done, not the question"
+  },
+  "H396": {
+   "typ": "pokyn",
+   "vaha": "decision",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "one line of the rune of the day and one check of the voice, both in docs/runy/hagalaz.zkouseno.md",
+   "vyklad": "The line for 3.1 stays. The line for 3.3 goes the way of Gemini, said in the voice of Rúnar. Everything approved is checked for that voice before the next runes.",
+   "puvod": {
+    "otisk": "016fd2cf1ec6",
+    "kde": [
+     "2027-01-02 15:00 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H397": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "stands in docs/postup-v4.md, the part after Jera",
+   "vyklad": "The stop after Jera holds: Kenaz and three runes in the app for admins only, a mixed blind test, Hagalaz and Kenaz in Icelandic as a trial, the life rune of Hagalaz as sheet 4, the order of the other runes. Sigrún tries it on her iPhone.",
+   "puvod": {
+    "otisk": "181aef981d51",
+    "kde": [
+     "2027-01-02 15:00 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H398": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "stands in docs/postup-v4.md, the part after Jera",
+   "vyklad": "Work goes in waves: one image per sphere for all 25 runes, whole from the life rune to the Collection, and only then one more image per sphere.",
+   "puvod": {
+    "otisk": "565a2c40f650",
+    "kde": [
+     "2027-01-02 15:00 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

@@ -30,9 +30,14 @@ Vedle toho: **Kolekce** zůstává jako dnes (H326), upraví se po runě dne (BA
 (`docs/postup-zivotni-runa.md`). **Výklady** přijdou až po jednotlivém čtení (`docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md`).
 Pro každý text navíc platí `kostra/runar.md` a `kostra/pravidla-textu.json`. Kde která runa je: `docs/kostra/stav-run.md` (skládá stroj).
 
+## Co přijde po Jeře (H395, H397, H398)
+1. **Zastávka:** Kenaz, Hagalaz, Gebo a Jera do appky za vypínač jen pro adminy; zkouší owner a Sigrún (iPhone). Slepý čtenář dostane všechny čtyři runy zamíchané: pozná runu, není stavba pořád stejná, zní to jako Rúnar? Hagalaz a Kenaz islandsky na zkoušku. Životní runa Hagalazu jako čtvrtý list.
+2. **První vlna:** zbylých 20 run, první Isa a Tiwaz, Blank zvlášť. Jeden obraz na sféru, z téhož listu 1 i životní runa a na konci nová Kolekce.
+3. **Další vlny:** vždy jeden další obraz na sféru pro všechny runy, až když je předchozí vlna celá.
+
 ## Pravidla
 0. **Štítek říká zdroj** dvěma až čtyřmi slovy (*M2*, *N1*, *stín 3.3*, *K1 3.1b*); je-li text blízko jiné vrstvě, jednou větou které (H394).
-1. **List nezačne, dokud owner neschválil ten před ním.** Ani „jen na zkoušku“. Schválené stojí v hesle `docs/runy/<runa>.md`; runa bez hesla je na listu 1.
+1. **List nezačne, dokud owner neschválil ten před ním.** Ani „jen na zkoušku“. Schválené stojí v hesle `docs/runy/<runa>.md`; runa bez hesla je na listu 1. **Před listem 2 a 3 se znovu přečte popis runy** (list 1): je schválený a má stejný tvar jako Kenaz a Hagalaz? Ne-li, je to krok zpátky (H395).
 2. **Napřed se podívat, co už je:** heslo runy a její záznam pokusů `docs/runy/<runa>.zkouseno.md`. Schválený text se ukáže, nepíše se znovu.
 3. **Před psaním** `node scripts/utils/zdroje.js "<druh>" V4 --rune <Runa>`. Řekne-li MISSING, nepíše se. Definice vrstvy, kterou owner neschválil, nezastaví: balíček ji dá jako *working definition* a owner soudí text, ne definici (H382).
 4. **Z ničeho jiného se nebere.** Laby, archiv, rozhovory s Gemini, české popisy run, texty dnešní appky (kromě textu Kolekce pro list 1) ani semínka runy dne nejsou zdroj, ani když na ně některý postup odkazuje. Co je v nich dobré, jde ownerovi jako návrh do kroku, kam patří. Text Kolekce je základ jen pro list 1; obrazy a texty se z něj místo chybějícího hesla nepíšou.

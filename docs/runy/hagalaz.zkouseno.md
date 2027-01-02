@@ -155,3 +155,31 @@ Label: image · Hagalaz · breakdown under the image · v1 (new) · V4 · propos
 | 74 | rune of the day · Hagalaz · a line that leads to sphere 3.3 · v2 (beside #71) · V4 · proposal · package 26675ad887 — *When does pointing out what is still intact leave no room for what is gone?* | 2027-01-02 | ⇄ #71 stays · Gemini’s wording, source: shadow of 3.3; the owner told Gemini it sounds good, then approved #71 here (H392). Blind reader: leads to 3.3 more clearly than #71, but office words, and a faint reproach | this record |
 | 75 | rune of the day · Hagalaz · a line that leads to sphere 3.1 · v3 (beside #69) · V4 · proposal · package 26675ad887 — *When everything changes halfway, going on is a new decision.* | 2027-01-02 | ❌ not proposed · leads clearly to 3.1, but it is a maxim and not true for someone who cannot leave | this record |
 | 76 | rune of the day · Hagalaz · a line that leads to sphere 3.3 · v3 (beside #71) · V4 · proposal · package 26675ad887 — *When does counting what is left leave no room to miss what is gone?* | 2027-01-02 | ❌ not proposed · *miss* reads first as overlook | this record |
+| 77 | rune of the day · Hagalaz · a line that leads to sphere 3.3 · v4 (tunes #74) · V4 · proposal · package 4b2d26bfda — *When everyone points at what is left, who speaks of what is gone?* | 2027-01-02 | 🔶 V-222 · source: shadow of 3.3; the thought is Gemini’s (#74, H396), the wording ours. Two blind readers, each alone, put it first of the four below for the voice: people are in it, it can be said aloud | this record |
+| 78 | rune of the day · Hagalaz · a line that leads to sphere 3.3 · v5 (tunes #74) · V4 · proposal · package 4b2d26bfda — *When does naming what is left leave no room for what is gone?* | 2027-01-02 | ❌ not proposed · Gemini’s wording; both readers: abstract, nobody is in it, *left* and *leave* collide | this record |
+| 79 | rune of the day · Hagalaz · a line that leads to sphere 3.3 · v6 (tunes #74) · V4 · proposal · package 4b2d26bfda — *When does counting what stayed crowd out what is gone?* | 2027-01-02 | ❌ not proposed · Gemini’s wording; both readers: two figures pull against each other, composed, not spoken | this record |
+| 80 | rune of the day · Hagalaz · a line that leads to sphere 3.3 · v7 (tunes #74) · V4 · proposal · package 4b2d26bfda — *How soon is too soon to speak of what is left?* | 2027-01-02 | ❌ not proposed · second for both readers; a ready-made phrase, the loss is only implied | this record |
+
+### Voice of everything approved (2027-01-02, H396)
+**Two blind readers, each alone,** got all 44 approved texts of Kenaz and Hagalaz (readings, ✦, Mirrors, Lanterns, rune of the day), mixed with six planted lines by someone else and the four lines #77 to #80.
+Both found the five plainly foreign lines and the sixth (#73) as almost; neither called any approved text foreign. **Hagalaz, named by both:** the question of #46 supposes the person is tight (next row);
+*proof that it will hold* (#63) and *when it happened* (#64) lack their word when read alone, which the app never does. #47 and #60 sound like an exercise to one or both, and Lantern 2 is one (H221).
+**For the next runes:** scene, general truth, scene, question is the shape every reading has, and by the third one the reader waits for the truth in second place. *Often* softens seven texts, *right now* ends three questions. The order of sentences is approved and stays; it is a question for the stop after Jera (H397).
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 81 | lantern · Hagalaz · K1 wind, Lantern 2 · v2 (tunes #46) · V4 · proposal · package 8293fe699c — *The body often tightens before the mind knows why. Is any part of yours tight right now?* | 2027-01-02 | 🔶 V-224 · the same question, only it allows a no; a third blind reader preferred it and gave the words *any part of yours* | this record |
+
+### Life rune: portrait (2027-01-02, H395)
+Written from sheet 1 (core, M1 to M4, N1) in the form of the portrait of Tiwaz and Isa, as a sample of one form for all runes.
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 82 | life rune · Hagalaz · portrait · v1 (new) · V4 · proposal · package 4046438dbb — *Hagalaz is hail. Nobody sends for it, and nobody can tell it where to fall.
+
+It does not come slowly. One moment the greenhouse is whole, the next there is glass between the rows. What gave way was something people relied on, and nothing around it can go on quite as before.
+
+It is easily taken for a verdict. But hail does not know whose roof it falls on. It answers nothing that anyone did.
+
+It does not take everything. Some panes are gone, some are still in place, and one does not make up for the other.
+
+Then the hail melts, and what it broke stays broken. Hagalaz is brief. What it changes is not.* | 2027-01-02 | ❌ not proposed · blind reader: the same hand as Kenaz and Isa; 8 of 13 sentences are built on a denial | this record |
+| 83 | life rune · Hagalaz · portrait · v2 (tunes v1) · V4 · proposal · package 4046438dbb — *Hagalaz is hail. Nobody sends for it, and nobody can tell it where to fall. / It comes all at once. One moment the greenhouse is whole, the next there is glass between the rows. What gave way was something people relied on, and the day has to be put together differently. / It is easily taken for a verdict. But hail does not know whose roof it falls on. / It leaves things standing, too. Some panes are gone and some are still in place, side by side. / Then the hail melts, and what it broke stays broken. Hagalaz is brief. What it changes is not.* | 2027-01-02 | 🔶 V-223 · second blind reader: good as it stands; the most written line is the last one | this record |
