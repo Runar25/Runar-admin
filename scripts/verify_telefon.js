@@ -63,7 +63,7 @@ const MERENI = `(() => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tel-'));
   // --autoplay-policy (2026-10-29): ťuknutí na notu tu nepřijde od člověka → bez přepínače bezhlavý Chrome play() odmítne a dohrání rituálu
   // nejde ověřit. Člověk na notu ťukne, gesto má.
-  const proc = cp.spawn(EXE, ['--headless=new', '--disable-gpu', '--no-first-run', '--autoplay-policy=no-user-gesture-required', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
+  const proc = cp.spawn(EXE, ['--headless=new', '--disable-audio-output', '--disable-gpu', '--no-first-run', '--autoplay-policy=no-user-gesture-required', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
   let poj = null;
   try {
     let dp = null; for (let i = 0; i < 100 && !dp; i++) { await sleep(100); try { dp = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split(/\r?\n/)[0]; } catch (e) {} }

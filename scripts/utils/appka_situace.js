@@ -60,7 +60,7 @@ async function spust(strop) {
   if (!EXE) { console.log('FAIL  prohlížeč (Chrome/Edge) nenalezen'); process.exit(1); }
   if (JINY) return spustJiny(strop, ZAKLAD);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'situace-'));
-  const proc = cp.spawn(EXE, ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
+  const proc = cp.spawn(EXE, ['--headless=new', '--disable-audio-output', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
   const konec = (kod) => { try { proc.kill(); } catch (e) {} srv.close(); setTimeout(() => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {} process.exit(kod || (JEN.length ? 3 : 0)); }, 300); };
   setTimeout(() => { console.log('FAIL  kontrola nedoběhla do ' + strop + ' s'); konec(1); }, strop * 1000).unref();
   let dp = null; for (let i = 0; i < 300 && !dp; i++) { await sleep(100); try { dp = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split(/\r?\n/); } catch (e) {} }

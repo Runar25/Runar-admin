@@ -18,16 +18,23 @@ function najdi(druh) {
   return exe;
 }
 
+// Zkoušky hlasu nesmějí znít z reproduktoru (owner 2027-01-02). Firefox ztlumí předvolba, WebKit ji nemá: hlasitost se srazí při každém přehrání.
+// Přehrávání běží dál a stránka vidí hlasitost 1, zkouška tedy měří totéž. `muted` ne: ztlumený zvuk smí hrát i bez ťuknutí a zkouška by to nepoznala.
+const TICHO = `(function () { var m = HTMLMediaElement.prototype, v = Object.getOwnPropertyDescriptor(m, 'volume'), hraj = m.play;
+  m.play = function () { v.set.call(this, 0); return hraj.apply(this, arguments); };
+  Object.defineProperty(m, 'volume', { configurable: true, get: function () { return 1; }, set: function () {} }); })();`;
+
 // Stejné rozhraní karty jako v Chromu: ev, c (příkazy, které zkoušky opravdu používají), zavri.
 async function spust(druh) {
   const exe = najdi(druh), pw = require(path.join(KDE, 'node_modules', 'playwright-core'));
-  const b = await pw[druh].launch({ executablePath: exe, headless: true, firefoxUserPrefs: druh === 'firefox' ? { 'media.autoplay.default': 0 } : undefined });
+  const b = await pw[druh].launch({ executablePath: exe, headless: true, firefoxUserPrefs: druh === 'firefox' ? { 'media.autoplay.default': 0, 'media.volume_scale': '0.0' } : undefined });
   async function karta({ skript, odpovez, adresa }) {
     const ctx = await b.newContext(Object.assign({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', hasTouch: true }, druh === 'webkit' ? { isMobile: true, userAgent: IPHONE } : {}));
     await ctx.route(/supabase\.co/, async (route) => {
       const r = route.request(), o = await odpovez(r.url(), r.method(), r.postData() || '');
       try { await route.fulfill({ status: o.kod, headers: o.hlavicky, body: o.telo }); } catch (e) {}   // stránka se mezitím zavřela
     });
+    if (druh === 'webkit') await ctx.addInitScript({ content: TICHO });
     await ctx.addInitScript({ content: skript });
     const p = await ctx.newPage(), chyby = []; p.on('pageerror', (e) => chyby.push(String(e && e.message)));
     const ev = async (e) => { for (let i = 0; ; i++) { try { const v = await p.evaluate(e); return v === undefined ? undefined : v; } catch (x) {

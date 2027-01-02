@@ -141,7 +141,7 @@ const srv = http.createServer((req, res) => {
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find((p) => fs.existsSync(p));
   if (!EXE) { rekni(false, '(C) prohlížeč (Chrome/Edge) nenalezen'); srv.close(); return konecVse(); }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'datum-'));
-  const proc = cp.spawn(EXE, ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
+  const proc = cp.spawn(EXE, ['--headless=new', '--disable-audio-output', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
   let poj = null;   // pojistky prohlížeče (scripts/utils/prohlizec_pojistky.js, 2026-10-11)
   try {
     let dp = null; for (let i = 0; i < 100 && !dp; i++) { await sleep(100); try { dp = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split(/\r?\n/)[0]; } catch (e) {} }
