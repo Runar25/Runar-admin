@@ -195,6 +195,16 @@ function hist() {
   return _hist;
 }
 
+// Den rozhodnutí = nadpis záznamu, ne den uložení řádku (2027-01-02, CODE-tune): záznam o rozhodnutí z 1. 1. uložený po půlnoci hlásil nesplněný
+// slib, ač se docy změnily týž den jako rozhodnutí. Nadpis smí být nejvýš o den starší, jinak by staré datum splnilo cokoli.
+function denRozhodnuti(line, when) {
+  for (let i = line - 1; i >= 0; i--) {
+    const m = lines[i].match(/^## (20\d\d-\d\d-\d\d)\b/);
+    if (m) { const o = (Date.parse(when) - Date.parse(m[1])) / 864e5; return o > 0 && o <= 1 ? m[1] : when; }
+  }
+  return when;
+}
+
 const stale = [], legacy = [];
 
 for (const t of targets) {
@@ -207,7 +217,7 @@ for (const t of targets) {
   // commit, kterým ten řádek vznikl
   const bi = blameOf(t.line);
   if (!bi) continue;
-  const sha = bi.sha, when = bi.when;
+  const sha = bi.sha, when = bi.when, den = denRozhodnuti(t.line, when);
   const staleDriv = stale.length, legacyDriv = legacy.length;
   // Rozepsaný, ještě nezacommitovaný řádek: blame vrací samé nuly. Nelze soudit slib,
   // který zatím není v historii — a hlavně: PRÁVĚ TEĎ ho autor možná plní. Kontrola
@@ -236,7 +246,7 @@ for (const t of targets) {
     // jako splněný. Volnější, ale nikdy nelže obráceně — a falešný poplach je
     // u kontroly, která má běžet před každým commitem, dražší než průchod.
     let after = '';
-    after = hist().times.some(([f, d]) => f.endsWith(base) && d >= when + 'T00:00:00') ? 'ano' : '';
+    after = hist().times.some(([f, d]) => f.endsWith(base) && d >= den + 'T00:00:00') ? 'ano' : '';
     if (after) continue;
 
     // existuje ten soubor vůbec?
