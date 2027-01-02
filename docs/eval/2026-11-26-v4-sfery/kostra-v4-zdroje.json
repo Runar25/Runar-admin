@@ -5829,6 +5829,21 @@
      "nenalezeno"
     ]
    }
+  },
+  "H406": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "the sheet stands in docs/runy/gebo.md sections 2, 3 and 5",
+   "vyklad": "The whole first sheet of Gebo holds: description, three spheres with their names, tensions and shadows. The images begin.",
+   "puvod": {
+    "otisk": "79a7852e5b08",
+    "kde": [
+     "2027-01-02 17:03 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

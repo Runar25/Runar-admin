@@ -3,6 +3,15 @@
 Skládá se ze záznamu pokusů každé runy (`záznam pokusů runy (docs/runy, přípona zkouseno)`, sloupec verdiktu), z hesla (sféry a napětí) a z appky (štítky sfér).
 Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá nic schváleného (runa dne hotovou sféru nepodmiňuje, H212). Hotová runa = tři sféry, každá hotová (H212). Ručně se nic nepíše; stav se mění jen tím, co se zapíše do záznamu.
 
+## Gebo
+| sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
+|---|---|---|---|---|---|---|---|---|
+| 1 Without Being Asked | ✅ 1 | — | — | — | — | — | — | **obraz** (napřed projít čekající nápady karty: N3, N4, N17, N18, N19, N33) |
+| 2 When It Reaches You | ✅ 1 | — | — | — | — | — | — | **obraz** (napřed projít čekající nápady karty: N3, N4, N17, N18, N19, N33) |
+| 3 Neither Yours nor Mine | ✅ 1 | — | — | — | — | — | — | **obraz** (napřed projít čekající nápady karty: N3, N4, N17, N18, N19, N33) |
+**Čeká na ownera** (ukázané, bez verdiktu): 
+- #4 · 2027-01-01 · rune of the day · Gebo · question from the rune · v1 (new) · V4 · proposal — *When does a gift start to feel l
+
 ## Hagalaz
 | sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|---|
@@ -51,4 +60,4 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 - #4 · 2026-12-15 · life rune · Tiwaz · whole reading · v2 (tunes v1) · V4 — weak points mended, part 3 is two people arguing acro
 
 ## Runy bez hesla
-Algiz (2) · Ansuz (4) · Berkana (4) · Blank (2) · Dagaz (4) · Ehwaz (3) · Eihwaz (3) · Fehu (3) · Gebo (19) · Ingwaz (3) · Jera (7) · Laguz (3) · Mannaz (4) · Nauthiz (4) · Othila (3) · Perth (3) · Raidho (5) · Sowilo (3) · Thurisaz (4) · Uruz (2) · Wunjo (3)
+Algiz (2) · Ansuz (4) · Berkana (4) · Blank (2) · Dagaz (4) · Ehwaz (3) · Eihwaz (3) · Fehu (3) · Ingwaz (3) · Jera (7) · Laguz (3) · Mannaz (4) · Nauthiz (4) · Othila (3) · Perth (3) · Raidho (5) · Sowilo (3) · Thurisaz (4) · Uruz (2) · Wunjo (3)

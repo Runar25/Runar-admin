@@ -1,7 +1,7 @@
 # Record of tries: Gebo — everything thought and tried, from birth to the owner's verdict
 
 **This file alone owns:** the history of Gebo: every thought, image and text that came up anywhere, with what became of it.
-The rune has no entry yet; when its entry is founded, what is valid goes there and this record stays. This file is never a source for a text (why: the head of `docs/runy/kenaz.zkouseno.md`, H178, H182). A session that names the rune is shown this record by the hooks (DECISIONS 2026-12-20 (1)).
+What is valid stands in the entry `docs/runy/gebo.md` (founded 2027-01-02). This file is never a source for a text (why: the head of `docs/runy/kenaz.zkouseno.md`, H178, H182). A session that names the rune is shown this record by the hooks (DECISIONS 2026-12-20 (1)).
 *Changelog: 2026-12-20 founded with the tension seeds from the rune-of-the-day texts (CODE-tune).*
 
 ## Already thought and tried
@@ -100,7 +100,7 @@ The description is the table of version 3 above, word for word. Changed: the nam
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
 | 17 | rune entry · Gebo · core and spheres · v4 (tunes v3) · V4 · proposal · package 015786fdc7 — description of v3, the three spheres above | 2027-01-02 | replaced by #20: two shadows still belonged to older tensions | this record |
-| 18 | rune entry · Gebo · name of the sphere of receiving · v2 (replaces *For Me?*) · V4 · proposal · package 015786fdc7 — *When It Reaches You* | 2027-01-02 | 🔶 V-231 · clear 4, want to open 4, calm, the same kind of phrase as the two others; can be read as a parcel or news | this record |
+| 18 | rune entry · Gebo · name of the sphere of receiving · v2 (replaces *For Me?*) · V4 · proposal · package 015786fdc7 — *When It Reaches You* | 2027-01-02 | ✅ H406 · clear 4, want to open 4, calm, the same kind of phrase as the two others; can be read as a parcel or news | this record |
 | 19 | rune entry · Gebo · name of the sphere of receiving · the ones left out · V4 · proposal · package 015786fdc7 — *For Me?* · *Is This for Me?* · *With Nothing to Give Back* · *Only a Thank You* · *Taking It In* · *Before Giving Back* | 2027-01-02 | *For Me?* in store for the time when names change (H403, H405) · the others ❌ not proposed: a question again · clear, but sounds like poverty · sounds like too little · could be about news · assumes a debt | this record |
 
 ### First sheet, two shadows (2027-01-02)
@@ -116,4 +116,4 @@ Found by Gemini in the message the owner pasted: the shadows of the first and th
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
 | 20 | rune entry · Gebo · core and spheres · v5 (tunes v4) · V4 · proposal · package 015786fdc7 — description of v3, spheres of v4, the two shadows above | 2027-01-02 | replaced by #21: half of the third shadow repeated the second sphere | this record |
-| 21 | rune entry · Gebo · core and spheres · v6 (tunes v5) · V4 · proposal · package 015786fdc7 — description of v3, spheres of v4, the first shadow of v5; the shadow of **Neither Yours nor Mine** is now *counting whose turn it is; or leaving it to chance until it is simply gone* | 2027-01-02 | 🔶 V-231 · the half *no longer noticing that anything is given* said the same as the shadow of the second sphere and left out the first side of its own tension (Gemini, pasted by the owner) | this record |
+| 21 | rune entry · Gebo · core and spheres · v6 (tunes v5) · V4 · proposal · package 015786fdc7 — description of v3, spheres of v4, the first shadow of v5; the shadow of **Neither Yours nor Mine** is now *counting whose turn it is; or leaving it to chance until it is simply gone* | 2027-01-02 | ✅ H406, entry sections 2, 3 and 5 · the half *no longer noticing that anything is given* said the same as the shadow of the second sphere and left out the first side of its own tension (Gemini, pasted by the owner) | this record |
