@@ -29,11 +29,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-77** (2027-01-01) Má se v dnešní appce i text runy dne objevovat po slovech ze zlaté do bílé jako čtení?
 
 ## Zodpovězeno
+- (2027-01-02) W-77 „ano, text runy dne ať se objevuje ze zlaté do bílé“ → předáno CODE-tune; až vyjde, zkontrolovat naživo.
 - (2027-01-01) W-75, W-76 „ano, druhá Lucerna bez hlasu a Aa do menu“ → V4, zkušební verze to tak už má; předáno CODE-tune a CODE-v4.
 - (2027-01-01) W-72, W-73, W-74 „ano“ → V4, zkušební verze `stranka13.py`, soukromý odkaz claude.ai/artifact/BAha6uhFTyVmkvLD5Gm6sN.
 - (2027-01-01) W-70, W-71 „ano, průchod výkladem i předem nastavený výběr sedí“ → V4, materiál pro kartu rozhraní u CODE-tune.
 - (2027-01-01) W-68 „ano, dej do dnešní appky jen HOW IT WORKS“ → předané CODE-tune (ruší W-62) · W-69 první okno „tohle je vyborne. urcite novy navrh“ → V4.
-- (2027-01-01) W-65 „ano, kameny počkají na V4“.
