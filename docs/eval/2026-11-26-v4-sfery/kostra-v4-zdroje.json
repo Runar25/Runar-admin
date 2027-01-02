@@ -5482,6 +5482,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H385": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "chat 2027-01-02, his answer to question 214; the long text above it is pasted from Gemini.",
+   "jednorazove": "holds for Hagalaz only; stands in docs/runy/hagalaz.md, sections 3, 7 and 7.1",
+   "vyklad": "The second sheet of Hagalaz is approved as shown: three images, tension 3.1b and the breakdown under them. The third sheet is written at once for all three. To watch: the boat or oars by sentence 3 and strength, not direction; no comfort at the step; at the plate also what is still whole.",
+   "puvod": {
+    "otisk": "245d70b2dc55",
+    "kde": [
+     "2026-12-28 11:18 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

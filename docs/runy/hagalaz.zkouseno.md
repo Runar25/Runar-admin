@@ -55,7 +55,7 @@ Written from the approved entry by a writer who had only the package, and by the
 | # | label | first tried | score | what became of it | where the detail is |
 |---|---|---|---|---|---|
 | 23 | image · Hagalaz · 3.1a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *Two people are singing, and halfway through the song one voice falls silent.* | 2027-01-01 | 18 · 16 | ❌ H384: *two people certainly not*; a person has to earn their place, and he does not see what they add (T21) · scored as *In the middle of the song, the second voice falls silent.*; a third reader preferred this start, because *second voice* is a term | this record |
-| 24 | image · Hagalaz · 3.1a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *Halfway across the lake, the wind turns.* | 2027-01-01 | 17 · 17 | ✅ H384 with Gemini’s reservations: the thing (boat, oars) comes by sentence 3, and it stays a change nobody steers, not a choice of route · the boat is not named | this record |
+| 24 | image · Hagalaz · 3.1a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *Halfway across the lake, the wind turns.* | 2027-01-01 | 17 · 17 | ✅ H385, entry K1 · H384 with Gemini’s reservations: the thing (boat, oars) comes by sentence 3, and it stays a change nobody steers, not a choice of route · the boat is not named | this record |
 | 25 | image · Hagalaz · 3.2a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The broken step has a new board, and the foot still skips it.* | 2027-01-01 | 18 · 16 | ⇄ #32 · ✅ H384 with Gemini’s reservations: sentences 2 to 4 must not turn into comfort about trust | this record |
 | 26 | image · Hagalaz · 3.3a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The bowl hits the floor, and for a moment nobody moves.* | 2027-01-01 | 19 · 19 | ⇄ #33 · ✅ H384 with Gemini’s reservations: a bowl already opens a Kenaz reading, and what is whole is missing · the highest score of all 25, but the narrowest in life: a single moment | this record |
 | 27 | image · Hagalaz · 3.1a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The first heavy drops fall as the last chair is carried out into the garden.* | 2027-01-01 | 16 · 15 | in store | this record |
@@ -66,15 +66,15 @@ Written from the approved entry by a writer who had only the package, and by the
 
 ### Second sheet, third version: three images and what lies under them (2027-01-02)
 Label: image · Hagalaz · breakdown under the image · v1 (new) · V4 · proposal · package 834a1bbbc4
-**State:** 🔶 shown to the owner (V-214). After his yes it goes to the entry, sections 7 and 7.1, and tension 3.1b to section 3.
+**State:** ✅ H385 (answer to V-214). What holds stands in the entry `docs/runy/hagalaz.md`, sections 3, 7 and 7.1.
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
-| 32 | image · Hagalaz · 3.2a · v3 (tunes #25) · V4 · proposal · package 834a1bbbc4 — *The step that broke has a new board, and the foot still skips it.* | 2027-01-02 | 🔶 V-214 · Gemini’s wording: *broken step* with a new board contradicts itself for a moment, two blind readers stumbled there; one of them finds this one heavier | this record |
-| 33 | image · Hagalaz · 3.3a · v3 (tunes #26) · V4 · proposal · package 834a1bbbc4 — *The plate hits the floor, and for a moment nobody moves.* | 2027-01-02 | 🔶 V-214 · the blind reader put the plate above the bowl and the jug; the people earn their place, without them it is only a broken plate | this record |
+| 32 | image · Hagalaz · 3.2a · v3 (tunes #25) · V4 · proposal · package 834a1bbbc4 — *The step that broke has a new board, and the foot still skips it.* | 2027-01-02 | ✅ H385, entry K2 · Gemini’s wording: *broken step* with a new board contradicts itself for a moment, two blind readers stumbled there; one of them finds this one heavier | this record |
+| 33 | image · Hagalaz · 3.3a · v3 (tunes #26) · V4 · proposal · package 834a1bbbc4 — *The plate hits the floor, and for a moment nobody moves.* | 2027-01-02 | ✅ H385, entry K3 · the blind reader put the plate above the bowl and the jug; the people earn their place, without them it is only a broken plate | this record |
 
 | | wind (#24) | step (#32) | plate (#33) |
 |---|---|---|---|
-| tension | 3.1b 🔶 new: *holding to what was begun, and spending strength that was meant for later × giving in to the change, and losing what was set out for* | 3.2a as approved | 3.3a as approved; the image shows the break, sentence 3 brings what is whole |
+| tension | 3.1b ✅ H385, new: *holding to what was begun, and spending strength that was meant for later × giving in to the change, and losing what was set out for* | 3.2a as approved | 3.3a as approved; the image shows the break, sentence 3 brings what is whole |
 | relationships | Something is being arranged together, and news from outside changes what it asks of both. | It was talked through, and one subject is still walked around. | A sentence has slipped out at the table, and the evening is not over. |
 | work and creating | The work is half done when what it was made for changes. | The fault was repaired, and that one place is still checked twice. | One part fails in the middle of the work, and everyone stops. |
 | direction and decisions | A yes has been said and acted on, and the conditions are no longer the ones it was said to. | The way that once failed is open again, and the longer one is still taken. | One part of a plan falls through, and the other parts were leaning on it. |
