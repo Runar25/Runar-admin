@@ -195,7 +195,8 @@ const VYNECHAT = {
       [V4 + 'sfery-a-obrazy.md']: ['number of spheres', 'breakdown under the image', 'same beginning', 'subgroup of an image',
         'recognising oneself', 'length', 'models', 'one place for the rules of an image'],
     },
-    pravidla: ['T06', 'T07', 'T12', 'T13'],
+    // T06, T07 a T12 sem od 2027-01-02 jdou: karta runar.md už jejich znění neopisuje, jen na ně odkazuje (T-58)
+    pravidla: ['T13'],
     zatim: [],
   },
 };

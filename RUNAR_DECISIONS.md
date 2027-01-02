@@ -190,3 +190,12 @@
 - **Hranice:** zkušební WebKit ve Windows není iPhone: neumí upozornění, větší písmo telefonu, čtečku ani zákaz zvuku bez klepnutí (zkoušky to vypíšou jako VYNECHÁNO). Prohlížeč Samsungu a skutečný telefon dál nezkoušené. Prohlížeče leží mimo repo v `~/.runar-prohlizece`.
 - **Nosič:** `.github/workflows/jine-prohlizece.yml`, `scripts/utils/jiny_prohlizec.js`, `scripts/verify_odchod_uctu.js` (A), `scripts/verify_neztratit.js` (J), `scripts/verify_jine_zobrazeni.js` (F).
 - Affected doc(s): `RUNAR_BACKLOG.md`, `RUNAR_UDRZBA.md`, `docs/stav/CODE-tune.md`.
+
+## 2027-01-02 (4) — Pravidla pro texty zapsaná dvakrát mají jedno znění
+
+- **Rozhodl:** owner 2027-01-02 (rozhodnutí, T-58: *„ano“* na „Mám sloučit deset pravidel pro texty, která jsou dnes zapsaná na dvou místech, na jedno? Význam se nezmění.“).
+- **Co:** znění T01–T03, T05–T13 vlastní jen `kostra/pravidla-textu.json` (beze změny). Karta `kostra/runar.md` u nich nechává název, váhu a zdroj, v definici číslo pravidla a jen to, co v JSON není (nahodilé losování není znalost o člověku, výjimka uvítacích textů, „embrace“, „your truth“, „the universe“, wellness).
+- **Pisatel o nic nepřišel:** balíček jednoho čtení V4 nově dostává T06, T07 a T12 z JSON, protože je dřív bral z karty; balíčky šesti druhů porovnané před a po.
+- **Hranice:** session, která píše nebo soudí text bez balíčku, si znění musí otevřít; karta to říká v hlavičce. Spor výjimky u T06 zůstává otevřený (T-48).
+- **Nosič:** `scripts/verify_zdroje.js`, `scripts/verify_pravidla_textu.js`.
+- Affected doc(s): `kostra/runar.md`, `docs/stav/CODE-tune.md`.
