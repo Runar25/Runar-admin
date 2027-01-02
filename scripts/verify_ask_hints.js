@@ -31,6 +31,11 @@ for (const f of ['runar-config.js', 'runar-runes.js', 'runar-translations.js',
   code += '\n/* ' + f + ' */\n' + fs.readFileSync(DIR + f, 'utf8') + '\n;\n';
 }
 vm.createContext(sandbox);
+// Volby čtení jdou přes _syncPillLang z runar-app.js (2027-01-02): bere se skutečná funkce, ne náhražka.
+const _app = fs.readFileSync(DIR + 'runar-app.js', 'utf8').split(String.fromCharCode(13)).join('');
+const _spl = /\nfunction _syncPillLang\(u\) \{[\s\S]*?\n\}\n/.exec(_app);
+if (!_spl) { console.log('FAIL  v runar-app.js chybí _syncPillLang(u)'); process.exit(1); }
+code += _spl[0];
 try { vm.runInContext(code, sandbox, { filename: 'ask-hints.js' }); }
 catch (e) { console.log('FAIL  nepodařilo se načíst reader: ' + e.message); process.exit(1); }
 
