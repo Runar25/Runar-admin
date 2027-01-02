@@ -163,7 +163,7 @@
 - **Nosič:** `verify_zpet.js`, `verify_telefon.js`, `verify_jine_zobrazeni.js` (E), `verify_wts.js`, šest útoků. Skutečný telefon nezkoušen.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`, `RUNAR_DESIGN.md`.
 
-## 2027-01-02 (1) — Zkoušení kontrol běží až po nahrání, na strojích GitHubu
+## 2027-01-01 (17) — Zkoušení kontrol běží až po nahrání, na strojích GitHubu
 
 - **Rozhodl:** owner 2027-01-01 (rozhodnutí, T-62): *„přesuň zkoušení kontrol až za nahrání.“* Zároveň chtěl vědět, jestli to jde ještě lépe, i kombinací.
 - **Co:** před nahráním zůstávají všechny kontroly appky (rychlé a celý smoke, asi 6 minut místo 39). Podstrčené chyby, kterými se zkoušejí kontroly samy, pouští po pushi `zkousky-kontrol.yml` až na 16 strojích: jen změněné a ty, které minule nesedly; v noci všechny. Co nesedí déle než 24 hodin, zastaví další nahrání.
