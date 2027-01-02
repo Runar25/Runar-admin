@@ -43,7 +43,7 @@ const { spust } = require('./utils/appka_situace.js');
       await s.ev("window.__pust = null; callProxy = function () { window.__volani = (window.__volani || 0) + 1; return new Promise(function (r) { window.__pust = r; }); }; _rodCti(RUNES[0]); 1");
       await s.az('window.__pust', 3000);
       await s.ev("currentUser = null; updateAuthUI(); window.__pust({ text: 'Cizi text dne.', rune: RUNES[0].n }); 1");
-      await sleep(400);
+      await s.az('!_rodBezi', 8000); await sleep(100);   // čeká na konec, ne na čas: po odpovědi ještě dohasíná světlo (450 ms)
       const d = await s.ev("({ ma: _rodMa, text: document.getElementById('rod-result').textContent.indexOf('Cizi text') >= 0, bezi: _rodBezi })");
       ok('(D) runa dne po odhlášení se neukáže a obrazovka nezamrzne', d.ma === false && !d.text && d.bezi === false, d);
     }),

@@ -781,7 +781,7 @@ PRIPADY = [
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'replace', '  try { localStorage.removeItem(sb.auth.storageKey); } catch (e) {}', ''),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'replace', "window.addEventListener('hashchange', _kortZAdresy);", ''),
  ('chyti', 'verify_cile_utoku.py', 'v2/runar-runa-dne.js', 'replace', '    if (jiny()) return;', '    if (jiny()) { return; }'),   # přepsaný řádek, na který míří útok
- ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', '    if (jiny()) return;', ''),
+ ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', '  var jiny = function () { return !currentUser || currentUser.id !== uid;', '  var jiny = function () { return false;'),   # ochrana jsou dvě místa, útok vypíná obě
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', "_rodUkaz(res.rune || r.n, res.text, L, den); if (L === lang) stream('rod-cteni'); _rodJazyk();", '_rodUkaz(res.rune || r.n, res.text, lang, den);'),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', 'return muj || chyba ? true : null;', 'return true;'),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-app.js', 'replace', 'if (prevUser && currentUser && prevUser.id !== currentUser.id)', 'if (false)'),
